@@ -3,6 +3,7 @@
 import security from '../../lib/security.cjs';
 import {listConsultations} from '../../lib/booking-admin.mjs';
 import {manageConsultation} from '../../lib/booking-management.mjs';
+import {syncCalendar} from '../../lib/booking-calendar.mjs';
 import {sendWhatsApp} from '../../lib/callmebot.mjs';
 import {whatsappDiagnostics} from '../../lib/whatsapp-diagnostics.mjs';
 
@@ -112,6 +113,7 @@ async function routeRequest(path, request, env) {
   }
   if (path === '/consultations' && request.method === 'GET') {
     await requireAuth(request, env);
+    if (env.BOOKINGS_CLIENT_ID||env.MS_CLIENT_ID) await syncCalendar(env,{notify:true});
     return json(await listConsultations(env.BOOKING_DB, new URL(request.url)));
   }
   if (path === '/auth/login' && request.method === 'POST') return login(request, env);

@@ -124,6 +124,42 @@ tr:hover td { background: #fafaf7; }
 .consultation-shared-warning { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: #faf3df; border-radius: 6px; font-size: 12px; line-height: 1.7; }
 .consultation-shared-warning input { flex-shrink: 0; margin-top: 4px; width: 16px; height: 16px; }
 [hidden] { display: none !important; }
+.meeting-heading-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 20px 12px; }
+.meeting-sync-status, .meeting-source { font-size: 12px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+.meeting-badges { display: flex; gap: 6px; flex-direction: column; align-items: flex-start; }
+.meeting-badge { display: inline-block; font-size: 11px; padding: 5px 9px; border-radius: 4px; color: #725a1c; background: #faf3df; }
+.meeting-rescheduled { color: #36567c; background: #edf2f8; }
+.meeting-history, .meeting-original { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+.meeting-history h4 { margin-bottom: 16px; font-weight: 500; }
+.meeting-history ol { list-style: none; padding-left: 15px; border-left: 1px solid var(--border); display: grid; gap: 18px; }
+.meeting-history li span, .meeting-history li small { display: block; }
+.meeting-history small { color: var(--gray); font-size: 11px; }
+.meeting-original > summary { display: block; padding: 0; font-size: 12px; text-decoration: underline; }
+.meeting-original p { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meeting-editor { width: min(720px, calc(100vw - 32px)); }
+.meeting-editor fieldset { border: 0; min-width: 0; padding: 0; }
+.meeting-editor .fg-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.meeting-editor .fg-row .fg { min-width: 0; }
+.meeting-editor .ttt-phone { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.meeting-editor .ttt-phone-number { display: flex; gap: 8px; min-width: 0; }
+.meeting-editor .ttt-phone-number > input { min-width: 0; flex: 1; }
+.meeting-editor .ttt-dial-code { display: flex; align-items: center; gap: 4px; flex: 0 0 88px; margin: 0; }
+.meeting-editor .ttt-dial-code input { min-width: 0; padding-inline: 8px; }
+.meeting-editor .ttt-phone-preview { grid-column: 1 / -1; color: var(--gray); font-size: 11px; min-height: 16px; }
+.meeting-authorize { display: flex; gap: 12px; align-items: flex-start; font-size: 12px; line-height: 1.7; margin-block: 20px; }
+.meeting-authorize input { flex-shrink: 0; width: 17px; height: 17px; margin-top: 3px; accent-color: #7b7420; }
+.meeting-editor #meetingEditorError { color: var(--danger); margin-block: 16px 0; }
+.meeting-editor textarea, .meeting-copy-fallback { width: 100%; resize: vertical; line-height: 1.7; font: inherit; border: 1px solid var(--border); padding: 14px; border-radius: 5px; }
+.meeting-editor #meetingEditorInvitation { margin-top: 12px; font-size: 13px; }
+.meeting-editor [tabindex="-1"]:focus { outline: none; }
+@media (max-width: 540px) {
+ .meeting-editor { padding: 22px; }
+ .meeting-editor .fg-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+ .meeting-editor .ttt-phone { grid-template-columns: 125px minmax(0, 1fr); }
+ .meeting-editor .ttt-dial-code { flex-basis: 62px; }
+ .meeting-editor .ttt-phone select { padding-inline: 8px 25px; }
+ .meeting-editor .consultation-dialog-actions > button { flex: 1; min-height: 44px; }
+}
 @media (max-width: 1100px) {
   .page-content { padding: 28px; }
   .topbar { padding-inline: 28px; }

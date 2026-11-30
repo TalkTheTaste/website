@@ -285,7 +285,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
     <!-- Google tag (gtag.js) -->
     <script defer src="/js/analytics.js?v=20261109"></script>
 <link rel="stylesheet" href="/css/fonts.css?v=20261109">
-<link rel="stylesheet" href="/css/admin.css?v=20261124-meetings2">
+<link rel="stylesheet" href="/css/admin.css?v=20261130-meetings4">
 </head>
 <body>
 
@@ -350,7 +350,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
             </button>
             <button class="sidebar-btn" data-view="consultations">
                 <svg class="sidebar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-10 5 2 2 4-4"/></svg>
-                <span>Consultations</span><span class="sidebar-badge" id="consultationsCount">–</span>
+                <span>Meetings</span><span class="sidebar-badge" id="consultationsCount">–</span>
             </button>
             <button class="sidebar-btn" data-view="shortlinks">
                 <svg class="sidebar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
@@ -418,7 +418,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
                         <div class="stat-card-num" id="dash-leads" style="color:var(--danger)">0</div>
                         <div class="stat-card-label">New Leads</div>
                     </div>
-                    <div class="stat-card"><div class="stat-card-num" id="dash-consultations">–</div><div class="stat-card-label">Scheduled consultations</div></div>
+                    <div class="stat-card"><div class="stat-card-num" id="dash-consultations">–</div><div class="stat-card-label">Scheduled meetings</div></div>
                 </div>
                 <!-- Recent activity -->
                 <div class="dashboard-tables">
@@ -521,7 +521,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
                  SHORT LINKS
             ─────────────────────────────────────────────── -->
             <div class="view" id="view-consultations">
-                <div class="admin-view-intro"><h1>Consultations</h1><p>Website booking requests, with times shown in Dubai, UAE (UTC+4). Open a request to load its latest Microsoft meeting details, join the meeting or cancel it with a reason.</p></div>
+                <div class="admin-view-intro"><h1>Meetings &amp; consultations</h1><p>Your Microsoft Bookings calendar, including meetings arranged on the website, in Microsoft, or by your team. All times are shown in Dubai, UAE (UTC+4).</p><div class="meeting-heading-actions"><button class="btn-primary" id="newAdminMeeting" type="button">New meeting</button><button class="btn-secondary" id="syncAdminMeetings" type="button">Sync now</button></div><p id="meetingSyncStatus" class="meeting-sync-status" role="status"></p></div>
                 <div class="consultation-toolbar">
                     <div class="fg"><label for="consultationFilter">Show</label><select id="consultationFilter"><option value="upcoming">Upcoming &amp; ongoing</option><option value="all">All requests</option><option value="attention">Needs checking</option></select></div>
                     <div class="fg"><label for="consultationSearch">Search requests</label><input id="consultationSearch" type="search" placeholder="Name, email, business or reference"></div>
@@ -810,7 +810,9 @@ tr:hover td { background:rgba(255,255,255,.015); }
         <div class="consultation-dialog-actions"><button type="button" class="btn-secondary" id="keepConsultation">Keep meeting</button><button type="submit" class="btn-primary consultation-cancel" id="confirmCancelConsultation">Cancel meeting and notify</button></div>
     </form>
 </dialog>
-<script src="/js/admin-consultations.js?v=20261127-alerts3"></script>
+<script src="/js/form-utils.bundle.js?v=20261130-meetings4"></script>
+<script src="/js/admin-consultations.js?v=20261130-meetings4"></script>
+<script src="/js/admin-meeting-editor.js?v=20261130-meetings4"></script>
 <script>
 /* ================================================================
    ADMIN PANEL JAVASCRIPT
@@ -890,7 +892,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
         blog:      { title:'Journal',          newLabel:'New article' },
         leads:     { title:'Leads',            newLabel:null },
         visitors:  { title:'Visitors',         newLabel:null },
-        consultations: { title:'Consultations', newLabel:null },
+        consultations: { title:'Meetings', newLabel:null },
         shortlinks:{ title:'Short Links',      newLabel:null },
         settings:  { title:'Settings',         newLabel:null },
     };

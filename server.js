@@ -143,6 +143,9 @@ app.get('/api/sync', auth, (req, res) => {
 // ── PROJECTS ────────────────────────────────────────────────
 // Booking endpoints share the Cloudflare handler and use SQLite for Node previews.
 let bookingDB;
+app.get('/meeting/:code',async(req,res)=>{
+ try{if(!bookingDB)bookingDB=require('./lib/booking-node-db.cjs')(path.join(DATA,'booking.sqlite'));const {redirectMeeting}=await import('./lib/meeting-links.mjs');const response=await redirectMeeting(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`),{...process.env,BOOKING_DB:bookingDB});res.status(response.status);response.headers.forEach((value,key)=>res.set(key,value));res.send(await response.text());}catch{res.status(503).type('text').send('Meeting links are temporarily unavailable.');}
+});
 app.all(['/api/notifications/whatsapp','/api/notifications/whatsapp/test'], auth, async(req,res)=>{
  try{
   if(!bookingDB)bookingDB=require('./lib/booking-node-db.cjs')(path.join(DATA,'booking.sqlite'));
@@ -166,6 +169,7 @@ app.get('/api/consultations', auth, async (req, res) => {
  try {
   if(!bookingDB)bookingDB=require('./lib/booking-node-db.cjs')(path.join(DATA,'booking.sqlite'));
   const {listConsultations}=await import('./lib/booking-admin.mjs');
+  if(process.env.MS_CLIENT_ID||process.env.BOOKINGS_CLIENT_ID){const {syncCalendar}=await import('./lib/booking-calendar.mjs');await syncCalendar({...process.env,BOOKING_DB:bookingDB});}
   res.json(await listConsultations(bookingDB,new URL(req.originalUrl,`${req.protocol}://${req.get('host')}`)));
  } catch { res.status(503).json({error:'Consultations are temporarily unavailable.'}); }
 });
