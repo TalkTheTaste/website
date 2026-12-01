@@ -34,3 +34,23 @@ test('admin creation returns a branded invitation and records authorization with
  const f=await fixture(),body={...await f.payload(),name:'New Guest',email:'new@example.invalid',phone:'+971501234567',company:'New Company',notes:'New discussion',answers:{goal:'New strategy'}};assert.equal((await f.call('create',{...body,confirm:false})).status,422);const response=await f.call('create',body),result=await response.json();assert.equal(response.status,201);assert.equal(result.state,'confirmed');assert.match(result.meeting.invitation,/You have been invited/);assert.match(result.meeting.invitation,/talkthetaste.com\/meeting\//);assert.equal(result.meeting.contact.source,'admin');assert.equal(result.meeting.contact.authorizationBasis,'admin_arranged');assert.equal(result.meeting.contact.consentAt,undefined);assert.equal((await f.call('create',body)).status,201);assert.equal(f.writes.filter(w=>w.path==='/appointments').length,1);
  assert.match(f.writes.find(w=>w.path==='/appointments').body.customers[0].notes,/Admin authorization:/);assert(!f.writes.find(w=>w.path==='/appointments').body.customers[0].notes.includes('Contact consent:'));
 });
+test('admin custom time bypasses public slots and advance limits while keeping duration, staff and Dubai conversion',async()=>{
+ const f=await fixture();f.a.staffMemberIds=['staff','second-staff'];f.a.endDateTime.dateTime='2026-12-02T08:45:00Z';f.graph.slots=async()=>{throw Error('Public slots must not be consulted');};
+ const body={...await f.payload(),scheduleMode:'custom',customDate:'2027-02-20',customTime:'23:17',slotToken:undefined};
+ const response=await f.call('reschedule',body),result=await response.json();assert.equal(response.status,200);assert.equal(result.meeting.start,'2027-02-20T19:17:00.000Z');assert.equal(result.meeting.end,'2027-02-20T20:02:00.000Z');assert.deepEqual(f.writes[0].body.staffMemberIds,['staff','second-staff']);assert.equal(f.writes[0].body.optOutOfCustomerEmail,false);assert.equal((await f.call('reschedule',body)).status,200);assert.equal(f.writes.length,1);
+});
+test('custom time accepts a future minute without public lead time but rejects invalid or past dates before writing',async()=>{
+ const f=await fixture(),base={...await f.payload(),scheduleMode:'custom',customDate:'2026-11-30',customTime:'16:01'};
+ for(const values of [{customDate:'2026-02-30'},{customDate:'2026-13-01'},{customTime:'24:00'},{customTime:'10:99'},{customTime:''},{customTime:'15:59'},{customDate:'2026-11-29'}])assert.equal((await f.call('reschedule',{...base,...values})).status,422);
+ assert.equal(f.writes.length,0);assert.equal((await f.call('reschedule',base)).status,200);assert.equal(f.writes.length,1);
+});
+test('overlapping bookings warn before any change and require explicit acknowledgement; other staff and adjacent times do not conflict',async()=>{
+ const f=await fixture(),body={...await f.payload(),scheduleMode:'custom',customDate:'2026-12-04',customTime:'10:07'};
+ const other={id:'another-appointment',staffMemberIds:['staff'],startDateTime:{dateTime:'2026-12-04T06:00:00Z'},endDateTime:{dateTime:'2026-12-04T06:30:00Z'}};
+ f.graph.collection=async()=>[f.a,other];const warning=await f.call('reschedule',body);assert.equal(warning.status,409);assert.equal((await warning.json()).code,'schedule_conflict');assert.equal(f.writes.length,0);assert.equal((await f.call('reschedule',{...body,confirmConflict:true})).status,200);assert.equal(f.writes.length,1);
+ const clear=await fixture();clear.graph.collection=async()=>[{...other,staffMemberIds:['unrelated-staff']},{...other,id:'adjacent',endDateTime:{dateTime:'2026-12-04T06:07:00Z'}}];assert.equal((await clear.call('reschedule',{...await clear.payload(),scheduleMode:'custom',customDate:'2026-12-04',customTime:'10:07'})).status,200);
+});
+test('the public booking API cannot use the admin custom time override',async()=>{
+ const f=await fixture(),{handleBooking}=await import('../lib/booking-api.mjs');const body={...await f.payload(),scheduleMode:'custom',customDate:'2026-12-04',customTime:'23:17',slotToken:'invalid',name:'Guest',email:'guest@example.invalid',phone:'+971529972923',consent:true};
+ const response=await handleBooking(new Request('https://example.com/api/booking/appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),f.env,{graph:f.graph,now:f.now});assert.equal(response.status,409);assert.equal(f.writes.length,0);
+});

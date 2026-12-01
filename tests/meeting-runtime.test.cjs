@@ -18,11 +18,13 @@ test('calendar import, D1 history, admin reschedule and branded redirect run in 
  const view=await(await manageConsultation(new Request('https://example.com/api/consultations/'+id),env,{graph,now})).json();
  const body={requestId:crypto.randomUUID(),version:view.version,confirm:true,slotToken:await signSlot(env,{start:'2026-12-03T08:00:00.000Z',service:'consultation',exp:now()+600000})};
  const changed=await(await meetingOperation(new Request('https://example.com/api/consultations/'+id+'/reschedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),env,{graph,now})).json();
+ const customBody={requestId:crypto.randomUUID(),version:changed.meeting?.version,confirm:true,scheduleMode:'custom',customDate:'2030-02-20',customTime:'23:17'};
+ const custom=await(await meetingOperation(new Request('https://example.com/api/consultations/'+id+'/reschedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(customBody)}),env,{graph,now})).json();
  const redirected=await redirectMeeting(new Request(view.brandedUrl),env,{graph});
- return Response.json({synced:synced.ok,count:list.items.length,changed:changed.state,history:changed.meeting?.history.map(h=>h.kind),writes,redirectStatus:redirected.status,target:redirected.headers.get('Location')});
+ return Response.json({synced:synced.ok,count:list.items.length,changed:changed.state,custom:custom.state,customStart:custom.meeting?.start,history:changed.meeting?.history.map(h=>h.kind),writes,redirectStatus:redirected.status,target:redirected.headers.get('Location')});
  }};`;
  const script=buildSync({stdin:{contents:source,resolveDir:path.resolve(__dirname,'..'),sourcefile:'meeting-runtime-entry.mjs'},bundle:true,format:'esm',platform:'browser',write:false}).outputFiles[0].text;
  const options={modules:true,compatibilityDate:'2026-08-07',script,d1Databases:['BOOKING_DB'],bindings:{SESSION_SECRET:'runtime-test-signing-key-12345678901234567890'}};
  const mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);
- try{const result=await(await mf.dispatchFetch('http://localhost/')).json();assert.equal(result.synced,true);assert.equal(result.count,1);assert.equal(result.changed,'confirmed');assert(result.history.includes('rescheduled'));assert.equal(result.writes,1);assert.equal(result.redirectStatus,302);assert.equal(result.target,'https://teams.microsoft.com/l/meetup-join/runtime?key=test');}finally{await mf.dispose();}
+ try{const result=await(await mf.dispatchFetch('http://localhost/')).json();assert.equal(result.synced,true);assert.equal(result.count,1);assert.equal(result.changed,'confirmed');assert.equal(result.custom,'confirmed');assert.equal(result.customStart,'2030-02-20T19:17:00.000Z');assert(result.history.includes('rescheduled'));assert.equal(result.writes,2);assert.equal(result.redirectStatus,302);assert.equal(result.target,'https://teams.microsoft.com/l/meetup-join/runtime?key=test');}finally{await mf.dispose();}
 });

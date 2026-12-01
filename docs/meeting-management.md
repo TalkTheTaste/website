@@ -6,6 +6,8 @@ Changes are detected when the calendar refreshes and by the scheduled sync descr
 
 Create, edit and reschedule currently support the configured free 30-minute consultation service. Other services can be imported, viewed, joined and cancelled; the admin explains when scheduling/details must be changed in Microsoft Bookings. Cancellation requires a reason and explicit acknowledgement when customers share a meeting. Admin-arranged meetings record administrator authorization, without inventing visitor consent.
 
+Admin rescheduling defaults to a custom Dubai date and time. It permits any future minute, including outside public working hours, lead times and advance limits, while retaining the meeting's duration and assigned staff. Overlapping Bookings appointments for that staff require an explicit acknowledgement before Microsoft is updated. The available-slot picker remains an alternative. Public bookings retain their existing availability checks and cannot use this administrator override.
+
 ## Branded links and invitations
 
 Copy meeting link returns `https://talkthetaste.com/meeting/<48-character private token>`. Its token is deterministic from the complete Microsoft join URL and appointment identifier. A numeric Teams meeting ID is not used as a public lookup key because it is not secret and does not contain all Teams access parameters.
