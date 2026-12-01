@@ -34,9 +34,7 @@ button { font-family:inherit; cursor:pointer; }
     padding:52px 48px; width:100%; max-width:440px; text-align:center;
 }
 .login-logo { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:32px; }
-.login-bars { display:flex; align-items:flex-end; gap:4px; }
-.login-bar { width:8px; background:var(--gold); border-radius:2px; }
-.login-bar:nth-child(1){height:18px} .login-bar:nth-child(2){height:26px} .login-bar:nth-child(3){height:18px}
+.login-brand-logo { display:block; width:40px; height:40px; object-fit:contain; flex-shrink:0; }
 .login-logo-text { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; }
 .login-box h1 { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; margin-bottom:6px; }
 .login-box p { font-size:14px; color:var(--gray); margin-bottom:36px; }
@@ -69,9 +67,7 @@ button { font-family:inherit; cursor:pointer; }
 }
 .sidebar-header { padding:24px 20px; border-bottom:1px solid var(--border); }
 .sidebar-logo { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
-.sidebar-bars { display:flex; align-items:flex-end; gap:3px; }
-.sidebar-bar { width:6px; background:var(--gold); border-radius:1.5px; }
-.sidebar-bar:nth-child(1){height:14px}.sidebar-bar:nth-child(2){height:20px}.sidebar-bar:nth-child(3){height:14px}
+.sidebar-brand-logo { display:block; width:30px; height:30px; object-fit:contain; flex-shrink:0; }
 .sidebar-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:800; }
 .sidebar-tag { font-size:10px; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
 
@@ -293,11 +289,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
 <div id="loginScreen" role="main">
     <div class="login-box">
         <div class="login-logo">
-            <div class="login-bars">
-                <div class="login-bar"></div>
-                <div class="login-bar"></div>
-                <div class="login-bar"></div>
-            </div>
+            <img class="login-brand-logo" src="/assets/logo.png" alt="TalkTheTaste" width="40" height="40">
             <span class="login-logo-text">Talk The Taste</span>
         </div>
         <h1>Welcome back.</h1>
@@ -316,7 +308,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
     <div class="sidebar" role="complementary" aria-label="Website administration">
         <div class="sidebar-header">
             <div class="sidebar-logo">
-                <div class="sidebar-bars"><div class="sidebar-bar"></div><div class="sidebar-bar"></div><div class="sidebar-bar"></div></div>
+                <img class="sidebar-brand-logo" src="/assets/logo.png" alt="TalkTheTaste" width="30" height="30">
                 <span class="sidebar-name">TTT Admin</span>
             </div>
             <div class="sidebar-tag">Content Management</div>
