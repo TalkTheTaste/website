@@ -143,6 +143,11 @@ app.get('/api/sync', auth, (req, res) => {
 // ── PROJECTS ────────────────────────────────────────────────
 // Booking endpoints share the Cloudflare handler and use SQLite for Node previews.
 let bookingDB;
+app.get(['/address', '/address/'], (req, res) => {
+ res.set('Cache-Control', 'no-store');
+ res.set('X-Robots-Tag', 'noindex, nofollow');
+ res.redirect(302, 'https://maps.app.goo.gl/cTcp5f2nmafM7dwz8');
+});
 app.get('/meeting/:code',async(req,res)=>{
  try{if(!bookingDB)bookingDB=require('./lib/booking-node-db.cjs')(path.join(DATA,'booking.sqlite'));const {redirectMeeting}=await import('./lib/meeting-links.mjs');const response=await redirectMeeting(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`),{...process.env,BOOKING_DB:bookingDB});res.status(response.status);response.headers.forEach((value,key)=>res.set(key,value));res.send(await response.text());}catch{res.status(503).type('text').send('Meeting links are temporarily unavailable.');}
 });
