@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://talkthetaste.com/</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/"/>
+    <image:image>
+      <image:loc>https://talkthetaste.com/assets/site/home-hero.jpg</image:loc>
+      <image:title>Talk The Taste creative agency Dubai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/services</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/services"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/about</loc>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/about"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/work</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://talkthetaste.com/assets/site/restaurant-brand-launch.jpg</image:loc>
+      <image:title>Dubai restaurant brand launch case study</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/pricing</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/blog</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/contact</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/contact"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/privacy-policy</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/terms-and-conditions</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/social-media-marketing-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/web-design-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/branding-agency-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/video-production-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/mobile-app-development-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/custom-software-development-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/marketing-strategy-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/content-creation-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/restaurant-marketing-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/restaurant-marketing-dubai"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/restaurant-marketing-dubai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/restaurant-marketing-dubai"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/restaurant-branding-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/ar/</loc>
+    <lastmod>2026-09-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/ar/services/</loc>
+    <lastmod>2026-09-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/services"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/ar/about/</loc>
+    <lastmod>2026-09-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/about"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/ar/contact/</loc>
+    <lastmod>2026-09-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/contact"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/ar/restaurant-marketing-dubai/</loc>
+    <lastmod>2026-09-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://talkthetaste.com/restaurant-marketing-dubai"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://talkthetaste.com/ar/restaurant-marketing-dubai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://talkthetaste.com/restaurant-marketing-dubai"/>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/ar/blog/restaurant-marketing-dubai/</loc>
+    <lastmod>2026-09-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/food-photography-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/restaurant-launch-marketing-dubai</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/blog/how-to-market-a-restaurant-in-dubai/</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <image:image>
+      <image:loc>https://talkthetaste.com/assets/site/restaurant-brand-launch.jpg</image:loc>
+      <image:title>How to market a restaurant in Dubai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/blog/what-is-included-in-social-media-management-dubai/</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <image:image>
+      <image:loc>https://talkthetaste.com/assets/site/social-growth-campaign.jpg</image:loc>
+      <image:title>What is included in social media management in Dubai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/blog/what-should-a-dubai-business-website-include/</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <image:image>
+      <image:loc>https://talkthetaste.com/assets/site/delivery-web-app.jpg</image:loc>
+      <image:title>What should a Dubai business website include</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://talkthetaste.com/blog/how-to-choose-a-marketing-agency-in-dubai/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://talkthetaste.com/assets/site/home-hero.jpg</image:loc>
+      <image:title>How to choose a marketing agency in Dubai</image:title>
+    </image:image>
+  </url>
+  <url><loc>https://talkthetaste.com/paid-advertising-dubai</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://talkthetaste.com/marketing-agency-orange-county</loc><lastmod>2026-11-21</lastmod></url>
+  <url>
+    <loc>https://talkthetaste.com/book-consultation</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

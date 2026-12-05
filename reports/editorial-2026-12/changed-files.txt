@@ -1,0 +1,33 @@
+_routes.json
+admin.html
+assets/pages/journal-shell.txt
+assets/pages/sitemap-base.xml.txt
+blog.html
+book-consultation.html
+contact.html
+css/journal.css
+css/admin-editorial.css
+functions/api/[[path]].js
+functions/blog/[slug].js
+functions/blog/index.js
+functions/sitemap.xml.js
+js/consultation.js
+js/data.js
+js/journal.js
+js/admin-editorial.js
+js/journal-media.js
+lib/journal-data.mjs
+lib/journal-view.mjs
+lib/journal-media.mjs
+lib/editorial-validation.mjs
+post-template.asset
+post.html
+scripts/render-journal.cjs
+scripts/publish-editorial.mjs
+scripts/report-editorial.mjs
+server.js
+data/editorial-series.mjs
+tests/editorial.test.cjs
+tests/browser/editorial.spec.cjs
+assets/editorial/ (28 optimised image derivatives)
+reports/editorial-2026-12/ (audit, source records, report, screenshots)

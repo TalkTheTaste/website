@@ -53,7 +53,7 @@ function read(file)        { try { return JSON.parse(fs.readFileSync(file, 'utf8
 function write(file, data) { fs.writeFileSync(file, JSON.stringify(data, null, 2)); }
 function isPostLive(post, now = Date.now()) {
     if (!post) return false;
-    if (post.status === 'draft') return false;
+    if (post.status === 'draft'||post.status==='archived') return false;
     if (post.status === 'scheduled') return post.scheduledAt && new Date(post.scheduledAt).getTime() <= now;
     return true;
 }
@@ -81,6 +81,7 @@ app.use((req, res, next) => {
     }
     next();
 });
+app.get('/sitemap.xml',(req,res)=>renderDetail(req,res,'./functions/sitemap.xml.js'));
 app.use(express.static(PUBLIC, { index: 'index.html', maxAge: 0 }));
 const attempts = new Map();
 function rateLimit(bucket, limit, windowMs) {
@@ -150,7 +151,7 @@ app.post('/api/media',auth,express.raw({type:'image/*',limit:'20mb'}),async(req,
 });
 app.get('/api/storage',auth,async(req,res)=>{try{const {mediaStats}=await import('./lib/cms-media.mjs');res.json(await mediaStats(cmsEnvironment()));}catch{res.status(503).json({error:'Storage usage is temporarily unavailable.'});}});
 app.all('/media/:key',async(req,res)=>{try{const {serveMedia}=await import('./lib/cms-media.mjs');const response=await serveMedia(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:req.method,headers:req.headers}),cmsEnvironment(),req.params.key);response.headers.forEach((v,k)=>res.set(k,v));res.status(response.status).send(Buffer.from(await response.arrayBuffer()));}catch{res.status(503).send('Media is temporarily unavailable.');}});
-async function saveCMS(req,res,kind){try{const {offloadImages}=await import('./lib/cms-media.mjs');const data=await offloadImages(req.body,kind,cmsEnvironment());write(FILES[kind],data);res.json({ok:true,data});}catch(e){res.status(e.status||503).json({error:e.status?e.message:'Your content could not be saved. The editor has been kept open.'});}}
+async function saveCMS(req,res,kind){try{if(kind==='posts'){const {validateEditorialPosts}=await import('./lib/editorial-validation.mjs');validateEditorialPosts(req.body,read(FILES.posts));}const {offloadImages}=await import('./lib/cms-media.mjs');const data=await offloadImages(req.body,kind,cmsEnvironment());write(FILES[kind],data);res.json({ok:true,data});}catch(e){res.status(e.status||503).json({error:e.status?e.message:'Your content could not be saved. The editor has been kept open.'});}}
 app.get(['/address', '/address/'], (req, res) => {
  res.set('Cache-Control', 'no-store');
  res.set('X-Robots-Tag', 'noindex, nofollow');
@@ -202,6 +203,12 @@ app.post('/api/projects/save', auth, (req, res) => saveCMS(req,res,'projects'));
 
 // ── POSTS ────────────────────────────────────────────────────
 app.get('/api/posts',       (req, res) => res.json(read(FILES.posts).filter(isPostLive)));
+app.get('/api/posts/preview',auth,async(req,res)=>{
+ const post=read(FILES.posts).find(p=>p.slug===req.query.slug);if(!post)return res.status(404).send('Post not found');
+ const {renderJournalArticle}=await import('./lib/journal-view.mjs');
+ const html=await renderJournalArticle(fs.readFileSync(path.join(PUBLIC,'assets/pages/journal-shell.txt'),'utf8'),post,read(FILES.posts));
+ res.set({'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}).send(html.replace(/(<meta name="robots" content=")[^"]*/,'$1noindex, nofollow'));
+});
 app.post('/api/posts/save', auth, (req, res) => saveCMS(req,res,'posts'));
 
 // ── SETTINGS ─────────────────────────────────────────────────

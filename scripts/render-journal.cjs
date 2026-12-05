@@ -14,6 +14,7 @@ const root=path.resolve(__dirname,'..');
  .replace(/\b(src|href)=(["'])(css\/|js\/|assets\/|images\/)/g,'$1=$2/$3')
  .replace('</body>',`<script src="/js/journal.js?v=${version}" data-ttt-page></script></body>`);
  fs.mkdirSync(path.join(root,'assets/pages'),{recursive:true});
+ fs.copyFileSync(path.join(root,'sitemap.xml'),path.join(root,'assets/pages/sitemap-base.xml.txt'));
  fs.writeFileSync(path.join(root,'assets/pages/journal-shell.txt'),shell);
  fs.writeFileSync(path.join(root,'post-template.asset'),shell);
  fs.writeFileSync(path.join(root,'blog.html'),await renderJournalIndex(shell,JOURNAL_CATALOG));

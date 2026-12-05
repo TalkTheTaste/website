@@ -119,3 +119,46 @@
 #journal-page .jr-card .jr-link { margin-top:auto; }
 #journal-page .jr-card p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 #journal-page .jr-featured .jr-link { margin-top:20px; }
+
+/* Editable editorial compositions. These names are allowlisted by the renderer. */
+#journal-page .jr-prose{min-width:0}
+#journal-page .jr-prose figure{margin:36px 0}
+#journal-page .jr-prose img{width:100%;height:auto;display:block;aspect-ratio:1200/630;object-fit:cover;background:#f4f3ee}
+#journal-page .jr-prose figcaption{font-size:12px;line-height:1.6;color:#62625b;margin-top:10px}
+#journal-page .ed-note{border-left:4px solid #e5d527;background:#f7f7f2;padding:24px;margin:32px 0}
+#journal-page .ed-kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#5e5d54}
+#journal-page .ed-split,#journal-page .ed-asymmetric{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin:48px 0}
+#journal-page .ed-asymmetric{grid-template-columns:1.25fr .75fr;align-items:start}
+#journal-page .ed-split figure,#journal-page .ed-asymmetric figure{margin:0}
+#journal-page .ed-split img,#journal-page .ed-asymmetric img{aspect-ratio:4/5}
+#journal-page .ed-journey,#journal-page .ed-roadmap{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:1px;background:#d9d9d0;border:1px solid #d9d9d0;margin:30px 0}
+#journal-page .ed-journey li,#journal-page .ed-roadmap li{counter-increment:step;background:#fafaf7;margin:0;padding:24px}
+#journal-page .ed-journey li:before,#journal-page .ed-roadmap li:before{content:'0' counter(step);display:block;font-size:12px;font-weight:700;color:#5d5d52;margin-bottom:12px}
+#journal-page .ed-checklist{padding:24px 24px 24px 48px;border:1px solid #d7d7cc;background:#fbfbf7}
+#journal-page .ed-table{overflow-x:auto;max-width:100%;margin:32px 0}
+#journal-page .ed-table table{width:100%;font-size:15px;border-collapse:collapse;line-height:1.6}
+#journal-page .ed-table th{background:#171713;color:white;text-align:left}
+#journal-page .ed-table th,#journal-page .ed-table td{padding:16px;border-bottom:1px solid #d7d7cc;vertical-align:top;min-width:110px}
+#journal-page .ed-cta{margin:40px 0;padding:28px;border:1px solid #d7d7cc}
+#journal-page .ed-cta h2,#journal-page .ed-cta h3{margin:0 0 14px}
+#journal-page .ed-cta p{margin:0 0 20px}
+#journal-page .ed-cta-subtle{padding:18px 0;border:0;border-block:1px solid #d7d7cc;font-size:16px}
+#journal-page .ed-cta-middle{background:#f7f7f0}
+#journal-page .ed-cta-final{background:#151512;color:#fff;padding:40px}
+#journal-page .ed-cta-final h2,#journal-page .ed-cta-final p{color:#fff}
+#journal-page .ed-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:#e5d527;color:#161611!important;font-size:15px;font-weight:700;text-decoration:none!important;border:1px solid #e5d527;line-height:1.5;text-align:center}
+#journal-page .ed-button:focus-visible{outline:3px solid #686859;outline-offset:4px}
+#journal-page .post-layout-images{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#journal-page .post-layout-feature .post-layout-images{grid-template-columns:1fr}
+#journal-page .post-layout-trio .post-layout-images{grid-template-columns:repeat(3,minmax(0,1fr))}
+#journal-page .post-layout-gallery .post-layout-images{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){#journal-page .ed-split,#journal-page .ed-asymmetric{grid-template-columns:1fr;gap:20px}#journal-page .ed-journey,#journal-page .ed-roadmap{grid-template-columns:1fr}#journal-page .ed-cta-final{padding:26px}#journal-page .ed-button{width:100%}#journal-page .post-layout-trio .post-layout-images{grid-template-columns:1fr}#journal-page .ed-table th,#journal-page .ed-table td{padding:12px;min-width:95px}}
+#journal-page .jr-article-cover figcaption{font-size:12px;color:#64645c;padding-top:10px}
+#journal-page .jr-prose .ed-journey,#journal-page .jr-prose .ed-roadmap{padding:0}
+#journal-page[data-editorial="pricing"] .jr-article-header{border-bottom:4px solid #e5d527;margin-bottom:36px}
+#journal-page[data-editorial="technology"] .jr-article-header{border-left:5px solid #e5d527;padding-left:28px}
+#journal-page[data-editorial="clinic"] .jr-article-header{padding-bottom:64px}
+#journal-page[data-editorial="clinic"] .jr-deck{max-width:650px}
+#journal-page[data-editorial="hospitality"] .jr-article-cover{max-width:1200px}
+#journal-page[data-editorial="diagnostic"] .jr-label{font-family:monospace;letter-spacing:.12em}
+#journal-page[data-editorial="roadmap"] .jr-article-header{border-top:8px solid #e5d527}

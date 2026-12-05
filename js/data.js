@@ -132,7 +132,7 @@ const TTT = {
     },
     isPostLive(post, now = new Date()) {
         if (!post) return false;
-        if (post.status === 'draft') return false;
+        if (post.status === 'draft'||post.status==='archived') return false;
         if (post.status === 'scheduled') {
             if (!post.scheduledAt) return false;
             return new Date(post.scheduledAt).getTime() <= now.getTime();

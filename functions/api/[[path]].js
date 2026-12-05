@@ -7,6 +7,9 @@ import {syncCalendar} from '../../lib/booking-calendar.mjs';
 import {sendWhatsApp} from '../../lib/callmebot.mjs';
 import {whatsappDiagnostics} from '../../lib/whatsapp-diagnostics.mjs';
 import {mediaUpload,mediaStats,offloadImages} from '../../lib/cms-media.mjs';
+import {fetchAsset} from '../../lib/page-assets.mjs';
+import {renderJournalArticle} from '../../lib/journal-view.mjs';
+import {validateEditorialPosts} from '../../lib/editorial-validation.mjs';
 
 import { DEFAULT_POSTS } from '../../data/default-posts.js';
 
@@ -144,6 +147,14 @@ async function routeRequest(path, request, env) {
     return saveBody(request, env, 'projects', []);
   }
 
+  if(path==='/posts/preview'&&request.method==='GET'){
+    await requireAuth(request,env);
+    const posts=await readStore(env,'posts'),post=posts.find(p=>p.slug===new URL(request.url).searchParams.get('slug'));
+    if(!post)return new Response('Post not found',{status:404});
+    const shell=await fetchAsset(request,env,'/assets/pages/journal-shell.txt');
+    const html=(await renderJournalArticle(await shell.text(),post,posts)).replace(/(<meta name="robots" content=")[^"]*/, '$1noindex, nofollow');
+    return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+  }
   if (path === '/posts' && request.method === 'GET') {
     const posts = await readStore(env, 'posts');
     return json(posts.filter(isPostLive));
@@ -695,6 +706,7 @@ function validateShortlinks(value) {
 async function saveBody(request, env, key, fallback) {
   if(Number(request.headers.get('Content-Length'))>20*1024*1024)throw Object.assign(new Error('Upload images separately before saving this content.'),{status:413});
   let body;try{body=await request.json();}catch{throw Object.assign(new Error('Invalid content. Your editor has been kept open.'),{status:400});}
+  if(key==='posts')validateEditorialPosts(body,await readStore(env,'posts'));
   if(key==='posts'||key==='projects')body=await offloadImages(body,key,env);
   await writeStore(env, key, body);
   return json({ ok: true, data:body });
@@ -788,7 +800,7 @@ function isOutdatedSeedData(key, value) {
 
 function isPostLive(post, now = Date.now()) {
   if (!post) return false;
-  if (post.status === 'draft') return false;
+  if (post.status === 'draft'||post.status==='archived') return false;
   if (post.status === 'scheduled') {
     return post.scheduledAt && new Date(post.scheduledAt).getTime() <= now;
   }

@@ -282,6 +282,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
     <script defer src="/js/analytics.js?v=20261109"></script>
 <link rel="stylesheet" href="/css/fonts.css?v=20261109">
 <link rel="stylesheet" href="/css/admin.css?v=20261130-meetings4">
+<link rel="stylesheet" href="/css/admin-editorial.css?v=20261205-editorial1">
 </head>
 <body>
 
@@ -708,6 +709,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
                         <option value="published">Publish now</option>
                         <option value="scheduled">Schedule</option>
                         <option value="draft">Draft</option>
+                        <option value="archived">Archived</option>
                     </select>
                 </div>
                 <div class="fg"><label>Time Zone</label>
@@ -789,7 +791,9 @@ tr:hover td { background:rgba(255,255,255,.015); }
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<script src="js/data.js?v=20261205-storage7"></script>
+<script src="/js/journal-media.js?v=20261205-editorial1"></script>
+<script src="/js/admin-editorial.js?v=20261205-editorial1"></script>
+<script src="js/data.js?v=20261205-editorial1"></script>
 <script src="/js/cms-storage.js?v=20261205-storage7"></script>
 <dialog id="cancelConsultationDialog" class="consultation-dialog" aria-labelledby="cancelConsultationTitle">
     <form id="cancelConsultationForm">
@@ -1332,7 +1336,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
                 <td>${postStatusBadge(p)}</td>
                 <td style="font-size:12px;color:var(--gray)">${postDateLabel(p)}</td>
                 <td><div class="row-actions">
-                    <a class="btn-sm" href="post.html?id=${p.slug}${TTT.isPostLive(p) ? '' : '&preview=1'}" target="_blank">${TTT.isPostLive(p) ? 'View' : 'Preview'}</a>
+                    <a class="btn-sm" href="${TTT.isPostLive(p)?'/blog/'+encodeURIComponent(p.slug)+'/':'/api/posts/preview?slug='+encodeURIComponent(p.slug)}" target="_blank">${TTT.isPostLive(p) ? 'View' : 'Preview'}</a>
                     <button class="btn-sm" onclick="openPostForm('${p.id}')">Edit</button>
                     <button class="btn-sm danger" onclick="deletePost('${p.id}')">Delete</button>
                 </div></td>
@@ -1341,6 +1345,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
     }
 
     function postStatusBadge(p) {
+        if(p.status==='archived')return '<span class="td-badge">Archived</span>';
         if (p.status === 'draft') return '<span style="font-size:12px;color:var(--gray)">Draft</span>';
         if (p.status === 'scheduled' && !TTT.isPostLive(p)) return '<span class="td-badge">Scheduled</span>';
         const label = p.featured ? 'Live + Featured' : 'Live';
@@ -1371,6 +1376,11 @@ tr:hover td { background:rgba(255,255,255,.015); }
         document.getElementById('postScheduleAt').value = p && p.scheduledAt ? utcToDatetimeLocal(p.scheduledAt, p.scheduledTimezone || 'Asia/Dubai') : '';
         updateScheduleFields();
         resetLayoutBuilder();
+        TTTEditorial.load(p);
+        if(p?.layoutBlocks?.length){
+            const block=p.layoutBlocks[0];document.getElementById('postLayoutHeading').value=block.heading||'';document.getElementById('postLayoutText').value=block.text||'';
+            const image=block.images?.[0];if(image){layoutImages=[{src:image.src||'',alt:image.alt||'',credit:image.credit||'',source:image.source||''}];document.getElementById('postLayoutSelect').value='feature';renderLayoutSlots();}
+        }
         // Thumbnail
         const thumbData = p ? (p.thumbnail || '') : '';
         document.getElementById('postThumbData').value = thumbData;
@@ -1405,6 +1415,16 @@ tr:hover td { background:rgba(255,255,255,.015); }
         gallery: { label:'Five image gallery', images:5, className:'gallery' },
     };
     let layoutImages = [];
+    let editingLayout = null;
+    document.getElementById('postContent').addEventListener('dblclick',event=>{
+        const block=event.target.closest('.post-layout-block');if(!block)return;
+        const key=Object.keys(POST_LAYOUTS).find(key=>block.classList.contains('post-layout-'+key));if(!key)return;
+        editingLayout=block;document.getElementById('postLayoutSelect').value=key;
+        document.getElementById('postLayoutHeading').value=block.querySelector('h2,h3')?.textContent||'';
+        document.getElementById('postLayoutText').value=block.querySelector('p')?.textContent||'';
+        layoutImages=[...block.querySelectorAll('img')].map(img=>({src:img.getAttribute('src'),alt:img.alt,credit:img.closest('figure')?.querySelector('figcaption')?.textContent||'',source:img.closest('figure')?.querySelector('figcaption a')?.href||''}));renderLayoutSlots();
+        document.getElementById('insertLayoutBtn').textContent='Update selected layout';
+    });
 
     document.getElementById('postStatus').addEventListener('change', updateScheduleFields);
     document.getElementById('postScheduleTz').addEventListener('change', () => {
@@ -1436,61 +1456,34 @@ tr:hover td { background:rgba(255,255,255,.015); }
     }
 
     function resetLayoutBuilder() {
+        editingLayout=null;document.getElementById('insertLayoutBtn').textContent='Insert Layout';
         const layout = POST_LAYOUTS[document.getElementById('postLayoutSelect').value] || POST_LAYOUTS.feature;
-        layoutImages = Array(layout.images).fill('');
+        layoutImages = Array.from({length:layout.images},()=>({src:'',alt:''}));
         document.getElementById('postLayoutHeading').value = '';
         document.getElementById('postLayoutText').value = '';
         renderLayoutSlots();
     }
 
     function renderLayoutSlots() {
-        const layout = POST_LAYOUTS[document.getElementById('postLayoutSelect').value] || POST_LAYOUTS.feature;
-        document.getElementById('postLayoutHelp').textContent = `${layout.label} requires ${layout.images} image${layout.images === 1 ? '' : 's'}.`;
-        document.getElementById('postLayoutSlots').innerHTML = layoutImages.map((src, index) => `
-            <div class="layout-slot">
-                <div class="layout-slot-title">Image ${index + 1} of ${layout.images}</div>
-                <label class="btn-sm" style="text-align:center;cursor:pointer;">
-                    Upload
-                    <input type="file" accept="image/*" data-layout-image="${index}" style="display:none">
-                </label>
-                <button type="button" class="btn-sm danger" data-layout-clear="${index}" style="${src ? '' : 'display:none'}">Remove</button>
-                <div class="layout-slot-preview" style="${src ? 'display:block' : ''}">${src ? `<img src="${src}" alt="Layout image ${index + 1}">` : ''}</div>
-            </div>
-        `).join('');
-        document.querySelectorAll('[data-layout-image]').forEach(input => {
-            input.addEventListener('change', function() {
-                const file = this.files[0];
-                const index = Number(this.dataset.layoutImage);
-                if (!file) return;
-                TTT.resizeImage(file, 900, 650, 0.72, (b64) => {
-                    if (!b64) { toast('Image could not be loaded', 'error'); return; }
-                    layoutImages[index] = b64;
-                    renderLayoutSlots();
-                });
-                this.value = '';
-            });
-        });
-        document.querySelectorAll('[data-layout-clear]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                layoutImages[Number(btn.dataset.layoutClear)] = '';
-                renderLayoutSlots();
-            });
-        });
+        const host=document.getElementById('postLayoutSlots');host.replaceChildren();
+        layoutImages.forEach((image,index)=>{const slot=document.createElement('div');host.append(slot);TTTEditorial.picker(slot,image,value=>layoutImages[index]=value);});
+        document.getElementById('postLayoutHelp').textContent='Upload an image or use a stable HTTPS URL. Add alt text to each image.';
+        return;
     }
-
     function insertLayoutBlock() {
         const key = document.getElementById('postLayoutSelect').value;
         const layout = POST_LAYOUTS[key] || POST_LAYOUTS.feature;
-        if (layoutImages.some(src => !src)) {
+        if (layoutImages.some(image => !image.src||!image.alt)) {
             toast(`Upload all ${layout.images} required layout images first`, 'error');
             return;
         }
         const heading = escapeHtml(document.getElementById('postLayoutHeading').value.trim());
         const text = escapeHtml(document.getElementById('postLayoutText').value.trim()).replace(/\n+/g, '<br>');
-        const images = layoutImages.map((src, i) => `<figure><img src="${src}" alt="${heading || layout.label} image ${i + 1}"></figure>`).join('');
+        const images = layoutImages.map(TTTEditorial.imageHTML).join('');
         const html = `<section class="post-layout-block post-layout-${layout.className}">${heading ? `<h2>${heading}</h2>` : ''}${text ? `<p>${text}</p>` : ''}<div class="post-layout-images">${images}</div></section><p><br></p>`;
         document.getElementById('postContent').focus();
-        document.execCommand('insertHTML', false, html);
+        if(editingLayout?.isConnected)editingLayout.replaceWith(document.createRange().createContextualFragment(html));
+        else document.execCommand('insertHTML', false, html);
         resetLayoutBuilder();
         toast('Layout inserted', 'success');
     }
@@ -1601,6 +1594,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
         if (!document.getElementById('postExcerpt').value.trim()) { toast('Excerpt is required', 'error'); return false; }
         if (!document.getElementById('postContent').innerHTML.trim()) { toast('Post content is required', 'error'); return false; }
         const data = {
+            ...TTTEditorial.save(),
             title, slug,
             category: document.getElementById('postCat').value,
             date: document.getElementById('postDate').value,
@@ -1633,10 +1627,10 @@ tr:hover td { background:rgba(255,255,255,.015); }
         const statusEl = document.getElementById('postSaveStatus');
         statusEl.style.display = 'block';
         statusEl.removeAttribute('role');
-        statusEl.innerHTML = `<span style="color:#22C55E">✓ Saved at ${now}</span> - <a href="post.html?id=${savedSlug}${TTT.isPostLive(result) ? '' : '&preview=1'}" target="_blank" style="color:var(--gold)">${TTT.isPostLive(result) ? 'View post' : 'Preview post'} →</a>`;
+        statusEl.innerHTML = `<span style="color:#22C55E">✓ Saved at ${now}</span> - <a href="${TTT.isPostLive(result)?'/blog/'+encodeURIComponent(savedSlug)+'/':'/api/posts/preview?slug='+encodeURIComponent(savedSlug)}" target="_blank" style="color:var(--gold)">${TTT.isPostLive(result) ? 'View post' : 'Preview post'} →</a>`;
         renderPosts(); renderDashboard(); refreshCounts(); updateStorageUsage();
         if (andPreview) {
-            const target='post.html?id='+encodeURIComponent(savedSlug)+(TTT.isPostLive(result)?'':'&preview=1');
+            const target=TTT.isPostLive(result)?'/blog/'+encodeURIComponent(savedSlug)+'/':'/api/posts/preview?slug='+encodeURIComponent(savedSlug);
             if(previewWindow){previewWindow.opener=null;previewWindow.location.href=target;}else toast('Post saved. Use the preview link above.','success');
         } else {
             const verb = status === 'scheduled' ? 'scheduled' : status === 'draft' ? 'saved as draft' : (id ? 'updated' : 'published');
