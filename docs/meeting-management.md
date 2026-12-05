@@ -8,6 +8,16 @@ Create, edit and reschedule currently support the configured free 30-minute cons
 
 Admin rescheduling defaults to a custom Dubai date and time. It permits any future minute, including outside public working hours, lead times and advance limits, while retaining the meeting's duration and assigned staff. Overlapping Bookings appointments for that staff require an explicit acknowledgement before Microsoft is updated. The available-slot picker remains an alternative. Public bookings retain their existing availability checks and cannot use this administrator override.
 
+## New meeting options
+
+The New Meeting modal defaults to **Meet now**, with **Choose any date and time** and **Available booking slots** as alternatives. Meet now and custom creation bypass public slot availability, support a selected duration and preserve Dubai time. Fixed-slot meetings use the configured service duration and recheck the signed slot before creating an appointment. An empty date never prevents switching to Meet now or custom time.
+
+Attendee invitations are off by default. Link-only meetings use the real configured Bookings staff host as the internal booking contact, with customer email confirmation, SMS, customer reminders and customer self-management disabled. The host must have a valid email in Microsoft Bookings; no fake visitor or placeholder phone is created. Microsoft may still update or notify the host's own calendar. If an attendee invitation is enabled, only the attendee's email is required; name, phone and company are optional, and consultation questions are omitted. These are administrator-arranged meetings, not visitor consent records.
+
+Quick meetings are separate private appointments with capacity one, so they cannot be joined through the public service's group availability. They appear under their meeting title in the admin, with Join, Copy meeting link, Copy invitation, rescheduling and cancellation. The existing detailed-contact editor remains for ordinary consultation records. Quick meeting titles and contacts are retained on the admin record; no automated change introduces additional attendees. Creation uses the existing Bookings app permissions, not a separate Teams/Calendar API permission.
+
+Every creation is claimed under a private request reference before submitting to Microsoft. Retrying an uncertain response reads for confirmation instead of creating a duplicate. A short read-only retry handles delayed Teams join URLs; if Microsoft has not supplied a URL yet, the admin is told to refresh the saved meeting rather than create another one. Test creation and notification requests use mocks; live verification does not add appointments or send test invitations.
+
 ## Branded links and invitations
 
 Copy meeting link returns `https://talkthetaste.com/meeting/<48-character private token>`. Its token is deterministic from the complete Microsoft join URL and appointment identifier. A numeric Teams meeting ID is not used as a public lookup key because it is not secret and does not contain all Teams access parameters.

@@ -12,7 +12,7 @@ test('private consultations support filtering, Dubai times and safe contact deta
   await page.locator('#passInput').fill('browser-test-only-password');
   await page.locator('#loginBtn').click();
   await expect(page.locator('#app.visible')).toBeVisible();
-  await page.getByRole('button',{name:'Consultations',exact:false}).click();
+  await page.getByRole('button',{name:'Meetings',exact:false}).click();
   await expect(page.locator('.consultation-card')).toHaveCount(1);
   await expect(page.locator('.consultation-when')).toContainText('13:00');
   await page.locator('.consultation-card summary').click();
