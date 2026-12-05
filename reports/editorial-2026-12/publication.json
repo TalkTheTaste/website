@@ -1,0 +1,90 @@
+{
+  "release": "2026-12-seven-guides-v1",
+  "commit": "baf35a81c0209c46ebcc22b56d41bd0913c72b64",
+  "publishedAt": "2026-12-05T14:36:19.646Z",
+  "verifiedAt": "2026-12-05T14:38:41.744Z",
+  "timeZone": "Asia/Dubai",
+  "previousRecords": 14,
+  "totalRecords": 20,
+  "archivedDuplicates": [
+    "social-media-management-cost-dubai-6",
+    "social-media-management-cost-dubai-5",
+    "social-media-management-cost-dubai-4",
+    "social-media-management-cost-dubai-3",
+    "social-media-management-cost-dubai-2"
+  ],
+  "unrelatedRecordsPreserved": true,
+  "backupSHA256": "5179294d678bea3e22f5dada638cd39399713791d2284da2939199c280a84eb7",
+  "articles": [
+    {
+      "id": "mxag6waw_0hsu8gu",
+      "title": "How Much Does Social Media Management Cost in Dubai?",
+      "slug": "social-media-management-cost-dubai",
+      "url": "https://talkthetaste.com/blog/social-media-management-cost-dubai/",
+      "status": "published",
+      "date": "2026-12-05",
+      "scheduledAt": "",
+      "publishedAt": "2026-12-05T14:36:19.646Z"
+    },
+    {
+      "id": "editorial-2026-instagram-followers-to-customers-dubai",
+      "title": "Why Your Instagram Followers Aren’t Turning Into Customers",
+      "slug": "instagram-followers-to-customers-dubai",
+      "url": "https://talkthetaste.com/blog/instagram-followers-to-customers-dubai/",
+      "status": "scheduled",
+      "date": "2026-12-06",
+      "scheduledAt": "2026-12-06T06:00:00.000Z",
+      "publishedAt": null
+    },
+    {
+      "id": "editorial-2026-business-website-development-cost-dubai",
+      "title": "How Much Does a Business Website Cost in Dubai?",
+      "slug": "business-website-development-cost-dubai",
+      "url": "https://talkthetaste.com/blog/business-website-development-cost-dubai/",
+      "status": "scheduled",
+      "date": "2026-12-07",
+      "scheduledAt": "2026-12-07T06:00:00.000Z",
+      "publishedAt": null
+    },
+    {
+      "id": "editorial-2026-aesthetic-clinic-marketing-dubai",
+      "title": "Aesthetic Clinic Marketing in Dubai: How to Build Trust and Attract More Patients",
+      "slug": "aesthetic-clinic-marketing-dubai",
+      "url": "https://talkthetaste.com/blog/aesthetic-clinic-marketing-dubai/",
+      "status": "scheduled",
+      "date": "2026-12-08",
+      "scheduledAt": "2026-12-08T06:00:00.000Z",
+      "publishedAt": null
+    },
+    {
+      "id": "editorial-2026-cafe-branding-dubai-launch-guide",
+      "title": "Opening a Café in Dubai? Get Your Branding Right Before You Launch",
+      "slug": "cafe-branding-dubai-launch-guide",
+      "url": "https://talkthetaste.com/blog/cafe-branding-dubai-launch-guide/",
+      "status": "scheduled",
+      "date": "2026-12-09",
+      "scheduledAt": "2026-12-09T06:00:00.000Z",
+      "publishedAt": null
+    },
+    {
+      "id": "editorial-2026-meta-ads-not-generating-leads-dubai",
+      "title": "Spending Money on Meta Ads but Getting No Leads? Here’s What to Check",
+      "slug": "meta-ads-not-generating-leads-dubai",
+      "url": "https://talkthetaste.com/blog/meta-ads-not-generating-leads-dubai/",
+      "status": "scheduled",
+      "date": "2026-12-10",
+      "scheduledAt": "2026-12-10T06:00:00.000Z",
+      "publishedAt": null
+    },
+    {
+      "id": "editorial-2026-dubai-business-marketing-strategy-2027",
+      "title": "How Dubai Businesses Should Prepare Their Marketing Strategy for 2027",
+      "slug": "dubai-business-marketing-strategy-2027",
+      "url": "https://talkthetaste.com/blog/dubai-business-marketing-strategy-2027/",
+      "status": "scheduled",
+      "date": "2026-12-11",
+      "scheduledAt": "2026-12-11T06:00:00.000Z",
+      "publishedAt": null
+    }
+  ]
+}

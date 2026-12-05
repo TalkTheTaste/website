@@ -1,0 +1,303 @@
+{
+  "checkedAt": "2026-12-05T14:39:15.849Z",
+  "articles": [
+    {
+      "slug": "social-media-management-cost-dubai",
+      "publicStatus": 200,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": true,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/social-media-management-cost-dubai/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": false
+    },
+    {
+      "slug": "instagram-followers-to-customers-dubai",
+      "publicStatus": 404,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/instagram-followers-to-customers-dubai/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": null
+    },
+    {
+      "slug": "business-website-development-cost-dubai",
+      "publicStatus": 404,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/business-website-development-cost-dubai/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": null
+    },
+    {
+      "slug": "aesthetic-clinic-marketing-dubai",
+      "publicStatus": 404,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/aesthetic-clinic-marketing-dubai/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": null
+    },
+    {
+      "slug": "cafe-branding-dubai-launch-guide",
+      "publicStatus": 404,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/cafe-branding-dubai-launch-guide/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": null
+    },
+    {
+      "slug": "meta-ads-not-generating-leads-dubai",
+      "publicStatus": 404,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/meta-ads-not-generating-leads-dubai/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": null
+    },
+    {
+      "slug": "dubai-business-marketing-strategy-2027",
+      "publicStatus": 404,
+      "previewStatus": 200,
+      "previewNoindex": true,
+      "inSitemap": false,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "canonical": "https://talkthetaste.com/blog/dubai-business-marketing-strategy-2027/",
+      "ctas": 3,
+      "images": 2,
+      "publicNoindex": null
+    }
+  ],
+  "images": [
+    {
+      "path": "/assets/editorial/social-planning-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 134248
+    },
+    {
+      "path": "/assets/editorial/social-creative-review-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 120532
+    },
+    {
+      "path": "/assets/editorial/instagram-profile-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 69346
+    },
+    {
+      "path": "/assets/editorial/instagram-analytics-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 71158
+    },
+    {
+      "path": "/assets/editorial/website-planning-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 55338
+    },
+    {
+      "path": "/assets/editorial/cafe-interior-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 319604
+    },
+    {
+      "path": "/assets/editorial/cafe-coffee-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 107984
+    },
+    {
+      "path": "/assets/editorial/advertising-analytics-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 80596
+    },
+    {
+      "path": "/assets/editorial/advertising-review-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 87688
+    },
+    {
+      "path": "/assets/editorial/dubai-planning-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 175660
+    },
+    {
+      "path": "/assets/editorial/business-planning-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 131960
+    },
+    {
+      "path": "/assets/editorial/clinic-space-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 60654
+    },
+    {
+      "path": "/assets/editorial/clinic-room-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 44234
+    },
+    {
+      "path": "/assets/editorial/website-responsive-example-1200.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 38224
+    }
+  ],
+  "internalLinks": [
+    {
+      "path": "/pricing",
+      "status": 200
+    },
+    {
+      "path": "/blog",
+      "status": 200
+    },
+    {
+      "path": "/book-consultation",
+      "status": 200
+    },
+    {
+      "path": "/blog/what-is-included-in-social-media-management-dubai/",
+      "status": 200
+    },
+    {
+      "path": "/work",
+      "status": 200
+    },
+    {
+      "path": "/social-media-marketing-dubai",
+      "status": 200
+    },
+    {
+      "path": "/web-design-dubai",
+      "status": 200
+    },
+    {
+      "path": "/blog/why-your-instagram-needs-a-content-calendar-not-just-good-photos-2/",
+      "status": 200
+    },
+    {
+      "path": "/blog/what-should-a-dubai-business-website-include/",
+      "status": 200
+    },
+    {
+      "path": "/marketing-strategy-dubai",
+      "status": 200
+    },
+    {
+      "path": "/food-photography-dubai",
+      "status": 200
+    },
+    {
+      "path": "/branding-agency-dubai",
+      "status": 200
+    },
+    {
+      "path": "/restaurant-launch-marketing-dubai",
+      "status": 200
+    },
+    {
+      "path": "/blog/how-to-market-a-restaurant-in-dubai/",
+      "status": 200
+    },
+    {
+      "path": "/paid-advertising-dubai",
+      "status": 200
+    },
+    {
+      "path": "/blog/how-to-choose-a-marketing-agency-in-dubai/",
+      "status": 200
+    }
+  ],
+  "publicRecords": 9,
+  "privateRecords": 20,
+  "scheduledPrivate": 6,
+  "sitemap": {
+    "status": 200,
+    "noStore": "no-store",
+    "imageNamespaces": 1
+  },
+  "redirects": [
+    {
+      "from": "social-media-management-cost-dubai-2",
+      "status": 301,
+      "to": "https://talkthetaste.com/blog/social-media-management-cost-dubai/"
+    },
+    {
+      "from": "social-media-management-cost-dubai-3",
+      "status": 301,
+      "to": "https://talkthetaste.com/blog/social-media-management-cost-dubai/"
+    },
+    {
+      "from": "social-media-management-cost-dubai-4",
+      "status": 301,
+      "to": "https://talkthetaste.com/blog/social-media-management-cost-dubai/"
+    },
+    {
+      "from": "social-media-management-cost-dubai-5",
+      "status": 301,
+      "to": "https://talkthetaste.com/blog/social-media-management-cost-dubai/"
+    },
+    {
+      "from": "social-media-management-cost-dubai-6",
+      "status": 301,
+      "to": "https://talkthetaste.com/blog/social-media-management-cost-dubai/"
+    }
+  ],
+  "previewRequiresAuth": 401,
+  "robots": {
+    "status": 200
+  },
+  "bookingConfigStatus": 200,
+  "allChecksPassed": true
+}

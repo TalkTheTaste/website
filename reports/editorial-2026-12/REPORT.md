@@ -1,6 +1,6 @@
 # TalkTheTaste Journal release, December 2026
 
-QA completed; publication evidence is generated after the production release.
+Production publication verified; see publication.json and live-verification.json for release and HTTP evidence.
 
 ## Publication schedule
 
@@ -184,3 +184,11 @@ Unrelated homepage animations, AJAX changes, forms and infrastructure were not d
 ## Files and evidence
 
 See changed-files.txt, audit.md, articles.json, images.json, publication.json, live-verification.json and screenshots/. Source additions are in data/editorial-series.mjs, lib/editorial-validation.mjs, lib/journal-media.mjs, js/journal-media.js, js/admin-editorial.js, css/admin-editorial.css, functions/sitemap.xml.js and scripts/publish-editorial.mjs. Existing journal renderer/data, editor, public route/cache handling, sitemap build, CMS validation and consultation context were extended. No database schema migration.
+
+## Production verification
+
+Published 2026-12-05T14:36:19.646Z (18:36 Dubai on 5 December 2026). The live pricing guide returns 200 and is indexed in the XML sitemap; all six future routes return 404 and are absent from the public posts API and sitemap. All seven authenticated previews return 200 with noindex, nofollow headers. This verifies crawl eligibility and visibility rules, not actual Google indexing.
+
+The live admin shows all seven complete records, including SEO fields, thumbnails, authors and the six 10:00 Dubai schedules. Desktop/mobile screenshots were recaptured from production authenticated previews, rather than fixture content. See production-browser.json and screenshots/admin-image-url-editor.png. Fourteen production image files and all sixteen referenced internal routes return 200. The five duplicate URLs redirect with HTTP 301. Booking configuration returns 200; no real booking was created during QA.
+
+The private store now contains 20 records versus 14 before this release: six genuinely new posts were added, the original pricing article updated, and five duplicate copies archived with their original content retained. All unrelated records were preserved. Before-write backups remain outside Git with owner-only access. The observed KV propagation delay is handled by bounded read retries; verification never retries publication writes.
