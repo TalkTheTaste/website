@@ -575,16 +575,15 @@ tr:hover td { background:rgba(255,255,255,.015); }
                     </div>
                     <div class="settings-card">
                         <h3>Data Management</h3>
-                        <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Export all your content as JSON, or reset to demo data.</p>
+                        <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Your content is saved on the server. Uploaded images share a 2 GB media allowance. Export a backup or import your content below.</p>
                         <div id="storageUsage" style="font-size:12px;color:var(--gray);margin-bottom:16px;background:var(--black);border:1px solid var(--border);border-radius:8px;padding:10px 14px;"></div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;">
                             <button class="btn-primary" id="exportData">Export Data (JSON)</button>
                             <button class="btn-secondary" id="importDataBtn">Import JSON</button>
                             <input type="file" id="importFileInput" accept=".json" style="display:none">
-                            <button class="btn-secondary" id="clearImagesBtn" style="border-color:#F59E0B;color:#F59E0B">Clear All Images</button>
-                            <button class="btn-secondary" id="resetDemoBtn" style="border-color:var(--danger);color:var(--danger)">Reset to Demo Data</button>
+                            <button class="btn-secondary" id="clearImagesBtn" style="border-color:#F59E0B;color:#F59E0B">Clear Browser Cache</button>
                         </div>
-                        <p style="font-size:11px;color:var(--gray);margin-top:10px;line-height:1.5;">"Clear All Images" removes all uploaded photos from posts &amp; projects to free storage space. Text content is preserved.</p>
+                        <p style="font-size:11px;color:var(--gray);margin-top:10px;line-height:1.5;">Clearing browser cache does not delete your saved posts, projects or images.</p>
                     </div>
                     <div class="settings-card">
                         <h3>Quick Links</h3>
@@ -790,7 +789,8 @@ tr:hover td { background:rgba(255,255,255,.015); }
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<script src="js/data.js?v=20261108"></script>
+<script src="js/data.js?v=20261205-storage7"></script>
+<script src="/js/cms-storage.js?v=20261205-storage7"></script>
 <dialog id="cancelConsultationDialog" class="consultation-dialog" aria-labelledby="cancelConsultationTitle">
     <form id="cancelConsultationForm">
         <h2 id="cancelConsultationTitle">Cancel this meeting?</h2>
@@ -816,13 +816,13 @@ tr:hover td { background:rgba(255,255,255,.015); }
     TTT.KEYS.shortlinks = TTT.KEYS.shortlinks || 'ttt_shortlinks';
     if (typeof TTT.getShortlinks !== 'function') {
         TTT.getShortlinks = function() {
-            try { return JSON.parse(localStorage.getItem(this.KEYS.shortlinks) || '[]'); }
+            try { return JSON.parse(TTT.cache.get(this.KEYS.shortlinks) || '[]'); }
             catch { return []; }
         };
     }
     if (typeof TTT.saveShortlinks !== 'function') {
         TTT.saveShortlinks = function(list) {
-            try { localStorage.setItem(this.KEYS.shortlinks, JSON.stringify(list)); } catch(e) {}
+            try { TTT.cache.set(this.KEYS.shortlinks, JSON.stringify(list)); } catch(e) {}
         };
     }
     if (typeof TTT.API.saveShortlinks !== 'function') {
@@ -1265,14 +1265,16 @@ tr:hover td { background:rgba(255,255,255,.015); }
         openOverlay('projOverlay');
     };
 
-    window.deleteProj = function(id) {
+    window.deleteProj = async function(id) {
         if (!confirm('Delete this project? This cannot be undone.')) return;
-        TTT.deleteProject(id);
+        try { await TTT.CMS.remove('projects',id); } catch(e) { toast(e.message,'error'); return; }
         renderProjects(); renderDashboard(); refreshCounts();
         toast('Project deleted', 'success');
     };
 
-    document.getElementById('saveProjBtn').addEventListener('click', () => {
+    let projectSaving=false;
+    document.getElementById('saveProjBtn').addEventListener('click', async () => {
+        if(projectSaving)return;
         const id = document.getElementById('projId').value;
         const title = document.getElementById('projTitle').value.trim();
         if (!title) { toast('Title is required', 'error'); return; }
@@ -1287,16 +1289,16 @@ tr:hover td { background:rgba(255,255,255,.015); }
             featured: document.getElementById('projFeatured').checked,
             image: document.getElementById('projImgData').value,
         };
-        const result = id ? TTT.updateProject(id, data) : TTT.addProject(data);
+        const button=document.getElementById('saveProjBtn'),label=button.textContent,recordId=id||TTT._uid();
+        document.getElementById('projId').value=recordId;projectSaving=true;button.disabled=true;button.textContent='Uploading images and saving…';
+        let result;try{result=await TTT.CMS.upsert('projects',recordId,data);}
+        catch(e){alert('Save not confirmed. Your text and images remain in this editor.\n\n'+e.message);return;}
+        finally{projectSaving=false;button.disabled=false;button.textContent=label;}
         if (result === null) {
             alert('Error: Project could not be found. Please close and reopen the editor.');
             return;
         }
-        if (result && result._error) {
-            alert('⚠️ SAVE FAILED - Storage Full!\n\nYour browser\'s storage is full.\n\nTo fix:\n1. Close this dialog\n2. Go to Settings → Data Management\n3. Click "Clear All Images"\n4. Then try saving again.\n\nTechnical: ' + result._error);
-            updateStorageUsage();
-            return;
-        }
+
         toast(id ? 'Project updated ✓' : 'Project added ✓', 'success');
         closeOverlay('projOverlay');
         renderProjects(); renderDashboard(); refreshCounts(); updateStorageUsage();
@@ -1575,14 +1577,16 @@ tr:hover td { background:rgba(255,255,255,.015); }
         document.execCommand('insertHTML', false, html);
     });
 
-    window.deletePost = function(id) {
+    window.deletePost = async function(id) {
         if (!confirm('Delete this post? This cannot be undone.')) return;
-        TTT.deletePost(id);
+        try { await TTT.CMS.remove('posts',id); } catch(e) { toast(e.message,'error'); return; }
         renderPosts(); renderDashboard(); refreshCounts();
         toast('Post deleted', 'success');
     };
 
-    function doSavePost(andPreview) {
+    let postSaving=false;
+    async function doSavePost(andPreview) {
+        if(postSaving)return false;
         const id = document.getElementById('postId').value;
         const title = document.getElementById('postTitle').value.trim();
         if (!title) { toast('Title is required', 'error'); return false; }
@@ -1610,25 +1614,30 @@ tr:hover td { background:rgba(255,255,255,.015); }
             scheduledTimezone,
             layout: document.getElementById('postLayoutSelect').value,
         };
-        const result = id ? TTT.updatePost(id, data) : TTT.addPost(data);
+        const recordId=id||TTT._uid();document.getElementById('postId').value=recordId;
+        const saveButton=document.getElementById('savePostBtn'),previewButton=document.getElementById('savePreviewBtn'),label=saveButton.textContent;
+        const previewWindow=andPreview?window.open('about:blank','_blank'):null;
+        postSaving=true;saveButton.disabled=true;previewButton.disabled=true;saveButton.textContent='Uploading images and saving…';
+        let result;
+        try{result=await TTT.CMS.upsert('posts',recordId,data);}
+        catch(e){if(previewWindow)previewWindow.close();const status=document.getElementById('postSaveStatus');status.style.display='block';status.setAttribute('role','alert');status.textContent='Save not confirmed. Your text and images remain in this editor. '+e.message;toast('Post was not saved. Please check the message in the editor.','error');return false;}
+        finally{postSaving=false;saveButton.disabled=false;previewButton.disabled=false;saveButton.textContent=label;}
         if (result === null) {
             alert('Error: Post not found in database.\nClose the editor and try clicking Edit again.');
             return false;
         }
-        if (result && result._error) {
-            alert('⚠️ SAVE FAILED - Storage is Full!\n\nYour browser\'s ~5MB storage limit has been reached. Images take up most of the space.\n\nTo fix right now:\n1. Close this dialog\n2. Go to Settings → Data Management\n3. Click "Clear All Images"\n4. Re-save your post\n\nYour typed text is NOT lost - it will be there when you reopen the editor.\n\nError detail: ' + result._error);
-            updateStorageUsage();
-            return false;
-        }
+
         // Success
         const savedSlug = result.slug || slug;
         const now = new Date().toLocaleTimeString();
         const statusEl = document.getElementById('postSaveStatus');
         statusEl.style.display = 'block';
+        statusEl.removeAttribute('role');
         statusEl.innerHTML = `<span style="color:#22C55E">✓ Saved at ${now}</span> - <a href="post.html?id=${savedSlug}${TTT.isPostLive(result) ? '' : '&preview=1'}" target="_blank" style="color:var(--gold)">${TTT.isPostLive(result) ? 'View post' : 'Preview post'} →</a>`;
         renderPosts(); renderDashboard(); refreshCounts(); updateStorageUsage();
         if (andPreview) {
-            window.open('post.html?id=' + savedSlug + (TTT.isPostLive(result) ? '' : '&preview=1'), '_blank');
+            const target='post.html?id='+encodeURIComponent(savedSlug)+(TTT.isPostLive(result)?'':'&preview=1');
+            if(previewWindow){previewWindow.opener=null;previewWindow.location.href=target;}else toast('Post saved. Use the preview link above.','success');
         } else {
             const verb = status === 'scheduled' ? 'scheduled' : status === 'draft' ? 'saved as draft' : (id ? 'updated' : 'published');
             toast(`Post ${verb} ✓`, 'success');
@@ -1662,38 +1671,26 @@ tr:hover td { background:rgba(255,255,255,.015); }
         updateStorageUsage();
     }
 
+    let storageRequest;
     function updateStorageUsage() {
-        try {
-            let total = 0;
-            for (let k in localStorage) {
-                if (localStorage.hasOwnProperty(k)) total += (localStorage[k].length + k.length) * 2;
-            }
-            const kb = Math.round(total / 1024);
-            const pct = Math.min(100, Math.round(kb / 51.2)); // 5120KB limit
-            const color = pct > 80 ? 'var(--danger)' : pct > 60 ? '#8a6100' : 'var(--success)';
-            // Update settings page meter
-            const el = document.getElementById('storageUsage');
-            if (el) el.innerHTML =
-                `Storage used: <strong style="color:${color}">${kb} KB / ~5,120 KB (${pct}%)</strong>` +
-                `<div style="margin-top:6px;height:4px;background:var(--border);border-radius:4px;overflow:hidden;">` +
-                `<div style="width:${pct}%;height:100%;background:${color};border-radius:4px;transition:width .5s;"></div></div>` +
-                (pct > 75 ? `<div style="margin-top:6px;color:var(--danger)">⚠️ Storage nearly full - saves will fail. Click "Clear All Images" below.</div>` : '');
-            // Update always-visible topbar indicator
-            const tb = document.getElementById('topbarStorage');
-            if (tb) {
-                tb.style.borderColor = pct > 80 ? 'rgba(239,68,68,.4)' : pct > 60 ? 'rgba(245,158,11,.4)' : 'var(--border)';
-                tb.innerHTML = `<span style="color:${color}">●</span> Storage: <strong style="color:${color}">${pct}%</strong>` +
-                    (pct > 75 ? ` <span style="color:var(--danger);font-weight:600"> - FULL! Go to Settings</span>` : ` <span style="color:var(--gray)">(${kb}KB / 5120KB)</span>`);
-            }
-        } catch(e) {}
+        if(storageRequest)return storageRequest;
+        const settings=document.getElementById('storageUsage'),topbar=document.getElementById('topbarStorage');
+        const bytes=value=>{const units=['B','KB','MB','GB'];let n=Number(value)||0,i=0;while(n>=1000&&i<3){n/=1000;i++;}return n.toFixed(i>1?2:0)+' '+units[i];};
+        storageRequest=TTT.CMS.usage().then(data=>{
+            if(!data.configured)throw Error('Media storage is not configured yet.');
+            const pct=Math.min(100,Math.round(data.used/data.limit*100)),color=pct>80?'var(--danger)':'var(--success)';
+            if(settings){settings.replaceChildren();const text=document.createElement('p');text.textContent='Server media: '+bytes(data.used)+' / '+bytes(data.limit)+' ('+pct+'%) · '+data.images+' images';const meter=document.createElement('progress');meter.max=data.limit;meter.value=data.used;meter.style.width='100%';meter.setAttribute('aria-label','Server media storage used');settings.append(text,meter);}
+            if(topbar){topbar.textContent='Media: '+bytes(data.used)+' / '+bytes(data.limit);topbar.style.color=color;}
+        }).catch(()=>{if(settings)settings.textContent='Server storage usage is temporarily unavailable. Saved content has not been deleted.';if(topbar)topbar.textContent='Media usage unavailable';}).finally(()=>{storageRequest=null;});
+        return storageRequest;
     }
-    document.getElementById('saveSettings').addEventListener('click', () => {
+    document.getElementById('saveSettings').addEventListener('click', async () => {
         const s = TTT.getSettings();
         s.email = document.getElementById('set-email').value.trim();
         s.phone = document.getElementById('set-phone').value.trim();
         s.instagram = document.getElementById('set-instagram').value.trim();
         s.linkedin = document.getElementById('set-linkedin').value.trim();
-        TTT.saveSettings(s);
+        try { await TTT.CMS.settings(s); } catch(e) { toast(e.message,'error'); return; }
         toast('Settings saved', 'success');
     });
 
@@ -1704,59 +1701,31 @@ tr:hover td { background:rgba(255,255,255,.015); }
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ttt-data.json'; a.click();
     });
     document.getElementById('importDataBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-        if (!confirm('This will delete ALL current projects and posts and restore demo data. Are you sure?')) return;
-        try {
-            localStorage.removeItem('ttt_projects');
-            localStorage.removeItem('ttt_posts');
-            localStorage.setItem('ttt_data_version', TTT.DATA_VERSION);
-        } catch(e) {}
-        TTT.seedIfEmpty();
-        refreshCounts(); renderDashboard(); renderProjects(); renderPosts(); renderLeads();
-        updateStorageUsage();
-        toast('Demo data restored', 'success');
-    });
-
     document.getElementById('clearImagesBtn').addEventListener('click', () => {
-        if (!confirm('This will remove all uploaded images from posts and projects to free up storage space.\n\nText content and all other data will be kept.\n\nContinue?')) return;
-        try {
-            // Strip thumbnails and inline images from posts
-            const posts = TTT.getAllPosts().map(p => ({
-                ...p,
-                thumbnail: '',
-                content: (p.content || '').replace(/<img[^>]*src\s*=\s*["']data:[^"']*["'][^>]*>/gi, '')
-            }));
-            TTT.savePosts(posts);
-            // Strip images from projects
-            const projects = TTT.getProjects().map(p => ({ ...p, image: '' }));
-            TTT.saveProjects(projects);
-        } catch(e) {}
-        refreshCounts(); renderDashboard(); renderProjects(); renderPosts();
-        updateStorageUsage();
-        toast('All images cleared - storage freed', 'success');
+        TTT.CMS.clearBrowserCache();toast('Browser cache cleared. Server content and images are safe.','success');updateStorageUsage();
     });
 
     document.getElementById('importFileInput').addEventListener('change', function() {
         const file = this.files[0]; if (!file) return;
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onload = async e => {
             try {
                 const data = JSON.parse(e.target.result);
-                if (data.projects) TTT.saveProjects(data.projects);
-                if (data.posts) TTT.savePosts(data.posts);
-                if (data.settings) TTT.saveSettings(data.settings);
+                if (data.projects) await TTT.CMS.replace('projects',data.projects);
+                if (data.posts) await TTT.CMS.replace('posts',data.posts);
+                if (data.settings) await TTT.CMS.settings(data.settings);
                 refreshCounts(); renderDashboard(); renderProjects(); renderPosts(); loadSettings();
                 toast('Data imported successfully', 'success');
-            } catch { toast('Invalid JSON file', 'error'); }
+            } catch(e) { toast('Import was not completed: '+e.message, 'error'); }
         };
         reader.readAsText(file);
     });
 
     // ── WEB3FORMS KEY ──────────────────────────────────────────
-    document.getElementById('saveW3Key').addEventListener('click', () => {
+    document.getElementById('saveW3Key').addEventListener('click', async () => {
         const s = TTT.getSettings();
         s.web3formsKey = document.getElementById('set-w3key').value.trim();
-        TTT.saveSettings(s);
+        try { await TTT.CMS.settings(s); } catch(e) { toast(e.message,'error'); return; }
         toast('Web3Forms key saved', 'success');
     });
 
@@ -1839,7 +1808,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
         if (idx === -1) return;
         list[idx].status = status;
         list[idx].read = true;
-        try { localStorage.setItem(TTT.KEYS.leads, JSON.stringify(list)); } catch(e) {}
+        try { TTT.cache.set(TTT.KEYS.leads, JSON.stringify(list)); } catch(e) {}
         TTT.API.saveLeads(list);
         renderLeads(); refreshCounts();
         toast('Lead status updated', 'success');
@@ -1854,7 +1823,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
 
     document.getElementById('clearLeadsBtn').addEventListener('click', () => {
         if (!confirm('Clear ALL leads? This cannot be undone.')) return;
-        try { localStorage.removeItem('ttt_leads'); } catch(e) {}
+        try { TTT.cache.remove('ttt_leads'); } catch(e) {}
         renderLeads(); refreshCounts();
         toast('All leads cleared', 'success');
     });

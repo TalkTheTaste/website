@@ -1,0 +1,8 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
+const {buildSync}=require('esbuild'),{Miniflare,convertV4MiniflareOptions}=require('miniflare');
+test('R2 image storage, atomic D1 quota and public image serving run in Cloudflare workerd',async()=>{
+ const source=`import {storeImage,mediaStats,serveMedia} from './lib/cms-media.mjs';export default {async fetch(req,env){const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/ZfoAAAAASUVORK5CYII='),c=>c.charCodeAt(0));const a=await storeImage(env,bytes,'image/png');const b=await storeImage(env,bytes,'image/png');const stats=await mediaStats(env);const r=await serveMedia(new Request('https://example.com'+a.url),env,a.url.split('/').pop());return Response.json({url:a.url,same:a.url===b.url,stats,http:r.status,length:(await r.arrayBuffer()).byteLength});}}`;
+ const script=buildSync({stdin:{contents:source,resolveDir:path.resolve(__dirname,'..')},bundle:true,format:'esm',platform:'browser',write:false}).outputFiles[0].text;
+ const options={modules:true,script,compatibilityDate:'2026-08-07',d1Databases:['BOOKING_DB'],r2Buckets:['CMS_MEDIA']},mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);
+ try{const response=await mf.dispatchFetch('http://localhost/'),data=await response.json();assert.equal(data.http,200);assert.equal(data.same,true);assert.equal(data.stats.images,1);assert.equal(data.stats.limit,2_000_000_000);assert.equal(data.stats.used,data.length);assert.match(data.url,/^\/media\//);}finally{await mf.dispose();}
+});

@@ -143,6 +143,14 @@ app.get('/api/sync', auth, (req, res) => {
 // ── PROJECTS ────────────────────────────────────────────────
 // Booking endpoints share the Cloudflare handler and use SQLite for Node previews.
 let bookingDB;
+let cmsMedia;
+function cmsEnvironment(){if(!bookingDB)bookingDB=require('./lib/booking-node-db.cjs')(path.join(DATA,'booking.sqlite'));if(!cmsMedia)cmsMedia=require('./lib/cms-node-media.cjs')(DATA);return {...process.env,BOOKING_DB:bookingDB,CMS_MEDIA:cmsMedia};}
+app.post('/api/media',auth,express.raw({type:'image/*',limit:'20mb'}),async(req,res)=>{
+ try{const {mediaUpload}=await import('./lib/cms-media.mjs');const response=await mediaUpload(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:'POST',headers:{'Content-Type':req.get('Content-Type')||''},body:req.body}),cmsEnvironment());res.status(response.status).json(await response.json());}catch{res.status(503).json({error:'Media upload is temporarily unavailable.'});}
+});
+app.get('/api/storage',auth,async(req,res)=>{try{const {mediaStats}=await import('./lib/cms-media.mjs');res.json(await mediaStats(cmsEnvironment()));}catch{res.status(503).json({error:'Storage usage is temporarily unavailable.'});}});
+app.all('/media/:key',async(req,res)=>{try{const {serveMedia}=await import('./lib/cms-media.mjs');const response=await serveMedia(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:req.method,headers:req.headers}),cmsEnvironment(),req.params.key);response.headers.forEach((v,k)=>res.set(k,v));res.status(response.status).send(Buffer.from(await response.arrayBuffer()));}catch{res.status(503).send('Media is temporarily unavailable.');}});
+async function saveCMS(req,res,kind){try{const {offloadImages}=await import('./lib/cms-media.mjs');const data=await offloadImages(req.body,kind,cmsEnvironment());write(FILES[kind],data);res.json({ok:true,data});}catch(e){res.status(e.status||503).json({error:e.status?e.message:'Your content could not be saved. The editor has been kept open.'});}}
 app.get(['/address', '/address/'], (req, res) => {
  res.set('Cache-Control', 'no-store');
  res.set('X-Robots-Tag', 'noindex, nofollow');
@@ -190,11 +198,11 @@ app.all('/api/booking/*', async (req,res) => {
 });
 
 app.get('/api/projects',       (req, res) => res.json(read(FILES.projects)));
-app.post('/api/projects/save', auth, (req, res) => { write(FILES.projects, req.body); res.json({ ok: true }); });
+app.post('/api/projects/save', auth, (req, res) => saveCMS(req,res,'projects'));
 
 // ── POSTS ────────────────────────────────────────────────────
 app.get('/api/posts',       (req, res) => res.json(read(FILES.posts).filter(isPostLive)));
-app.post('/api/posts/save', auth, (req, res) => { write(FILES.posts, req.body); res.json({ ok: true }); });
+app.post('/api/posts/save', auth, (req, res) => saveCMS(req,res,'posts'));
 
 // ── SETTINGS ─────────────────────────────────────────────────
 app.get('/api/settings',       (req, res) => res.json(security.publicSettings(read(FILES.settings))));

@@ -1,13 +1,22 @@
 /**
- * TTT Data Layer - localStorage-based CMS
- * All site content (projects, blog posts, leads, settings, analytics) is stored
- * in localStorage and read dynamically by each page.
+ * TTT Data Layer - server content with an optional browser cache
+ * Browser quota failures never block the in-memory cache. The admin waits for
+ * server confirmation before reporting a successful save.
  */
 
+const TTTCache = (() => {
+    const memory = new Map();
+    return {
+        get(key) { if (memory.has(key)) return memory.get(key); try { return localStorage.getItem(key); } catch { return null; } },
+        set(key, value) { memory.set(key, value); try { localStorage.setItem(key, value); } catch {} },
+        remove(key) { memory.delete(key); try { localStorage.removeItem(key); } catch {} },
+    };
+})();
 const TTT = {
+    cache: TTTCache,
 
     // ── VERSION ──────────────────────────────────────────────────
-    // Bump this number to force a clean reseed of posts/projects on next load
+    // Content versions never erase existing browser content.
     DATA_VERSION: '5',
 
     // ── KEYS ────────────────────────────────────────────────────
@@ -35,16 +44,16 @@ const TTT = {
             web3formsKey:  '',
         };
         try {
-            const saved = JSON.parse(localStorage.getItem(this.KEYS.settings) || '{}');
+            const saved = JSON.parse(TTT.cache.get(this.KEYS.settings) || '{}');
             if (Object.hasOwn(saved, 'adminPass')) {
                 delete saved.adminPass;
-                try { localStorage.setItem(this.KEYS.settings, JSON.stringify(saved)); } catch {}
+                try { TTT.cache.set(this.KEYS.settings, JSON.stringify(saved)); } catch {}
             }
             return { ...defaults, ...saved };
         } catch { return defaults; }
     },
     saveSettings(data) {
-        try { localStorage.setItem(this.KEYS.settings, JSON.stringify(data)); } catch(e) {}
+        try { TTT.cache.set(this.KEYS.settings, JSON.stringify(data)); } catch(e) {}
     },
 
     // ── AUTH ─────────────────────────────────────────────────────
@@ -58,12 +67,12 @@ const TTT = {
     // ── PROJECTS ─────────────────────────────────────────────────
     getProjects() {
         try {
-            return JSON.parse(localStorage.getItem(this.KEYS.projects) || '[]');
+            return JSON.parse(TTT.cache.get(this.KEYS.projects) || '[]');
         } catch { return []; }
     },
     saveProjects(list) {
         try {
-            localStorage.setItem(this.KEYS.projects, JSON.stringify(list));
+            TTT.cache.set(this.KEYS.projects, JSON.stringify(list));
             return true;
         } catch(e) {
             return 'QUOTA: ' + (e.message || e.name || 'Storage full');
@@ -114,7 +123,7 @@ const TTT = {
     // ── BLOG POSTS ───────────────────────────────────────────────
     getPosts(options = {}) {
         try {
-            const posts = JSON.parse(localStorage.getItem(this.KEYS.posts) || '[]');
+            const posts = JSON.parse(TTT.cache.get(this.KEYS.posts) || '[]');
             return options.includeScheduled ? posts : posts.filter(post => this.isPostLive(post));
         } catch { return []; }
     },
@@ -132,7 +141,7 @@ const TTT = {
     },
     savePosts(list) {
         try {
-            localStorage.setItem(this.KEYS.posts, JSON.stringify(list));
+            TTT.cache.set(this.KEYS.posts, JSON.stringify(list));
             return true;
         } catch(e) {
             return 'QUOTA: ' + (e.message || e.name || 'Storage full');
@@ -197,7 +206,7 @@ const TTT = {
     // ── LEADS ─────────────────────────────────────────────────────
     getLeads() {
         try {
-            return JSON.parse(localStorage.getItem(this.KEYS.leads) || '[]');
+            return JSON.parse(TTT.cache.get(this.KEYS.leads) || '[]');
         } catch { return []; }
     },
     saveLead(data) {
@@ -227,33 +236,33 @@ const TTT = {
             read:      false,
         };
         list.unshift(lead);
-        try { localStorage.setItem(this.KEYS.leads, JSON.stringify(list)); } catch(e) {}
+        try { TTT.cache.set(this.KEYS.leads, JSON.stringify(list)); } catch(e) {}
         return lead;
     },
     markLeadRead(id) {
         const list = this.getLeads();
         const idx = list.findIndex(l => l.id === id);
-        if (idx !== -1) { list[idx].read = true; try { localStorage.setItem(this.KEYS.leads, JSON.stringify(list)); } catch(e) {} }
+        if (idx !== -1) { list[idx].read = true; try { TTT.cache.set(this.KEYS.leads, JSON.stringify(list)); } catch(e) {} }
     },
     deleteLead(id) {
         const list = this.getLeads().filter(l => l.id !== id);
-        try { localStorage.setItem(this.KEYS.leads, JSON.stringify(list)); } catch(e) {}
+        try { TTT.cache.set(this.KEYS.leads, JSON.stringify(list)); } catch(e) {}
     },
 
     // ── ANALYTICS ────────────────────────────────────────────────
     getAnalytics() {
         try {
-            return JSON.parse(localStorage.getItem(this.KEYS.analytics) || '[]');
+            return JSON.parse(TTT.cache.get(this.KEYS.analytics) || '[]');
         } catch { return []; }
     },
 
     getShortlinks() {
         try {
-            return JSON.parse(localStorage.getItem(this.KEYS.shortlinks) || '[]');
+            return JSON.parse(TTT.cache.get(this.KEYS.shortlinks) || '[]');
         } catch { return []; }
     },
     saveShortlinks(list) {
-        try { localStorage.setItem(this.KEYS.shortlinks, JSON.stringify(list)); } catch(e) {}
+        try { TTT.cache.set(this.KEYS.shortlinks, JSON.stringify(list)); } catch(e) {}
     },
 
     // ── SEED DEMO DATA ────────────────────────────────────────────
@@ -320,18 +329,10 @@ const TTT = {
 };
 
 // ── BOOT ─────────────────────────────────────────────────────────────────────
-// If data version doesn't match (old/corrupt data), wipe posts+projects and reseed.
-// Settings and leads are preserved across resets.
+// Preserve existing local records while the server content loads.
 (function boot() {
-    try {
-        const storedVersion = localStorage.getItem(TTT.KEYS.version);
-        if (storedVersion !== TTT.DATA_VERSION) {
-            // Clear content data only (preserve settings + leads)
-            localStorage.removeItem(TTT.KEYS.projects);
-            localStorage.removeItem(TTT.KEYS.posts);
-            localStorage.setItem(TTT.KEYS.version, TTT.DATA_VERSION);
-        }
-    } catch(e) {}
+    // Preserve existing local content across releases; browser caching is optional.
+    TTT.cache.set(TTT.KEYS.version, TTT.DATA_VERSION);
     TTT.seedIfEmpty();
 })();
 
@@ -346,8 +347,9 @@ TTT.API = {
     // ── Low-level fetch helpers ──────────────────────────────
     async get(url) {
         const r = await fetch(url, { credentials: 'include' });
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.error || data.message || 'The server could not complete this request (HTTP ' + r.status + ').');
+        return data;
     },
     async post(url, body) {
         const r = await fetch(url, {
@@ -355,9 +357,11 @@ TTT.API = {
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
+            signal: AbortSignal.timeout(90000),
         });
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.error || data.message || 'The server could not complete this request (HTTP ' + r.status + ').');
+        return data;
     },
 
     // ── Auth ─────────────────────────────────────────────────
@@ -382,26 +386,29 @@ TTT.API = {
 
     // ── Init: pull all server data into localStorage ─────────
     async init() {
+        this.adminSynced = false;
         try {
             const data = await this.get('/api/sync');
-            if (Array.isArray(data.projects) && data.projects.length > 0) {
-                localStorage.setItem(TTT.KEYS.projects, JSON.stringify(data.projects));
+            if(!Array.isArray(data.projects)||!Array.isArray(data.posts))throw Error('Server content is incomplete.');
+            if (Array.isArray(data.projects)) {
+                TTT.cache.set(TTT.KEYS.projects, JSON.stringify(data.projects));
             }
-            if (Array.isArray(data.posts) && data.posts.length > 0) {
-                localStorage.setItem(TTT.KEYS.posts, JSON.stringify(data.posts));
+            if (Array.isArray(data.posts)) {
+                TTT.cache.set(TTT.KEYS.posts, JSON.stringify(data.posts));
             }
             if (data.settings && typeof data.settings === 'object') {
-                localStorage.setItem(TTT.KEYS.settings, JSON.stringify(data.settings));
+                TTT.cache.set(TTT.KEYS.settings, JSON.stringify(data.settings));
             }
             if (Array.isArray(data.leads)) {
-                localStorage.setItem(TTT.KEYS.leads, JSON.stringify(data.leads));
+                TTT.cache.set(TTT.KEYS.leads, JSON.stringify(data.leads));
             }
             if (Array.isArray(data.analytics)) {
-                localStorage.setItem(TTT.KEYS.analytics, JSON.stringify(data.analytics));
+                TTT.cache.set(TTT.KEYS.analytics, JSON.stringify(data.analytics));
             }
             if (Array.isArray(data.shortlinks)) {
-                localStorage.setItem(TTT.KEYS.shortlinks, JSON.stringify(data.shortlinks));
+                TTT.cache.set(TTT.KEYS.shortlinks, JSON.stringify(data.shortlinks));
             }
+            this.adminSynced = true;
             return true;
         } catch(e) {
             console.warn('Server sync failed, using localStorage only:', e.message);
@@ -416,13 +423,13 @@ TTT.API = {
                 this.get('/api/settings'),
             ]);
             if (Array.isArray(projects)) {
-                localStorage.setItem(TTT.KEYS.projects, JSON.stringify(projects));
+                TTT.cache.set(TTT.KEYS.projects, JSON.stringify(projects));
             }
             if (Array.isArray(posts)) {
-                localStorage.setItem(TTT.KEYS.posts, JSON.stringify(posts));
+                TTT.cache.set(TTT.KEYS.posts, JSON.stringify(posts));
             }
             if (settings && typeof settings === 'object') {
-                localStorage.setItem(TTT.KEYS.settings, JSON.stringify({ ...TTT.getSettings(), ...settings }));
+                TTT.cache.set(TTT.KEYS.settings, JSON.stringify({ ...TTT.getSettings(), ...settings }));
             }
             document.dispatchEvent(new CustomEvent('ttt:data:ready'));
             return true;
@@ -451,7 +458,7 @@ TTT.API = {
     async refreshAnalytics() {
         try {
             const analytics = await this.get('/api/analytics');
-            if (Array.isArray(analytics)) localStorage.setItem(TTT.KEYS.analytics, JSON.stringify(analytics));
+            if (Array.isArray(analytics)) TTT.cache.set(TTT.KEYS.analytics, JSON.stringify(analytics));
             return analytics;
         } catch(e) {
             console.warn('Analytics sync failed', e.message);
@@ -461,7 +468,7 @@ TTT.API = {
     async clearAnalytics() {
         try {
             await this.post('/api/analytics/clear', {});
-            localStorage.setItem(TTT.KEYS.analytics, '[]');
+            TTT.cache.set(TTT.KEYS.analytics, '[]');
             return true;
         } catch(e) {
             console.warn('Analytics clear failed', e.message);
@@ -484,14 +491,14 @@ TTT.API = {
     const _saveProjects = TTT.saveProjects.bind(TTT);
     TTT.saveProjects = function(list) {
         const result = _saveProjects(list);
-        TTT.API.saveProjects(list);
+        TTT.API.saveProjects(list).catch(e => console.warn('Project sync failed', e.message));
         return result;
     };
 
     const _savePosts = TTT.savePosts.bind(TTT);
     TTT.savePosts = function(list) {
         const result = _savePosts(list);
-        TTT.API.savePosts(list);
+        TTT.API.savePosts(list).catch(e => console.warn('Post sync failed', e.message));
         return result;
     };
 
@@ -522,6 +529,6 @@ TTT.API = {
     };
 })();
 
-if (!new URLSearchParams(location.search).has('preview')) {
+if (!/^\/admin(?:\.html)?\/?$/.test(location.pathname) && !new URLSearchParams(location.search).has('preview')) {
     TTT.API.initPublic();
 }

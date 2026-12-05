@@ -6,6 +6,7 @@ import {manageConsultation} from '../../lib/booking-management.mjs';
 import {syncCalendar} from '../../lib/booking-calendar.mjs';
 import {sendWhatsApp} from '../../lib/callmebot.mjs';
 import {whatsappDiagnostics} from '../../lib/whatsapp-diagnostics.mjs';
+import {mediaUpload,mediaStats,offloadImages} from '../../lib/cms-media.mjs';
 
 import { DEFAULT_POSTS } from '../../data/default-posts.js';
 
@@ -103,6 +104,8 @@ export async function onRequest(context) {
 }
 
 async function routeRequest(path, request, env) {
+  if(path==='/media'&&request.method==='POST'){await requireAuth(request,env);return mediaUpload(request,env);}
+  if(path==='/storage'&&request.method==='GET'){await requireAuth(request,env);return json(await mediaStats(env));}
   if (path === '/notifications/whatsapp' || path === '/notifications/whatsapp/test') {
     await requireAuth(request, env);
     return whatsappDiagnostics(request, env);
@@ -690,9 +693,11 @@ function validateShortlinks(value) {
 }
 
 async function saveBody(request, env, key, fallback) {
-  const body = await request.json().catch(() => fallback);
+  if(Number(request.headers.get('Content-Length'))>20*1024*1024)throw Object.assign(new Error('Upload images separately before saving this content.'),{status:413});
+  let body;try{body=await request.json();}catch{throw Object.assign(new Error('Invalid content. Your editor has been kept open.'),{status:400});}
+  if(key==='posts'||key==='projects')body=await offloadImages(body,key,env);
   await writeStore(env, key, body);
-  return json({ ok: true });
+  return json({ ok: true, data:body });
 }
 
 async function publicSettings(env) {

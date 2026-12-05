@@ -14,3 +14,7 @@ database_id = "f50a04b2-5899-457f-b3b6-8d7d23bf6615"
 
 [vars]
 BOOKING_BUSINESS_TIME_ZONE = "Asia/Riyadh"
+
+[[r2_buckets]]
+binding = "CMS_MEDIA"
+bucket_name = "ttt-cms-media"
