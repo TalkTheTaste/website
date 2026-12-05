@@ -109,7 +109,7 @@ export async function onRequest(context) {
 async function routeRequest(path, request, env) {
   if(path==='/media'&&request.method==='POST'){await requireAuth(request,env);return mediaUpload(request,env);}
   if(path==='/storage'&&request.method==='GET'){await requireAuth(request,env);return json(await mediaStats(env));}
-  if (path === '/notifications/whatsapp' || path === '/notifications/whatsapp/test') {
+  if (path === '/notifications/whatsapp' || path === '/notifications/whatsapp/test' || path === '/notifications/whatsapp/update') {
     await requireAuth(request, env);
     return whatsappDiagnostics(request, env);
   }

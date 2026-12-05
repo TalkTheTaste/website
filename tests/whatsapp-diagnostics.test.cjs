@@ -26,3 +26,18 @@ test('one explicit connection test is idempotent, rate limited, and never sends 
  assert.equal((await call({...body,requestId:'test:'+crypto.randomUUID()})).status,429);assert.equal(sends,1);
  const status=await(await whatsappDiagnostics(new Request('https://example.com/api/notifications/whatsapp'),e,options)).json();assert.equal(status.lastTest.reason,'queued');assert(!JSON.stringify(status).includes('fake-key'));
 });
+test('admin completion updates use the configured recipient and send a given reference only once',async()=>{
+ const {whatsappDiagnostics}=await import('../lib/whatsapp-diagnostics.mjs');const e=env();let sends=0;
+ const body={confirm:true,requestId:'update:'+crypto.randomUUID(),message:'TalkTheTaste security review completed. No successful compromise found in the available checks.'};
+ const options={fetch:async url=>{sends++;const u=new URL(url);assert.equal(u.searchParams.get('phone'),e.CALLMEBOT_PHONE);assert.equal(u.searchParams.get('text'),body.message);return new Response('Message queued.',{status:201});}};
+ const call=(b,origin='https://example.com')=>whatsappDiagnostics(new Request('https://example.com/api/notifications/whatsapp/update',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(b)}),e,options);
+ assert.equal((await call({...body,confirm:false})).status,422);assert.equal((await call({...body,phone:'+19995550999'})).status,422);assert.equal((await call({...body,message:'x'.repeat(1601)})).status,422);assert.equal((await call({...body,message:''})).status,422);assert.equal((await call(body,'https://other.example')).status,403);assert.equal(sends,0);
+ assert.equal((await(await call(body)).json()).reason,'queued');assert.equal((await(await call(body)).json()).reason,'queued');assert.equal(sends,1);
+ assert.equal((await call({...body,requestId:'update:'+crypto.randomUUID()})).status,429);assert.equal(sends,1);
+ const status=await(await whatsappDiagnostics(new Request('https://example.com/api/notifications/whatsapp'),e,options)).json();assert.equal(status.lastTest,null);
+});
+test('the public API cannot send a completion update without an administrator session',async()=>{
+ const {onRequest}=await import('../functions/api/[[path]].js');
+ const response=await onRequest({params:{path:['notifications','whatsapp','update']},request:new Request('https://example.com/api/notifications/whatsapp/update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirm:true,requestId:'update:'+crypto.randomUUID(),message:'Unauthorised message'})}),env:{SESSION_SECRET:'a'.repeat(48)}});
+ assert.equal(response.status,401);
+});
