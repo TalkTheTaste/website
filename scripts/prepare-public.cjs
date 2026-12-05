@@ -4,6 +4,8 @@ const path = require('node:path');
 const vectorArrows = require('./vector-arrows.cjs');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
+const invocationRoutes=require('./render-function-routes.cjs')();
+fs.writeFileSync(path.join(root,'_routes.json'),JSON.stringify(invocationRoutes,null,2)+'\n');
 const output = path.join(root, 'dist');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });

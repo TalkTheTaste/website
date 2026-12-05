@@ -1,0 +1,14 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),routes=require('../scripts/render-function-routes.cjs');
+const config=routes();
+const match=(pattern,value)=>new RegExp('^'+pattern.split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*')+'$').test(value);
+const invokes=url=>{const path=new URL(url,'https://talkthetaste.com').pathname;return config.include.some(p=>match(p,path))&&!config.exclude.some(p=>match(p,path));};
+test('static pages and observed secret-file scans do not invoke Functions',()=>{
+ for(const path of ['/','/about','/pricing','/services','/contact','/book-consultation','/admin.html','/assets/editorial/clinic-room-1200.webp','/css/main.min.css','/robots.txt','/.env','/.env.sample','/app/.env','/secrets.yml','/wp-config.php.old','/Laravel.log','/wp-admin','/api/config/mailer.yml','/api/engagements/tasks','/api/auth/session','/api/posts/config.php','/blog/config.php','/api/booking/.env','/node_modules/package.json','/totally-unknown'])assert.equal(invokes(path),false,path);
+});
+test('legitimate APIs, journal, sitemap, meeting and image routes retain Functions',()=>{
+ for(const path of ['/api/auth/check','/api/auth/login/','/api/auth/logout','/api/sync','/api/posts','/api/posts/save','/api/posts/preview?slug=private','/api/projects','/api/projects/save','/api/settings','/api/settings/save','/api/shortlinks','/api/shortlinks/save','/api/leads','/api/leads/submit','/api/leads/save','/api/analytics','/api/analytics/track','/api/analytics/clear','/api/storage','/api/media','/api/notifications/whatsapp','/api/notifications/whatsapp/test','/api/notifications/whatsapp/update','/api/booking/config','/api/booking/config/','/api/booking/availability','/api/booking/status','/api/booking/appointments','/api/consultations','/api/consultations/sync','/api/consultations/create','/api/consultations/123/cancel','/api/internal/booking-sync','/api/portfolio','/api/portfolio/client','/api/portfolio/thumb','/api/portfolio/media','/blog','/blog/','/blog/social-media-management-cost-dubai/','/work','/work/client/','/media/abc.webp','/meeting/private-code','/address','/address/','/onedrive/client','/journal-images/photo.jpg','/portfolio-images/client/id/photo.jpg','/sitemap.xml','/portfolio-sitemap.xml','/post?id=old-post'])assert.equal(invokes(path),true,path);
+ assert(config.include.length+config.exclude.length<=100);assert(!config.include.includes('/*'));
+});
+test('WAF proposals fit the Free plan fields without challenging appointment APIs',()=>{
+ const rules=require('../ops/cloudflare-waf.json');assert.equal(rules.customRules.length,2);assert.equal(rules.rateLimit.action,'block');assert.equal(rules.rateLimit.ratelimit.period,10);assert.equal(rules.rateLimit.ratelimit.mitigation_timeout,10);assert(!rules.rateLimit.expression.includes('http.host'));assert(rules.rateLimit.expression.includes('/api/internal/'));assert(rules.rateLimit.expression.includes('cf.client.bot'));
+});

@@ -1,0 +1,33 @@
+{
+  "zone": "talkthetaste.com",
+  "status": "prepared; requires WAF edit permission before activation",
+  "customRules": [
+    {
+      "ref": "ttt_sensitive_file_probes",
+      "description": "TTT: block private-file and unsupported PHP/WordPress probes",
+      "action": "block",
+      "enabled": true,
+      "expression": "(http.host in {\"talkthetaste.com\" \"www.talkthetaste.com\"}) and (lower(http.request.uri.path) contains \"/.env\" or lower(http.request.uri.path) contains \"/.git\" or lower(http.request.uri.path) contains \"/.svn\" or lower(http.request.uri.path) contains \"/.hg\" or ends_with(lower(http.request.uri.path), \".php\") or starts_with(lower(http.request.uri.path), \"/wp-admin\") or starts_with(lower(http.request.uri.path), \"/wp-includes\") or starts_with(lower(http.request.uri.path), \"/wp-content\") or lower(http.request.uri.path) contains \"/wp-config.php\" or lower(http.request.uri.path) in {\"/secrets.yml\" \"/secrets.yaml\" \"/aws-credentials.yml\" \"/mail-keys.env\" \"/phpinfo\" \"/phpinfo.php\"})"
+    },
+    {
+      "ref": "ttt_identified_scanners",
+      "description": "TTT: block identified vulnerability-scanner agents",
+      "action": "block",
+      "enabled": true,
+      "expression": "(http.host in {\"talkthetaste.com\" \"www.talkthetaste.com\"}) and (lower(http.user_agent) contains \"tlm-audit-scanner\" or lower(http.user_agent) contains \"sqlmap\" or lower(http.user_agent) contains \"nikto\" or lower(http.user_agent) contains \"nuclei/\")"
+    }
+  ],
+  "rateLimit": {
+    "ref": "ttt_api_burst_limit",
+    "description": "TTT: limit API bursts while preserving cron and verified bots",
+    "action": "block",
+    "enabled": true,
+    "expression": "starts_with(http.request.uri.path, \"/api/\") and not starts_with(http.request.uri.path, \"/api/internal/\") and not cf.client.bot",
+    "ratelimit": {
+      "characteristics": ["cf.colo.id", "ip.src"],
+      "period": 10,
+      "requests_per_period": 60,
+      "mitigation_timeout": 10
+    }
+  }
+}

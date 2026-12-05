@@ -1,0 +1,12 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{spawn}=require('node:child_process');
+test('Cloudflare Pages serves static and unknown URLs without invoking a Function',async t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'ttt-routes-')),publicDir=path.join(root,'public');fs.mkdirSync(publicDir);fs.mkdirSync(path.join(root,'functions'));
+ fs.writeFileSync(path.join(publicDir,'index.html'),'Static homepage');fs.writeFileSync(path.join(publicDir,'404.html'),'Static not found');fs.writeFileSync(path.join(publicDir,'_routes.json'),JSON.stringify(require('../scripts/render-function-routes.cjs')()));
+ fs.writeFileSync(path.join(root,'functions','[[path]].js'),'export function onRequest(){return new Response("Function invoked",{headers:{"X-Function-Invoked":"yes"}});}');
+ const worker=spawn(process.execPath,[path.resolve('node_modules/wrangler/bin/wrangler.js'),'pages','dev','public','--port','4509','--ip','127.0.0.1','--compatibility-date','2026-08-07'],{cwd:root,env:{...process.env,WRANGLER_SEND_METRICS:'false'},stdio:['ignore','pipe','pipe'],detached:true});let output='';worker.stdout.on('data',s=>output+=s);worker.stderr.on('data',s=>output+=s);
+ t.after(()=>{try{process.kill(-worker.pid,'SIGTERM');}catch{}fs.rmSync(root,{recursive:true,force:true});});
+ let ready=false;for(let i=0;i<120;i++){if(worker.exitCode!==null)break;try{const r=await fetch('http://127.0.0.1:4509/');if(r.ok){ready=true;break;}}catch{}await new Promise(resolve=>setTimeout(resolve,250));}
+ assert(ready,'Pages preview failed to start: '+output.slice(-2000));
+ for(const route of ['/','/.env','/.env.sample','/app/.env','/secrets.yml','/wp-config.php.old','/api/config/mailer.yml','/api/auth/session','/totally-unknown','/blog/config.php']){const r=await fetch('http://127.0.0.1:4509'+route);assert.equal(r.headers.get('x-function-invoked'),null,route);assert.equal(r.status,route==='/'?200:404,route);}
+ for(const route of ['/api/posts','/api/booking/config','/api/booking/appointments','/api/consultations/123/cancel','/api/internal/booking-sync','/api/notifications/whatsapp/update','/api/portfolio/client','/blog','/blog/real-article/','/work/client','/media/image.webp','/meeting/private-code','/address','/sitemap.xml']){const r=await fetch('http://127.0.0.1:4509'+route);assert.equal(r.headers.get('x-function-invoked'),'yes',route);}
+});
