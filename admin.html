@@ -283,6 +283,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
 <link rel="stylesheet" href="/css/fonts.css?v=20261109">
 <link rel="stylesheet" href="/css/admin.css?v=20261130-meetings4">
 <link rel="stylesheet" href="/css/admin-editorial.css?v=20261205-editorial1">
+<link rel="stylesheet" href="/css/admin-journal.css?v=20261208-publication1">
 </head>
 <body>
 
@@ -296,8 +297,9 @@ tr:hover td { background:rgba(255,255,255,.015); }
         <h1>Welcome back.</h1>
         <p>Sign in to your Talk The Taste workspace.</p>
         <input type="password" class="login-input" id="passInput" placeholder="Enter password" autocomplete="current-password">
-        <button class="login-btn" id="loginBtn">Sign In</button>
-        <div class="login-error" id="loginError"></div>
+        <button class="login-btn" id="loginBtn"><span class="login-spinner" aria-hidden="true" hidden></span><span id="loginButtonText">Sign In</span></button>
+        <div class="login-error" id="loginError" role="alert"></div>
+        <p class="login-progress" id="loginStatus" role="status" aria-live="polite"></p>
         <p class="login-hint">Use the administrator password configured for this deployment.</p>
     </div>
 </div>
@@ -451,8 +453,17 @@ tr:hover td { background:rgba(255,255,255,.015); }
                         <h3>Journal articles</h3>
                         <input class="search-input" type="text" placeholder="Search posts..." id="postSearch">
                     </div>
+                    <div class="journal-admin-controls">
+                        <label>Status<select id="postStatusFilter"><option value="all">All statuses</option><option value="live">Live</option><option value="scheduled">Upcoming</option><option value="draft">Draft</option><option value="archived">Archived</option><option value="not-live">Not live</option><option value="invalid">Needs attention</option></select></label>
+                        <label>Date from<input type="date" id="postDateFrom"></label>
+                        <label>Date to<input type="date" id="postDateTo"></label>
+                        <label>Order<select id="postOrder"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="upcoming">Upcoming soonest</option><option value="updated">Recently updated</option></select></label>
+                        <button class="btn-sm" type="button" id="upcomingPosts">Upcoming</button>
+                        <button class="btn-sm" type="button" id="clearPostFilters">Reset filters</button>
+                    </div>
+                    <p class="journal-admin-summary" id="postSummary" role="status" aria-live="polite"></p>
                     <table>
-                        <thead><tr><th>Title</th><th>Category</th><th>Author</th><th>Status</th><th>Date</th><th></th></tr></thead>
+                        <thead><tr><th>Title</th><th>Category</th><th>Author</th><th><button type="button" class="journal-heading-button" id="postStatusHeading" title="Cycle the status filter">Status</button></th><th id="postDateHeading" aria-sort="descending"><button type="button" class="journal-heading-button" id="postDateSort">Publication date</button></th><th>Actions</th></tr></thead>
                         <tbody id="postTable"></tbody>
                     </table>
                 </div>
@@ -724,7 +735,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
                 <input type="datetime-local" id="postScheduleAt">
                 <div class="schedule-note" id="postScheduleNote">Scheduled posts stay hidden until this date and time.</div>
             </div>
-            <div class="fg"><label>Author</label><input type="text" id="postAuthor" placeholder="TTT Team" value="TTT Team"></div>
+            <div class="fg"><label>Author</label><input type="text" id="postAuthor" placeholder="TTT team" value="TTT team"></div>
             <div class="fg">
                 <label>Thumbnail Image (optional)</label>
                 <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;">
@@ -793,7 +804,8 @@ tr:hover td { background:rgba(255,255,255,.015); }
 
 <script src="/js/journal-media.js?v=20261205-editorial1"></script>
 <script src="/js/admin-editorial.js?v=20261205-editorial1"></script>
-<script src="js/data.js?v=20261205-editorial1"></script>
+<script src="/js/publication.js?v=20261208-publication1"></script>
+<script src="js/data.js?v=20261208-publication1"></script>
 <script src="/js/cms-storage.js?v=20261205-storage7"></script>
 <dialog id="cancelConsultationDialog" class="consultation-dialog" aria-labelledby="cancelConsultationTitle">
     <form id="cancelConsultationForm">
@@ -842,26 +854,39 @@ tr:hover td { background:rgba(255,255,255,.015); }
     let visitorsSearchTerm = '';
 
     // ── AUTH ───────────────────────────────────────────────────
-    TTT.API.checkSession().then(loggedIn => {
-        if (loggedIn) {
-            TTT.API.init().then(() => showApp());
-        }
+    let authBusy=false,loginAuthenticated=false;
+    function loginProgress(label){
+        document.getElementById('loginBtn').disabled=Boolean(label);
+        document.getElementById('loginBtn').setAttribute('aria-busy',String(Boolean(label)));
+        document.querySelector('.login-spinner').hidden=!label;
+        document.getElementById('passInput').disabled=Boolean(label);
+        document.getElementById('loginButtonText').textContent=label||(loginAuthenticated?'Retry loading':'Sign In');
+    }
+    async function loadAdmin(){
+        loginProgress('Loading admin…');document.getElementById('loginStatus').textContent='Signed in. Loading your content…';
+        if(!await TTT.API.init())throw Error('You are signed in, but your content could not load. Check your connection, then click Retry loading.');
+        showApp();
+    }
+    TTT.API.checkSession().then(async loggedIn=>{
+        if(!loggedIn||authBusy)return;authBusy=true;loginAuthenticated=true;
+        try{await loadAdmin();}catch(error){document.getElementById('loginError').textContent=error.message;}finally{authBusy=false;loginProgress('');document.getElementById('loginStatus').textContent='';}
     });
 
     document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
     document.getElementById('loginBtn').addEventListener('click', doLogin);
 
     async function doLogin() {
+        if(authBusy)return;
         const pass = document.getElementById('passInput').value;
-        const ok = await TTT.API.login(pass);
-        if (ok) {
-            await TTT.API.init();
-            showApp();
-        } else {
-            document.getElementById('loginError').textContent = TTT.API.lastAuthError || 'Incorrect password. Try again.';
-            document.getElementById('passInput').value = '';
-            document.getElementById('passInput').focus();
-        }
+        if(!loginAuthenticated&&!pass){document.getElementById('loginError').textContent='Enter your password.';document.getElementById('passInput').focus();return;}
+        authBusy=true;document.getElementById('loginError').textContent='';loginProgress(loginAuthenticated?'Loading admin…':'Signing in…');
+        document.getElementById('loginStatus').textContent=loginAuthenticated?'Loading your content…':'Checking your password…';
+        const slow=setTimeout(()=>document.getElementById('loginStatus').textContent=loginAuthenticated?'Still loading your content. Your sign-in was accepted.':'Still connecting. Your sign-in request is being processed.',3000);
+        try{
+            if(!loginAuthenticated){if(!await TTT.API.login(pass))throw Error(TTT.API.lastAuthError||'Unable to sign in. Please try again.');loginAuthenticated=true;}
+            await loadAdmin();
+        }catch(error){document.getElementById('loginError').textContent=error.message;}
+        finally{clearTimeout(slow);authBusy=false;loginProgress('');document.getElementById('loginStatus').textContent='';if(!loginAuthenticated)document.getElementById('passInput').focus();}
     }
     function showApp() {
         document.getElementById('loginScreen').style.display = 'none';
@@ -1322,41 +1347,57 @@ tr:hover td { background:rgba(255,255,255,.015); }
 
     // ── POSTS TABLE ────────────────────────────────────────────
     document.getElementById('postSearch').addEventListener('input', e => { postSearchTerm = e.target.value.toLowerCase(); renderPosts(); });
+    ['postStatusFilter','postDateFrom','postDateTo','postOrder'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
+        if(id==='postOrder'&&document.getElementById(id).value==='upcoming')document.getElementById('postStatusFilter').value='scheduled';
+        renderPosts();
+    }));
+    document.getElementById('postStatusHeading').addEventListener('click',()=>{const filter=document.getElementById('postStatusFilter');filter.selectedIndex=(filter.selectedIndex+1)%filter.options.length;renderPosts();});
+    document.getElementById('postDateSort').addEventListener('click',()=>{const order=document.getElementById('postOrder');order.value=order.value==='oldest'?'newest':'oldest';renderPosts();});
+    document.getElementById('upcomingPosts').addEventListener('click',()=>{document.getElementById('postStatusFilter').value='scheduled';document.getElementById('postOrder').value='upcoming';renderPosts();});
+    document.getElementById('clearPostFilters').addEventListener('click',()=>{postSearchTerm='';document.getElementById('postSearch').value='';document.getElementById('postStatusFilter').value='all';document.getElementById('postOrder').value='newest';document.getElementById('postDateFrom').value='';document.getElementById('postDateTo').value='';renderPosts();});
+    document.getElementById('postTable').addEventListener('click',event=>{const edit=event.target.closest('[data-post-edit]'),remove=event.target.closest('[data-post-delete]');if(edit)openPostForm(edit.dataset.postEdit);if(remove)deletePost(remove.dataset.postDelete);});
+    setInterval(()=>{if(document.querySelector('#app.visible')&&document.getElementById('view-blog').classList.contains('active'))renderPosts();},30000);
 
     function renderPosts() {
-        let list = TTT.getAllPosts();
-        if (postSearchTerm) list = list.filter(p => p.title.toLowerCase().includes(postSearchTerm) || (p.category||'').toLowerCase().includes(postSearchTerm));
+        const all=TTT.getAllPosts(),status=document.getElementById('postStatusFilter').value,sort=document.getElementById('postOrder').value,from=document.getElementById('postDateFrom').value,to=document.getElementById('postDateTo').value;
+        const list=TTTPublication.select(all,{status,sort,from,to,search:postSearchTerm});
+        const counts=all.reduce((counts,p)=>{const s=TTTPublication.state(p);counts[s]=(counts[s]||0)+1;return counts;},{});
+        document.getElementById('postSummary').textContent=from&&to&&from>to?'Date to must be on or after Date from.':`${list.length} of ${all.length} articles · ${counts.live||0} live · ${counts.scheduled||0} upcoming · ${counts.draft||0} drafts · ${counts.archived||0} archived${counts.invalid?' · '+counts.invalid+' need attention':''}. Dates use the article’s publication time zone.`;
+        document.getElementById('postDateHeading').setAttribute('aria-sort',sort==='oldest'||sort==='upcoming'?'ascending':sort==='newest'?'descending':'none');
+        document.getElementById('postStatusHeading').textContent='Status'+(status==='all'?'':' · '+document.getElementById('postStatusFilter').selectedOptions[0].textContent);
         const tb = document.getElementById('postTable');
-        if (!list.length) { tb.innerHTML = `<tr><td colspan="6" class="empty-row">No posts found. <button class="btn-sm" onclick="openPostForm()" style="margin-left:8px;">Write your first →</button></td></tr>`; return; }
+        if (!list.length) { tb.innerHTML = `<tr><td colspan="6" class="empty-row">No articles match these filters.</td></tr>`; return; }
         tb.innerHTML = list.map(p=>`
             <tr>
-                <td class="td-title">${p.title}</td>
-                <td><span class="td-badge">${p.category||''}</span></td>
-                <td style="font-size:12px;color:var(--gray)">${p.author||''}</td>
+                <td class="td-title">${escapeHtml(p.title)}</td>
+                <td><span class="td-badge">${escapeHtml(p.category||'')}</span></td>
+                <td style="font-size:12px;color:var(--gray)">${escapeHtml(p.author||'TTT team')}</td>
                 <td>${postStatusBadge(p)}</td>
                 <td style="font-size:12px;color:var(--gray)">${postDateLabel(p)}</td>
                 <td><div class="row-actions">
                     <a class="btn-sm" href="${TTT.isPostLive(p)?'/blog/'+encodeURIComponent(p.slug)+'/':'/api/posts/preview?slug='+encodeURIComponent(p.slug)}" target="_blank">${TTT.isPostLive(p) ? 'View' : 'Preview'}</a>
-                    <button class="btn-sm" onclick="openPostForm('${p.id}')">Edit</button>
-                    <button class="btn-sm danger" onclick="deletePost('${p.id}')">Delete</button>
+                    <button class="btn-sm" data-post-edit="${escapeHtml(p.id)}">Edit</button>
+                    <button class="btn-sm danger" data-post-delete="${escapeHtml(p.id)}">Delete</button>
                 </div></td>
             </tr>
         `).join('');
     }
 
     function postStatusBadge(p) {
-        if(p.status==='archived')return '<span class="td-badge">Archived</span>';
-        if (p.status === 'draft') return '<span style="font-size:12px;color:var(--gray)">Draft</span>';
-        if (p.status === 'scheduled' && !TTT.isPostLive(p)) return '<span class="td-badge">Scheduled</span>';
+        const state=TTTPublication.state(p);
+        if(state==='archived')return '<span class="td-badge">Archived</span>';
+        if(state==='draft')return '<span style="font-size:12px;color:var(--gray)">Draft</span>';
+        if(state==='scheduled')return '<span class="td-badge">Upcoming</span>';
+        if(state==='invalid')return '<span class="td-badge">Needs attention</span>';
         const label = p.featured ? 'Live + Featured' : 'Live';
         return `<span class="td-badge featured">${label}</span>`;
     }
 
     function postDateLabel(p) {
-        if (p.status === 'scheduled' && p.scheduledAt) {
-            return `Publishes ${formatScheduledDisplay(p.scheduledAt, p.scheduledTimezone)}`;
-        }
-        return TTT.formatDate(p.date);
+        const state=TTTPublication.state(p);
+        if(state==='invalid')return 'Check publication settings';
+        if(p.status==='scheduled'&&p.scheduledAt)return `${state==='live'?'Published':'Publishes'} ${escapeHtml(formatScheduledDisplay(p.scheduledAt,p.scheduledTimezone||'Asia/Dubai'))}`;
+        return `${state==='live'?'Published':state==='archived'?'Original date':'Draft date'} ${escapeHtml(TTT.formatDate(p.date))}`;
     }
 
     window.openPostForm = function(id) {
@@ -1367,7 +1408,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
         document.getElementById('postSlug').value = p ? p.slug : '';
         document.getElementById('postCat').value = p ? p.category : 'Marketing';
         document.getElementById('postDate').value = p ? p.date : new Date().toISOString().slice(0,10);
-        document.getElementById('postAuthor').value = p ? p.author : 'TTT Team';
+        document.getElementById('postAuthor').value = p ? p.author : 'TTT team';
         document.getElementById('postExcerpt').value = p ? p.excerpt : '';
         document.getElementById('postContent').innerHTML = p ? p.content : '';
         document.getElementById('postFeatured').checked = p ? p.featured : false;
@@ -1598,7 +1639,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
             title, slug,
             category: document.getElementById('postCat').value,
             date: document.getElementById('postDate').value,
-            author: document.getElementById('postAuthor').value.trim() || 'TTT Team',
+            author: document.getElementById('postAuthor').value.trim() || 'TTT team',
             excerpt: document.getElementById('postExcerpt').value.trim(),
             content: document.getElementById('postContent').innerHTML,
             thumbnail: document.getElementById('postThumbData').value,

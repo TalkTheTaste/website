@@ -12,7 +12,7 @@ export const DEFAULT_POSTS = [
       { question: 'What should be included in an agency proposal?', answer: 'The proposal should state objectives, deliverables, timeline, owners, approval process, reporting, fees, media spend, third-party costs, exclusions and termination terms.' }
     ],
     category: 'Marketing Strategy',
-    author: 'Talk The Taste',
+    author: 'TTT team',
     featured: false,
     status: 'published',
     thumbnail: 'assets/site/home-hero.jpg',
@@ -36,7 +36,7 @@ export const DEFAULT_POSTS = [
       { question: 'Do Dubai restaurants need Arabic content?', answer: 'Arabic content is useful when the restaurant targets Emirati, GCC or Arabic-speaking residents and tourists. Many restaurants benefit from bilingual captions, menus, ads and Google profile updates.' }
     ],
     category: 'Restaurant Marketing',
-    author: 'Talk The Taste',
+    author: 'TTT team',
     featured: true,
     status: 'published',
     thumbnail: 'assets/site/restaurant-brand-launch.jpg',
@@ -60,7 +60,7 @@ export const DEFAULT_POSTS = [
       { question: 'How do you measure social media performance?', answer: 'Measure enquiries, bookings, WhatsApp clicks, website visits, cost per lead, profile actions, saves, shares, engagement rate and content-assisted conversions.' }
     ],
     category: 'Social Media',
-    author: 'Talk The Taste',
+    author: 'TTT team',
     featured: false,
     status: 'published',
     thumbnail: 'assets/site/social-growth-campaign.jpg',
@@ -84,7 +84,7 @@ export const DEFAULT_POSTS = [
       { question: 'Should pricing be visible on the website?', answer: 'Pricing context usually improves lead quality. It can be exact pricing, starting prices, package ranges or a clear explanation of what affects cost.' }
     ],
     category: 'Web Design',
-    author: 'Talk The Taste',
+    author: 'TTT team',
     featured: false,
     status: 'published',
     thumbnail: 'assets/site/delivery-web-app.jpg',

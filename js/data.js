@@ -131,6 +131,7 @@ const TTT = {
         return this.getPosts({ includeScheduled: true });
     },
     isPostLive(post, now = new Date()) {
+        if(window.TTTPublication)return TTTPublication.state(post,{now:arguments.length>1?+new Date(now):TTTPublication.now()})==='live';
         if (!post) return false;
         if (post.status === 'draft'||post.status==='archived') return false;
         if (post.status === 'scheduled') {
@@ -172,7 +173,7 @@ const TTT = {
             content:   data.content || '',
             thumbnail: data.thumbnail || '',
             category:  data.category || 'Marketing',
-            author:    data.author || 'TTT Team',
+            author:    data.author || 'TTT team',
             featured:  data.featured || false,
             status:    data.status || 'published',
             scheduledAt: data.scheduledAt || '',
@@ -346,7 +347,7 @@ TTT.API = {
 
     // ── Low-level fetch helpers ──────────────────────────────
     async get(url) {
-        const r = await fetch(url, { credentials: 'include' });
+        const r = await fetch(url, { credentials: 'include',signal:AbortSignal.timeout(30000) });
         const data = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(data.error || data.message || 'The server could not complete this request (HTTP ' + r.status + ').');
         return data;
@@ -368,7 +369,7 @@ TTT.API = {
     async login(password) {
         this.lastAuthError = '';
         try {
-            const response = await fetch('/api/auth/login', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+            const response = await fetch('/api/auth/login', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }),signal:AbortSignal.timeout(20000) });
             const body = await response.json();
             if (!response.ok) this.lastAuthError = body.error || 'Unable to sign in.';
             return response.ok && body.ok === true;
@@ -389,6 +390,7 @@ TTT.API = {
         this.adminSynced = false;
         try {
             const data = await this.get('/api/sync');
+            if(window.TTTPublication&&data.serverTime)TTTPublication.setServerTime(data.serverTime);
             if(!Array.isArray(data.projects)||!Array.isArray(data.posts))throw Error('Server content is incomplete.');
             if (Array.isArray(data.projects)) {
                 TTT.cache.set(TTT.KEYS.projects, JSON.stringify(data.projects));

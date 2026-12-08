@@ -6,6 +6,7 @@ const session = require('express-session');
 const { Readable } = require('stream');
 const crypto = require('node:crypto');
 const security = require('./lib/security.cjs');
+const publication=require('./js/publication.js');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
@@ -51,12 +52,6 @@ if (!fs.existsSync(FILES.settings)) fs.writeFileSync(FILES.settings, JSON.string
 // ── Helpers ──────────────────────────────────────────────────
 function read(file)        { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return file === FILES.settings ? {} : []; } }
 function write(file, data) { fs.writeFileSync(file, JSON.stringify(data, null, 2)); }
-function isPostLive(post, now = Date.now()) {
-    if (!post) return false;
-    if (post.status === 'draft'||post.status==='archived') return false;
-    if (post.status === 'scheduled') return post.scheduledAt && new Date(post.scheduledAt).getTime() <= now;
-    return true;
-}
 
 // ── Middleware ───────────────────────────────────────────────
 app.use(express.json({ limit: '20mb' }));
@@ -131,6 +126,7 @@ app.get('/api/auth/check', (req, res) => {
 // ── SYNC (admin init - loads everything at once) ─────────────
 app.get('/api/sync', auth, (req, res) => {
     res.json({
+        serverTime:new Date().toISOString(),
         projects: read(FILES.projects),
         posts:    read(FILES.posts),
         settings: security.publicSettings(read(FILES.settings)),
@@ -202,7 +198,7 @@ app.get('/api/projects',       (req, res) => res.json(read(FILES.projects)));
 app.post('/api/projects/save', auth, (req, res) => saveCMS(req,res,'projects'));
 
 // ── POSTS ────────────────────────────────────────────────────
-app.get('/api/posts',       (req, res) => res.json(read(FILES.posts).filter(isPostLive)));
+app.get('/api/posts',       (req, res) => res.json(publication.publicPosts(read(FILES.posts))));
 app.get('/api/posts/preview',auth,async(req,res)=>{
  const post=read(FILES.posts).find(p=>p.slug===req.query.slug);if(!post)return res.status(404).send('Post not found');
  const {renderJournalArticle}=await import('./lib/journal-view.mjs');

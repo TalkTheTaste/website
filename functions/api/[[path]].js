@@ -10,6 +10,7 @@ import {mediaUpload,mediaStats,offloadImages} from '../../lib/cms-media.mjs';
 import {fetchAsset} from '../../lib/page-assets.mjs';
 import {renderJournalArticle} from '../../lib/journal-view.mjs';
 import {validateEditorialPosts} from '../../lib/editorial-validation.mjs';
+import {publication} from '../../lib/publication.mjs';
 
 import { DEFAULT_POSTS } from '../../data/default-posts.js';
 
@@ -130,14 +131,13 @@ async function routeRequest(path, request, env) {
 
   if (path === '/sync' && request.method === 'GET') {
     await requireAuth(request, env);
+    const [projects,posts,settings,leads,analytics,shortlinks]=await Promise.all([
+      readStore(env,'projects'),readStore(env,'posts'),publicSettings(env),readStore(env,'leads'),readStore(env,'analytics'),readStore(env,'shortlinks'),
+    ]);
     return json({
-      projects: await readStore(env, 'projects'),
-      posts: await readStore(env, 'posts'),
-      settings: await publicSettings(env),
+      projects, posts, settings, serverTime:new Date().toISOString(),
       authConfig: { passwordManagedExternally: true },
-      leads: await readStore(env, 'leads'),
-      analytics: await readStore(env, 'analytics'),
-      shortlinks: await readStore(env, 'shortlinks'),
+      leads, analytics, shortlinks,
     });
   }
 
@@ -157,7 +157,7 @@ async function routeRequest(path, request, env) {
   }
   if (path === '/posts' && request.method === 'GET') {
     const posts = await readStore(env, 'posts');
-    return json(posts.filter(isPostLive));
+    return json(publication.publicPosts(posts));
   }
   if (path === '/posts/save' && request.method === 'POST') {
     await requireAuth(request, env);
@@ -796,15 +796,6 @@ function isOutdatedSeedData(key, value) {
   return value.length > 0 &&
     value.every((project) => seedIds.has(project.id)) &&
     value.every((project) => !project.image);
-}
-
-function isPostLive(post, now = Date.now()) {
-  if (!post) return false;
-  if (post.status === 'draft'||post.status==='archived') return false;
-  if (post.status === 'scheduled') {
-    return post.scheduledAt && new Date(post.scheduledAt).getTime() <= now;
-  }
-  return true;
 }
 
 async function writeStore(env, key, value) {
