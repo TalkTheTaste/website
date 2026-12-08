@@ -5,6 +5,27 @@
     let maxScrollDepth = 0;
     let pageviewSent = false;
 
+    const sentAdsConversions = new Set();
+    function trackGoogleAdsLead(id) {
+        if (typeof window.gtag !== 'function' || navigator.doNotTrack === '1') return;
+        if (typeof id !== 'string' || !/^[a-z0-9_-]{1,120}$/i.test(id)) return;
+        const key = 'ttt_google_ads_leads_v1';
+        let stored = [];
+        try {
+            const value = JSON.parse(localStorage.getItem(key) || '[]');
+            if (Array.isArray(value)) stored = value.filter(item => typeof item === 'string').slice(-199);
+        } catch(e) {}
+        if (sentAdsConversions.has(id) || stored.includes(id)) return;
+        window.gtag('event', 'conversion', {
+            send_to: 'AW-18591564639/hHq6CLTA9r0dEN-Gk6FF',
+            value: 1.0,
+            currency: 'AED',
+            transaction_id: id,
+        });
+        sentAdsConversions.add(id);
+        try { localStorage.setItem(key, JSON.stringify([...stored, id])); } catch(e) {}
+    }
+
     const TTTConversion = {
         track(eventName, data = {}) {
             const sessionId = getSessionId();
@@ -34,6 +55,7 @@
                 localStorage.setItem(key, JSON.stringify(events));
             } catch(e) {}
             if (typeof window.gtag === 'function') window.gtag('event', eventName, payload);
+            if (eventName === 'lead_submit' || eventName === 'consultation_booked') trackGoogleAdsLead(data.conversionId);
             if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, payload);
             if (typeof window.ttq !== 'undefined' && window.ttq.track) window.ttq.track(eventName, payload);
             sendToServer(payload);

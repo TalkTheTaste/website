@@ -16,7 +16,7 @@
   if(requestedService){const select=root.querySelector('#service');const option=[...select.options].find(o=>o.text.toLowerCase().includes(requestedService.toLowerCase()));if(option)select.value=option.value;}
   if(requestedPackage)root.querySelector('#message').value=`I'm interested in the ${requestedPackage} package. Please recommend the best next step.`;
   if(requestedPackage||requestedService){const link=root.querySelector('.cp-booking a');const query=new URLSearchParams();if(requestedPackage)query.set('package',requestedPackage);if(requestedService)query.set('service',requestedService);link.href='/book-consultation?'+query.toString();}
-  async function save(lead){try{const saved=data.saveLead(lead);return saved.remoteSaved?await saved.remoteSaved:false;}catch{return false;}}
+  async function save(lead){try{const saved=data.saveLead(lead);return saved.remoteSaved&&await saved.remoteSaved?saved:null;}catch{return null;}}
   function leadDetails(){return {contactConsent:true,consentAt:new Date().toISOString(),page:location.pathname,status:'new'};}
   const form=root.querySelector('#contactForm');
   on(form,'submit',async event=>{
@@ -32,7 +32,7 @@
    // Retain the existing optional email notification after the server accepts the lead.
    const key=data.getSettings?.().web3formsKey;
    if(key){const request=page?.fetch||window.fetch.bind(window);request('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:`New Lead from ${fname} ${lname} - Talk The Taste`,from_name:`${fname} ${lname}`,email,phone,company,service,budget,message})}).catch(()=>{});}
-   window.TTTConversion?.track('lead_submit',{source,interest:service,package:requestedPackage});form.hidden=true;const success=root.querySelector('#successMsg');success.hidden=false;success.focus();
+   window.TTTConversion?.track('lead_submit',{source,interest:service,package:requestedPackage,conversionId:'lead-'+saved.id});form.hidden=true;const success=root.querySelector('#successMsg');success.hidden=false;success.focus();
   });
   const audit=root.querySelector('#auditForm');
   on(audit,'submit',async event=>{
@@ -44,7 +44,7 @@
    const lead={...leadDetails(),fname:name.split(' ')[0],lname:name.split(' ').slice(1).join(' ')||'-',email:'audit@talkthetaste.com',phone,phoneRaw,service:'Free Growth Audit',interest,source:'Free Growth Audit Form',auditUrl:url,message:`Free growth audit request\nWebsite/Instagram: ${url}\nGoal: ${interest}`,consentText:'Lead consented to contact by WhatsApp, phone, SMS/text, email or other provided methods for audit request and related services.'};
    button.disabled=true;button.textContent='Sending…';const saved=await save(lead);if(!active())return;button.disabled=false;button.textContent='Request free audit';
    if(!saved){status('auditStatus','Your audit request could not be sent. Please try again or WhatsApp +971 56 539 0316.');return;}
-   window.TTTConversion?.track('lead_submit',{source:'Free Growth Audit Form',interest});audit.reset();root.querySelector('#auditSuccess').hidden=false;
+   window.TTTConversion?.track('lead_submit',{source:'Free Growth Audit Form',interest,conversionId:'lead-'+saved.id});audit.reset();root.querySelector('#auditSuccess').hidden=false;
   });
  }
  if(window.TTTPage?.run)window.TTTPage.run(init);else init();
