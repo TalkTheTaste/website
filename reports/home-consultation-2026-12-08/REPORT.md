@@ -12,7 +12,7 @@ Status: implemented and tested locally. Production has not been changed. Preview
 
 ## Preservation
 
-Automated comparison against production commit `3291a92` confirms that every original body text node remains and every repeated CTA/note uses wording already present on the page. The headline markup, portrait picture elements and image paths, inline styles, and full hero mask/reveal script are identical. All original home.css rules are preserved; additions only style booking actions and the new shortcut.
+Automated comparison against production commit `3291a92` confirms that every original body text node remains, except the subsequently requested update from 6+ to 8+ years in Dubai (both homepage occurrences). The animated counter target is also 8. Every repeated CTA/note uses wording already present on the page. The headline markup, portrait picture elements and image paths, inline styles, and full hero mask/reveal script are identical. All original home.css rules are preserved; additions only style booking actions and the new shortcut.
 
 The portrait still reacts to pointer entry/movement/exit. The image composition and animation were not redesigned. No popup, new animation library, additional image, or third-party request was introduced.
 
