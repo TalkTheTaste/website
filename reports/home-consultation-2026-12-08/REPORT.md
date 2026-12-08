@@ -1,6 +1,6 @@
 # Homepage consultation improvements — 8 December 2026
 
-Status: implemented and tested locally. Production has not been changed. Preview: http://localhost:4510/.
+Status: release prepared after the user's instruction to push the new landing page. The release is based on `0c93703`, preserving the deployed Google Ads tag and 1 AED conversion tracking. Deployment and live verification will be recorded separately.
 
 ## Changes
 
@@ -21,6 +21,7 @@ The portrait still reacts to pointer entry/movement/exit. The image composition 
 - Production asset build: passed.
 - Node regression suite: 151 passed.
 - Homepage browser checks: 4 passed in Chrome and 4 passed in Safari/WebKit.
+- Combined release checks after integration with Ads tracking: 9 tests in Chrome and 9 in Safari/WebKit, covering the homepage plus success-only conversions.
 - Booking/contact browser regression: 18 passed in Chrome.
 - Viewports: 320, 390, 768, 1024, 1440 and 2560 pixels; no horizontal document overflow. Menu interactions, shortcut visibility, WhatsApp separation, portrait loading and reveal, original audit routing, FAQ links, and booking attribution were checked.
 - Accessibility checks on the changed hero actions and mobile shortcut: no axe violations after entrance animations settle. These are scoped checks, not a claim that the entire existing homepage is accessibility-compliant; existing low-contrast microcopy outside the changed controls was not altered.
