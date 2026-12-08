@@ -6,7 +6,7 @@ test('homepage connects the restored hero and questions to audit, pricing and co
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await expect(page.locator('h1')).toHaveText('We turn attentionintoinquiry.');
-    await page.locator('.hero-actions a').click();
+    await page.locator('.hero-actions a[href="/contact#free-audit"]').click();
     await expect(page).toHaveURL(/\/contact#free-audit$/);
     await expect(page.locator('#free-audit')).toBeInViewport();
     await page.goto('/');
@@ -26,8 +26,8 @@ test('homepage connects the restored hero and questions to audit, pricing and co
         return items.every((item, index) => questions[index].name === item.querySelector('summary').textContent && questions[index].acceptedAnswer.text === item.querySelector('p').textContent);
     });
     expect(matchingFAQ).toBe(true);
-    await page.locator('.home-faq-contact a[href="/book-consultation"]').click();
-    await expect(page).toHaveURL(/\/book-consultation$/);
+    await page.locator('.home-faq-contact a[data-home-consultation="faq"]').click();
+    await expect(page).toHaveURL(/\/book-consultation\?source=homepage&placement=faq$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Book Your Free Marketing Consultation', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

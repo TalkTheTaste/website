@@ -1615,7 +1615,7 @@
       }
     </style>
     <link rel="stylesheet" href="/css/fonts.css?v=20261124">
-    <link rel="stylesheet" href="/css/home.css?v=20261124-faq2" />
+    <link rel="stylesheet" href="/css/home.css?v=20261208-consultation1" />
       <!-- Google tag (gtag.js) -->
     <script defer src="/js/analytics.js?v=20261109"></script>
 <link rel="preload" href="/assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1700,7 +1700,7 @@
           >WhatsApp ↗</a
         >
         <a href="/ar/" class="ar-lang" hreflang="ar" lang="ar" dir="rtl" rel="alternate">العربية</a>
-        <a href="/contact" class="nav-cta">Let's Talk</a>
+        <a href="/book-consultation?source=homepage&amp;placement=navigation" class="nav-cta" data-home-consultation="navigation" data-track="consultation_cta_click" data-source="Homepage navigation">Let's Talk</a>
       </div>
       <button
         class="hamburger"
@@ -1738,7 +1738,7 @@
         <li><a href="/blog">Journal</a></li>
       </ul>
       <div class="mobile-menu-bottom">
-        <a href="/contact" class="btn-primary">Let's Talk →</a>
+        <a href="/book-consultation?source=homepage&amp;placement=mobile-menu" class="btn-primary" data-home-consultation="mobile-menu" data-track="consultation_cta_click" data-source="Homepage mobile menu">Let's Talk →</a>
         <a
           href="https://wa.me/+971565390316"
           class="nav-wa-link"
@@ -1773,14 +1773,16 @@
           <div class="hero-proof">
             <span class="hero-proof-text">80+ brands grown</span>
           </div>
-          <div class="hero-actions">
+          <div class="hero-actions home-conversion-actions">
+            <a href="/book-consultation?source=homepage&amp;placement=hero" class="btn-primary home-hero-booking" data-home-consultation="hero" data-track="consultation_cta_click" data-source="Homepage hero">Book a free consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             <a
               href="/contact#free-audit"
-              class="btn-primary"
+              class="btn-primary home-hero-audit"
               data-track="audit_cta_click"
               data-track-label="Homepage hero growth audit"
               >Get a free growth audit →</a
             >
+            <span class="home-hero-note">30 minutes · Online · No fee</span>
           </div>
         </div>
 
@@ -2145,7 +2147,7 @@
           <div class="home-faq-contact">
             <h3>Let’s talk about your business.</h3>
             <p>Bring your questions and goals. We’ll help you work out the next step.</p>
-            <a href="/book-consultation" class="btn-primary" data-track="consultation_cta_click" data-track-label="Homepage FAQ consultation">Book a free consultation <span aria-hidden="true">→</span></a>
+            <a href="/book-consultation?source=homepage&amp;placement=faq" class="btn-primary" data-home-consultation="faq" data-track="consultation_cta_click" data-track-label="Homepage FAQ consultation" data-source="Homepage FAQ">Book a free consultation <span aria-hidden="true">→</span></a>
             <span class="home-faq-note">30 minutes · Online · No fee</span>
             <a class="home-faq-whatsapp" href="https://wa.me/971565390316?text=Hi%20TTT%2C%20I%27d%20like%20to%20discuss%20marketing%20for%20my%20business." target="_blank" rel="noopener" data-track="whatsapp_click" data-source="Homepage FAQ">Prefer a message? Talk on WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
@@ -2173,7 +2175,7 @@
           </details>
           <details class="faq-item">
             <summary>How do we get started?</summary>
-            <div class="home-faq-answer"><p><a href="/book-consultation" data-track="consultation_cta_click" data-track-label="Homepage FAQ get started">Book a free consultation</a> or <a href="/contact">send us a brief</a>. Share your goals, budget and timeline. We’ll discuss the right scope and confirm deliverables, costs and next steps in a proposal before work starts. Our team operates from Dubai and Irvine and works with businesses worldwide.</p></div>
+            <div class="home-faq-answer"><p><a href="/book-consultation?source=homepage&amp;placement=faq-answer" data-home-consultation="faq-answer" data-track="consultation_cta_click" data-track-label="Homepage FAQ get started" data-source="Homepage FAQ answer">Book a free consultation</a> or <a href="/contact">send us a brief</a>. Share your goals, budget and timeline. We’ll discuss the right scope and confirm deliverables, costs and next steps in a proposal before work starts. Our team operates from Dubai and Irvine and works with businesses worldwide.</p></div>
           </details>
         </div>
       </div>
@@ -2189,7 +2191,7 @@
         >
         <h2 class="cta-headline">Ready to grow<br />with better creative?</h2>
         <div class="cta-actions">
-          <a href="/contact" class="btn-primary cta-btn-gold"
+          <a href="/book-consultation?source=homepage&amp;placement=closing" class="btn-primary cta-btn-gold" data-home-consultation="closing" data-track="consultation_cta_click" data-source="Homepage closing CTA"
             >Start a project →</a
           >
           <a href="/work" class="btn-outline-white">View our work</a>
@@ -2198,6 +2200,9 @@
     </section>
 
     </main>
+    <aside class="home-booking-dock" id="homeBookingDock" aria-label="Book a free consultation" hidden>
+      <a href="/book-consultation?source=homepage&amp;placement=mobile-dock" class="btn-primary" data-home-consultation="mobile-dock" data-track="consultation_cta_click" data-source="Homepage mobile booking shortcut">Book a free consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </aside>
 
     <!-- ============================================================
      FOOTER
@@ -2358,6 +2363,7 @@
 
     <script src="js/transitions.min.js?v=20261108"></script><script src="js/language-switcher.min.js?v=20261108"></script>
     <script src="js/conversion.min.js?v=20261108"></script>
+    <script src="/js/home-consultation.js?v=20261208-consultation1" defer></script>
     <script data-ttt-page>
 (function () {
 
