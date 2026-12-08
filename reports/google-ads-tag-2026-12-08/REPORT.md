@@ -10,6 +10,6 @@ Validation:
 - All 35 generated pages/templates containing an inline Analytics config also contain exactly one Ads config.
 - Eleven browser checks across the isolated preview and primary workspace preview passed: HTTP 200, one Analytics config, one Ads config and one Google library request per page. The Google transport was stubbed during verification; this checks installation, not receipt/reporting inside the Ads account. Details: [verification.json](verification.json).
 
-The changes remain local with the pending homepage review. Nothing was pushed or deployed. Preview: http://localhost:4510/.
+The tag changes have been isolated onto `google-ads-live-20261208`, based on production commit `3291a92`, for a tracking-only release. The pending homepage redesign, eight-year stat update and booking CTA changes are excluded: `index.html`, `css/home.css` and `js/consultation.js` match the production baseline. The isolated release asset build passed. Deployment and live verification results will be recorded separately after publishing.
 
 Implementation reference: [Google’s instructions for adding Ads to an existing Google tag](https://support.google.com/google-ads/answer/2476688?hl=en).
