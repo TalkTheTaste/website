@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-08T07:26:00.543Z",
+  "publicRecords": 12,
+  "allPublicAuthorsCorrect": true,
+  "results": [
+    {
+      "slug": "social-media-management-cost-dubai",
+      "status": 200,
+      "inListing": true,
+      "inSitemap": true,
+      "author": "TTT team"
+    },
+    {
+      "slug": "instagram-followers-to-customers-dubai",
+      "status": 200,
+      "inListing": true,
+      "inSitemap": true,
+      "author": "TTT team"
+    },
+    {
+      "slug": "business-website-development-cost-dubai",
+      "status": 200,
+      "inListing": true,
+      "inSitemap": true,
+      "author": "TTT team"
+    },
+    {
+      "slug": "aesthetic-clinic-marketing-dubai",
+      "status": 200,
+      "inListing": true,
+      "inSitemap": true,
+      "author": "TTT team"
+    },
+    {
+      "slug": "cafe-branding-dubai-launch-guide",
+      "status": 404,
+      "inListing": false,
+      "inSitemap": false,
+      "author": null
+    },
+    {
+      "slug": "meta-ads-not-generating-leads-dubai",
+      "status": 404,
+      "inListing": false,
+      "inSitemap": false,
+      "author": null
+    },
+    {
+      "slug": "dubai-business-marketing-strategy-2027",
+      "status": 404,
+      "inListing": false,
+      "inSitemap": false,
+      "author": null
+    }
+  ],
+  "slugsAndOriginalDatesPreserved": true,
+  "futureArticlesRemainHidden": true,
+  "allChecksPassed": true
+}

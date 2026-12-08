@@ -19,3 +19,11 @@ The public API and Node preview called posts.filter(isPostLive), but isPostLive 
 A browser test creates a near-future article, checks 404, ends the admin session and confirms automatic public HTTP 200, listing and sitemap inclusion without another save. Future fixtures use relative dates so the old future-only test does not silently become incorrect as time passes. Mobile admin filtering has no document overflow and passes the scoped accessibility scan.
 
 Production data was backed up outside Git before any changes. Deployment, author migration and live HTTP/browser verification are recorded after release in this directory. No appointment, lead, media object, infrastructure setting or firewall rule is changed. Unrelated local AJAX edits and homepage animations are preserved. Publication is request-time eligibility, so it works without a cron job or an open admin session. Future articles remain hidden until their original 10:00 Dubai schedules.
+
+## Production recovery
+
+The public API now contains 12 live articles, including the Instagram (6 December), website pricing (7 December) and clinic marketing (8 December) posts. All three return HTTP 200 and appear in both the Journal listing and dynamic sitemap. The three 9–11 December articles remain HTTP 404 publicly and absent from listing/sitemap until due. Canonicals, one H1 and TTT team Organisation author schema were checked.
+
+All 20 stored author fields were updated to TTT team. Original content, image references, IDs, slugs and schedules were preserved. Author metadata updates have current modified dates. Details: author-update.json and live-verification.json.
+
+A live authenticated check returned login HTTP 200 and complete admin sync HTTP 200 with a server clock and all 20 records. One connection sample took 435 ms for login and 820 ms for the full sync; this is not a guarantee for other networks. Loader, duplicate-click prevention and loading retry were tested with deliberately delayed/error responses in browser fixtures. The editor also says Published on schedule / Published at for past schedules, and avoids unnecessary periodic row redraws while the user is interacting.

@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-08T07:25:12.225Z",
+  "loginStatus": 200,
+  "loginMs": 435,
+  "syncStatus": 200,
+  "syncMs": 820,
+  "records": 20,
+  "allAuthorsCorrect": true,
+  "serverTimeProvided": true
+}

@@ -1356,10 +1356,13 @@ tr:hover td { background:rgba(255,255,255,.015); }
     document.getElementById('upcomingPosts').addEventListener('click',()=>{document.getElementById('postStatusFilter').value='scheduled';document.getElementById('postOrder').value='upcoming';renderPosts();});
     document.getElementById('clearPostFilters').addEventListener('click',()=>{postSearchTerm='';document.getElementById('postSearch').value='';document.getElementById('postStatusFilter').value='all';document.getElementById('postOrder').value='newest';document.getElementById('postDateFrom').value='';document.getElementById('postDateTo').value='';renderPosts();});
     document.getElementById('postTable').addEventListener('click',event=>{const edit=event.target.closest('[data-post-edit]'),remove=event.target.closest('[data-post-delete]');if(edit)openPostForm(edit.dataset.postEdit);if(remove)deletePost(remove.dataset.postDelete);});
-    setInterval(()=>{if(document.querySelector('#app.visible')&&document.getElementById('view-blog').classList.contains('active'))renderPosts();},30000);
+    let lastPublicationSignature='';
+    const publicationSignature=posts=>posts.map(p=>p.id+':'+TTTPublication.state(p)).join('|');
+    setInterval(()=>{if(document.querySelector('#app.visible')&&document.getElementById('view-blog').classList.contains('active')&&publicationSignature(TTT.getAllPosts())!==lastPublicationSignature)renderPosts();},30000);
 
     function renderPosts() {
         const all=TTT.getAllPosts(),status=document.getElementById('postStatusFilter').value,sort=document.getElementById('postOrder').value,from=document.getElementById('postDateFrom').value,to=document.getElementById('postDateTo').value;
+        lastPublicationSignature=publicationSignature(all);
         const list=TTTPublication.select(all,{status,sort,from,to,search:postSearchTerm});
         const counts=all.reduce((counts,p)=>{const s=TTTPublication.state(p);counts[s]=(counts[s]||0)+1;return counts;},{});
         document.getElementById('postSummary').textContent=from&&to&&from>to?'Date to must be on or after Date from.':`${list.length} of ${all.length} articles · ${counts.live||0} live · ${counts.scheduled||0} upcoming · ${counts.draft||0} drafts · ${counts.archived||0} archived${counts.invalid?' · '+counts.invalid+' need attention':''}. Dates use the article’s publication time zone.`;
@@ -1469,8 +1472,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
 
     document.getElementById('postStatus').addEventListener('change', updateScheduleFields);
     document.getElementById('postScheduleTz').addEventListener('change', () => {
-        const currentUtc = datetimeLocalToUtc(document.getElementById('postScheduleAt').value, document.getElementById('postScheduleTz').value);
-        if (currentUtc) document.getElementById('postScheduleNote').textContent = `Publishes at ${formatScheduledDisplay(currentUtc, document.getElementById('postScheduleTz').value)}.`;
+        updateScheduleNote();
     });
     document.getElementById('postScheduleAt').addEventListener('input', updateScheduleNote);
     document.getElementById('postLayoutSelect').addEventListener('change', resetLayoutBuilder);
@@ -1491,8 +1493,10 @@ tr:hover td { background:rgba(255,255,255,.015); }
         const value = document.getElementById('postScheduleAt').value;
         const zone = document.getElementById('postScheduleTz').value;
         const utc = datetimeLocalToUtc(value, zone);
+        const due=utc&&Date.parse(utc)<=TTTPublication.now();
+        document.querySelector('#postStatus option[value="scheduled"]').textContent=due?'Published on schedule':'Schedule';
         document.getElementById('postScheduleNote').textContent = utc
-            ? `Publishes at ${formatScheduledDisplay(utc, zone)}.`
+            ? `${due?'Published':'Publishes'} at ${formatScheduledDisplay(utc, zone)}.`
             : 'Scheduled posts stay hidden until this date and time.';
     }
 
