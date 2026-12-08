@@ -6,6 +6,7 @@
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', 'G-7B481RG9KT');
+    window.gtag('config', 'AW-18591564639');
 
     let loaded = false;
     function load() {

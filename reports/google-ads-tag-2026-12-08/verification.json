@@ -1,0 +1,93 @@
+{
+  "transport": "stubbed; no data sent to Google during verification",
+  "results": [
+    {
+      "origin": "http://localhost:4510",
+      "path": "/",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/about",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/services",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/pricing",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/blog",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/book-consultation",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/ar/",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:4510",
+      "path": "/ar/services/",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:3000",
+      "path": "/",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:3000",
+      "path": "/about",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    },
+    {
+      "origin": "http://localhost:3000",
+      "path": "/book-consultation",
+      "status": 200,
+      "adsConfigurations": 1,
+      "analyticsConfigurations": 1,
+      "googleLoaderRequests": 1
+    }
+  ]
+}
