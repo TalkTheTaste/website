@@ -1,9 +1,10 @@
 {
+  "checkedAt": "2026-12-09T15:35:41.533Z",
   "httpStatus": 200,
   "datasetId": "4512104002403990",
   "datasetSettingPresent": true,
   "configuredDatasetMatches": true,
-  "tokenConfigured": false,
+  "tokenConfigured": true,
   "allowedHosts": [
     "talkthetaste.com",
     "www.talkthetaste.com"

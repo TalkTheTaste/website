@@ -1,9 +1,13 @@
 {
-  "httpStatus": 503,
-  "ok": false,
-  "reason": "not_configured",
-  "eventId": "diagnostic-abfebb2a-df5a-4195-8c55-20a9a2e68d9d",
-  "testOnly": true,
-  "providerRequestSent": false,
-  "note": "No CAPI token exists; no Meta API request was made. This is not a successful provider connectivity test."
+  "checkedAt": "2026-12-09T15:35:42.536Z",
+  "httpStatus": 200,
+  "ok": true,
+  "status": 200,
+  "eventsReceived": 1,
+  "errorCode": null,
+  "errorSubcode": null,
+  "errorType": null,
+  "traceId": "AA6x6FQ3DXesdySbuwcqVh6",
+  "eventId": "diagnostic-e40fcf85-dcc2-4c44-9f2c-fce3f3fa472b",
+  "testOnly": true
 }

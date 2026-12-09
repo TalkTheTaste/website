@@ -1,0 +1,6 @@
+{
+  "httpStatus": 200,
+  "durationMinutes": 30,
+  "bookingWindowAvailable": true,
+  "realAppointmentCreated": false
+}
