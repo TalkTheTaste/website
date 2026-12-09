@@ -1,0 +1,9 @@
+{
+  "httpStatus": 503,
+  "ok": false,
+  "reason": "not_configured",
+  "eventId": "diagnostic-abfebb2a-df5a-4195-8c55-20a9a2e68d9d",
+  "testOnly": true,
+  "providerRequestSent": false,
+  "note": "No CAPI token exists; no Meta API request was made. This is not a successful provider connectivity test."
+}

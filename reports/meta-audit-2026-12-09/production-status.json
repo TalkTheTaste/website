@@ -1,0 +1,14 @@
+{
+  "httpStatus": 200,
+  "datasetId": "4512104002403990",
+  "datasetSettingPresent": true,
+  "configuredDatasetMatches": true,
+  "tokenConfigured": false,
+  "allowedHosts": [
+    "talkthetaste.com",
+    "www.talkthetaste.com"
+  ],
+  "graphVersion": "v26.0",
+  "testCodeConfigured": false,
+  "deliveries": []
+}

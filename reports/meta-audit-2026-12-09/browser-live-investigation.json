@@ -1,0 +1,51 @@
+{
+  "events": [
+    {
+      "type": "request",
+      "host": "connect.facebook.net",
+      "path": "/en_US/fbevents.js",
+      "id": null,
+      "event": null,
+      "eventIdPresent": false,
+      "method": "GET"
+    },
+    {
+      "type": "response",
+      "host": "connect.facebook.net",
+      "path": "/en_US/fbevents.js",
+      "id": null,
+      "event": null,
+      "eventIdPresent": false,
+      "status": 200
+    },
+    {
+      "type": "request",
+      "host": "connect.facebook.net",
+      "path": "/signals/config/4512104002403990",
+      "id": null,
+      "event": null,
+      "eventIdPresent": false,
+      "method": "GET"
+    },
+    {
+      "type": "response",
+      "host": "connect.facebook.net",
+      "path": "/signals/config/4512104002403990",
+      "id": null,
+      "event": null,
+      "eventIdPresent": false,
+      "status": 200
+    }
+  ],
+  "messages": [],
+  "state": {
+    "allowed": true,
+    "sdk": "function",
+    "queued": 0,
+    "queuedEvents": [],
+    "cookies": [
+      "ttt_meta_consent",
+      "_fbp"
+    ]
+  }
+}

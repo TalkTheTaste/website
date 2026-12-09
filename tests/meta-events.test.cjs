@@ -40,6 +40,7 @@ test('only confirmed opted-in website bookings send Schedule; repeated status ch
  assert.equal(sent.length,1);assert.equal(sent[0].data[0].event_name,'Schedule');assert.equal(sent[0].data[0].event_id,scheduleEventId(id));assert.equal(sent[0].test_event_code,undefined);
  await deliverConfirmedSchedule(db,id,env(),options);assert.equal(sent.length,1);
  assert.equal((await db.prepare('SELECT state,attempts FROM meta_event_delivery WHERE event_id=?').bind(scheduleEventId(id)).first()).state,'sent');
+ const old=crypto.randomUUID();await reserveAttempt(db,old,'old-fixture',now-48*3600000);await finishAttempt(db,old,'confirmed',{metaConfirmedAt:Math.floor((now-48*3600000)/1000)});await db.prepare("INSERT INTO booking_contacts(id,details,notification) VALUES (?,?,'pending')").bind(old,JSON.stringify({source:'website',marketing})).run();await deliverConfirmedSchedule(db,old,env(),options);assert.equal(sent.length,1);assert.equal((await db.prepare('SELECT state FROM meta_event_delivery WHERE event_id=?').bind(scheduleEventId(old)).first()).state,'expired');
 });
 test('booking confirmation survives a Meta API outage and returns the same server/browser event ID',async()=>{
  const {handleBooking,signSlot}=await import('../lib/booking-api.mjs');const now=Date.now(),id=crypto.randomUUID(),db=database(':memory:');

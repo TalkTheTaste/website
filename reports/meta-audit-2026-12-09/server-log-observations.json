@@ -1,0 +1,35 @@
+{
+  "liveTailOpened": true,
+  "exitCode": 0,
+  "accessDenied": false,
+  "errorClassification": null,
+  "observations": [
+    {
+      "message": "meta_capi_skipped",
+      "level": "info",
+      "eventName": "PageView",
+      "test": true,
+      "reason": "not_configured"
+    }
+  ],
+  "packetShapes": [
+    {
+      "keys": [
+        "wallTime",
+        "cpuTime",
+        "truncated",
+        "executionModel",
+        "outcome",
+        "scriptVersion",
+        "scriptName",
+        "diagnosticsChannelEvents",
+        "exceptions",
+        "logs",
+        "eventTimestamp",
+        "event"
+      ],
+      "logs": 1
+    }
+  ],
+  "privacy": "Only whitelisted Meta log fields retained; request headers and customer information discarded."
+}

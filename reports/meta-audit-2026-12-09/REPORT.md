@@ -10,13 +10,13 @@ Cloudflare production had masked `META_DATASET_ID` and `META_ALLOWED_HOSTS` sett
 
 Evidence: [browser-baseline.json](browser-baseline.json), [configuration-baseline.json](configuration-baseline.json). No access tokens, session cookies, real contact details or customer records are included in these files.
 
-## Fixes prepared for production
+## Fixes deployed
 
 1. Set the existing production dataset setting to `4512104002403990`, and its allowed hosts to `talkthetaste.com,www.talkthetaste.com`. Public browser code and server delivery use this same existing dataset. Dataset values are public identifiers; the CAPI token stays server-side.
 2. Install the Pixel once after a separate explicit Meta marketing opt-in. Send one standard PageView per document/view, with a unique event ID. Automatic configuration is disabled so automatic button/metadata collection cannot replace the intentional conversion mapping. Admin pages, private API previews and development domains are excluded.
 3. Add consent controls and withdrawal through “Meta cookie preferences.” Denial, DNT and Global Privacy Control prevent tracking. A form's permission to arrange/contact about a consultation is not treated as advertising consent. Booking works without marketing opt-in. The controls govern Meta; this release does not redefine the existing Google Ads/Analytics consent behaviour.
 4. Emit standard Schedule only after a booking is confirmed. No Schedule on button clicks, availability requests, pending/uncertain attempts or rejected bookings. Recovery emits only after the provider confirms the existing appointment. Admin-created meetings are excluded.
-5. Derive `schedule-<booking reference>` once and return it with a confirmed result. Pixel `eventID` and CAPI `event_id` use that identical value and the identical event name `Schedule`. Client duplicate suppression and atomic server delivery claims prevent repeat confirmation/status checks from creating new conversions. Provider retries reuse the ID. Schedule uses the confirmation timestamp, not the future appointment time. Nominal value is 1 AED.
+5. Derive `schedule-<booking reference>` once and return it with a confirmed result. Pixel `eventID` and CAPI `event_id` use that identical value and the identical event name `Schedule`. Client duplicate suppression and atomic server delivery claims prevent repeat confirmation/status checks from creating new conversions. Provider retries reuse the ID and stop at 47 hours, leaving headroom inside Meta's documented 48-hour deduplication window. Stale conversions are not backfilled. Schedule uses the confirmation timestamp, not the future appointment time. Nominal value is 1 AED.
 6. Add isolated, bounded server delivery with a private delivery ledger and authenticated retry/status/test endpoints. Meta failures do not change the appointment or CRM result and do not interrupt WhatsApp notification handling. CAPI is disabled while its token is missing. PageView is browser-only in normal production; only confirmed Schedule events use CAPI, avoiding an additional website Function request for every page view.
 7. Normalise and hash email/phone server-side only with explicit marketing consent; use consented browser matching IDs where available. No names, notes, form answers, token values or raw customer details are logged or returned by diagnostics. Diagnostic status returns aggregate delivery counts and redacted provider status/error codes.
 8. The provided test-event code is accepted only in an authenticated diagnostic POST body and is not stored. Real booking delivery ignores environment test codes. No permanent test mode is configured by this release.
@@ -25,19 +25,23 @@ Evidence: [browser-baseline.json](browser-baseline.json), [configuration-baselin
 
 | Requirement | Result before release |
 | --- | --- |
-| Correct dataset | Existing setting updated; both code paths use the supplied ID. Runtime confirmation follows deployment. |
+| Correct dataset | Existing setting updated. Authenticated production status confirms the setting is present and matches 4512104002403990. |
 | Valid access token | Blocked: no CAPI token is configured. A secure local-token request is pending. |
-| Browser PageView | Before fix: absent. Production-host simulation: absent before consent, one event after consent, no duplicate initialisation. Live network verification follows deployment. |
-| Server CAPI with supplied test code | Real Meta acceptance pending the token. Mocked success and OAuth rejection responses are tested and sanitised. |
+| Browser PageView | Live regular Chrome: zero Meta SDK/events before opt-in; SDK and PageView requests receive HTTP 200 after opt-in on Home and Book Consultation. Both requests use the correct dataset and include an event ID. Clicking the booking CTA creates no Schedule event. |
+| Server CAPI with supplied test code | The authenticated live diagnostic returns HTTP 503 / `not_configured`; no provider request is made because the credential is missing. Real Meta acceptance remains blocked. Mocked success and OAuth rejection responses pass and are sanitised. |
 | Confirmed-only Schedule | Backend and native browser tests pass for pending, rejected, failed, confirmed and recovered outcomes. |
 | Deduplication | Exact matching names/IDs, repeated recovery and concurrent delivery checks pass. Actual Events Manager deduplication statistics have not been inspected. |
 | Consent and safety | Separate opt-in, revocation, DNT/GPC, domain restrictions and unauthenticated diagnostic rejection pass. |
 | Booking/CRM | Outage test returns confirmed HTTP 201 with one appointment write. Existing booking/contact/Ads regressions pass. |
-| Test-code removal | No permanent test-code setting was present or added. Normal payloads contain no test code, even if a stale environment test setting is supplied. |
+| Test-code removal | Authenticated production status reports `testCodeConfigured: false`. No permanent test-code setting was present or added. Normal payloads contain no test code, even if a stale environment test setting is supplied. |
 
 Build and Cloudflare Functions compilation passed. **157 Node tests**, **32 Chrome browser tests** (including five new Meta scenarios) and **five Safari Meta scenarios** passed. Browser tests use intercepted provider/submission endpoints; no fixture event was sent to Meta and no real appointment, enquiry or WhatsApp message was created.
 
-New application logs whitelist event name, test flag, HTTP status, event receipt count and Meta error/trace codes. Existing application code had no historical CAPI delivery logging. Live diagnostic/Functions-tail observations will be added after release; no claim of reviewing 28 days of retained provider logs is made.
+New application logs whitelist event name, test flag, HTTP status, event receipt count and Meta error/trace codes. A correlated live Cloudflare Functions tail captured `meta_capi_skipped`, `eventName: PageView`, `test: true`, `reason: not_configured`. No headers or customer information were retained. Existing application code had no historical CAPI delivery logging; no claim of reviewing 28 days of retained provider logs is made.
+
+An initial headless browser receipt probe was suppressed by Meta's own BotBlocking configuration, which explicitly contains a HeadlessChrome rule. Regular Chrome verified the actual HTTP 200 PageView receipts. The site's bot protection was not disabled or bypassed in production.
+
+Live evidence: [production-status.json](production-status.json), [browser-live-verification.json](browser-live-verification.json), [capi-live-test.json](capi-live-test.json), [server-log-observations.json](server-log-observations.json). The diagnostic's HTTP 503 is an application configuration response, not a Meta API authentication response. No valid token or live CAPI acceptance is claimed.
 
 ## Required credential and remaining limits
 

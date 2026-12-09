@@ -33,6 +33,7 @@
     function schedule(result){
         const id=result?.metaEventId;
         if(!/^schedule-[a-z0-9_-]{8,100}$/i.test(id||'')||!allowed()||!pixel())return;
+        if(Number.isFinite(result.metaConfirmedAt)&&(Date.now()-result.metaConfirmedAt*1000>47*3600000||result.metaConfirmedAt*1000>Date.now()+60000))return;
         let stored=[];
         try{const value=JSON.parse(localStorage.getItem('ttt_meta_schedules_v1')||'[]');if(Array.isArray(value))stored=value.filter(v=>typeof v==='string').slice(-199);}catch{}
         if(sent.has(id)||stored.includes(id))return;

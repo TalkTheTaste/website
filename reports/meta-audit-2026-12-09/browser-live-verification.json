@@ -1,0 +1,48 @@
+{
+  "verifiedAt": "2026-12-09T14:21:12.505Z",
+  "domain": "https://talkthetaste.com",
+  "browser": "Regular Chrome (headed, standard user agent)",
+  "beforeOptIn": {
+    "metaEvents": 0,
+    "sdkScripts": 0
+  },
+  "requests": [
+    {
+      "datasetId": "4512104002403990",
+      "event": "PageView",
+      "eventIdPresent": true
+    },
+    {
+      "datasetId": "4512104002403990",
+      "event": "PageView",
+      "eventIdPresent": true
+    }
+  ],
+  "responses": [
+    {
+      "sdk": true,
+      "status": 200
+    },
+    {
+      "datasetId": "4512104002403990",
+      "event": "PageView",
+      "eventIdPresent": true,
+      "status": 200
+    },
+    {
+      "sdk": true,
+      "status": 200
+    },
+    {
+      "datasetId": "4512104002403990",
+      "event": "PageView",
+      "eventIdPresent": true,
+      "status": 200
+    }
+  ],
+  "realAppointmentsCreated": 0,
+  "bookingClickScheduleEvents": 0,
+  "metaCookieNames": [
+    "_fbp"
+  ]
+}
