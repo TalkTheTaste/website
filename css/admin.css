@@ -214,3 +214,8 @@ tr:hover td { background: #fafaf7; }
   .consultation-details { padding: 20px; }
   .consultation-details dl { grid-template-columns: 1fr; }
 }
+/* Website portfolio editor */
+.website-admin-note{max-width:650px;font-size:12px;line-height:1.7;color:var(--gray);margin:8px 0 12px}
+.website-admin-url{display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#projOverlay .fg small{display:block;font-size:11px;color:var(--gray);margin-top:8px}
+#projOverlay [hidden]{display:none!important}

@@ -1,0 +1,66 @@
+development|BritePixl|https://britepixl.ae/
+development|Brite Minds|https://briteminds.ae/
+development|Al Fouzan Glass & Aluminium|https://alfouzanglass.ae/
+development|ABT Steel Contracting|https://www.albesharaengineering.com/
+development|Time Zone Dubai|https://timezonedubai.com/
+development|Hourly|https://www.hourly.ae/
+development|World of Dore|https://worldofdore.com/
+development|Code Nexus Garage|https://codenexusgarage.com/
+collaboration|Enpower Trading|https://enpowertrading.co.za/
+collaboration|Rose Island|https://www.rose-island.co/
+collaboration|BlueYard|https://www.blueyard.com/
+collaboration|La Chaise Couture|https://www.lachaisecouture.com/en
+collaboration|SecuredFi|https://securedfi.studiovoila.com/
+collaboration|Polly Kole|https://www.pollykole.com/
+collaboration|Arqitel|https://www.arqitel.com/
+collaboration|Your Fertility Coach Dora|https://www.yourfertilitycoachdora.com/
+collaboration|Imagion|https://imagion.webflow.io/
+collaboration|VOKKK|https://vokkk.webflow.io/
+collaboration|Tower Doors|https://towerdoors.com.au/
+collaboration|Eat Naked|https://eatnaked.co/
+collaboration|Rawi Agency|https://www.rawiagency.com/
+collaboration|Future|https://future.apps.mdxpreview.xyz/
+collaboration|Drip Aqua|https://dripaqua.com/
+collaboration|Swanson Reserve Capital|https://swansonreservecapital.com/
+collaboration|Cirus|https://cirus.apps.mdxpreview.xyz/
+collaboration|Player Portal|https://playerportal.apps.mdxpreview.xyz/
+collaboration|Below Zero|https://belowzero.apps.mdxpreview.xyz/
+collaboration|Alpha|https://alpha.apps.mdxpreview.xyz/
+collaboration|Evolve Digital|https://evolvedigital.uk/
+collaboration|SpoiledChild|https://www.spoiledchild.com/
+collaboration|Reviv Global|https://reviv-global.apps.mdxpreview.xyz/
+collaboration|BrainSave|https://brainsave.ai/
+collaboration|Ceevue|https://ceevue.apps.mdxpreview.xyz/
+collaboration|Surgent Studios|https://www.surgentstudios.com/
+collaboration|Notorious Ink|https://notoriousink.se/
+collaboration|DHNN|https://dhnn.com/es/
+collaboration|Friends of the Future|https://www.friendsofthefuture.io/
+collaboration|Zelt|https://zelt.app/
+collaboration|Polymer|https://www.polymer.ws/
+collaboration|Evmos|https://evmos.org/
+collaboration|Focal Point Homes|https://focalpointhomes.com/
+collaboration|Heure Bleue|https://heurebleue.studio/
+collaboration|Kong|https://kong.apps.mdxpreview.xyz/
+collaboration|Hello Nesh|https://hellonesh.io/
+collaboration|Maleo Emballage|https://maleo-emballage.apps.mdxpreview.xyz/
+collaboration|Ringba|https://www.ringba.com/
+collaboration|ENV Studio|https://env.studio/
+collaboration|Recess|https://takearecess.com/
+collaboration|Triple A Luxury|https://triplealuxury.apps.mdxpreview.xyz/
+collaboration|Atoks|https://atoks.framer.website/
+collaboration|Liftex|https://liftexusa.com/
+collaboration|Saucd|https://saucd.apps.mdxpreview.xyz/
+collaboration|Arturo's|https://www.arturos.com.ve/
+collaboration|New Roots EB5|https://www.newrootseb5.com/
+collaboration|Flowzy|https://flowzytemplate.framer.website/
+collaboration|Casa Faraona|https://casafaraona.apps.mdxpreview.xyz/
+collaboration|Travelher|https://travelher.apps.mdxpreview.xyz/
+collaboration|Astral|https://astral.apps.mdxpreview.xyz/
+collaboration|Rackspace|https://rackspace.apps.mdxpreview.xyz/
+collaboration|Prem's Electrical Store|https://prems-electrical-store.apps.mdxpreview.xyz/
+collaboration|Smartlitre|https://smartlitre.apps.mdxpreview.xyz/
+collaboration|Deke|https://deke.apps.mdxpreview.xyz/
+collaboration|Over The Top|https://overthetop.ae/
+collaboration|Zaet|https://zaet.shop/
+collaboration|Gaimingg|https://gaimingg.apps.mdxpreview.xyz/
+collaboration|Metric Engineering|https://metriceng.au/

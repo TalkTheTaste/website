@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://britepixl.ae/",
+    "status": 200,
+    "title": "Britepixl",
+    "image": "/assets/work/websites/website_88cfaeeb2315.jpg"
+  },
+  {
+    "url": "https://briteminds.ae/",
+    "status": 200,
+    "title": "Home | BriteMinds",
+    "image": "/assets/work/websites/website_a02117e02d48.jpg"
+  },
+  {
+    "url": "https://alfouzanglass.ae/",
+    "status": 200,
+    "title": "Al Fouzan Glass & Aluminium",
+    "image": "/assets/work/websites/website_4bed201849a7.jpg"
+  },
+  {
+    "url": "https://www.albesharaengineering.com/",
+    "status": 200,
+    "title": "ABT Steel Contracting LLC",
+    "image": "/assets/work/websites/website_8904b0073034.jpg"
+  },
+  {
+    "url": "https://www.hourly.ae/",
+    "status": 200,
+    "title": "Buy Luxury Watches Dubai | Certified Pre-Owned Swiss Watches – HOURLY",
+    "image": "/assets/work/websites/website_e31dbf01d217.jpg"
+  },
+  {
+    "url": "https://timezonedubai.com/",
+    "status": 200,
+    "title": "Luxury Watches Dubai | Time Zone Dubai",
+    "image": "/assets/work/websites/website_31b20b57d03c.jpg"
+  },
+  {
+    "url": "https://codenexusgarage.com/",
+    "error": "page.goto: net::ERR_NAME_NOT_RESOLVED at https://codenexusgarage.com/\nCall log:\n\u001b[2m  - navigating to \"https://codenexusgarage.com/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "url": "https://worldofdore.com/",
+    "error": "page.goto: net::ERR_CERT_DATE_INVALID at https://worldofdore.com/\nCall log:\n\u001b[2m  - navigating to \"https://worldofdore.com/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  }
+]

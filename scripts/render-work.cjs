@@ -3,6 +3,8 @@ const fs=require('node:fs');const path=require('node:path');const crypto=require
 const root=path.resolve(__dirname,'..');
 (async()=>{
  const {renderWorkIndex}=await import(pathToFileURL(path.join(root,'lib/work-view.mjs')));
+ const {DEFAULT_WEBSITES}=await import(pathToFileURL(path.join(root,'data/default-websites.js')));
+ const {publicWebsites}=await import(pathToFileURL(path.join(root,'lib/websites.mjs')));
  const {WORK_CATALOG}=await import(pathToFileURL(path.join(root,'lib/work-catalog.mjs')));
  let shell=fs.readFileSync(path.join(root,'about.html'),'utf8');
  shell=shell.replace(/\b(src|href)=(["'])(css\/|js\/|assets\/|images\/)/g,'$1=$2/$3');
@@ -20,6 +22,6 @@ const root=path.resolve(__dirname,'..');
  shell=shell.replace(/(js\/transitions(?:\.min)?\.js)(?:\?[^"']*)?/g,'$1?v=20261123-work1');
  const directory=path.join(root,'assets/pages');fs.mkdirSync(directory,{recursive:true});
  fs.writeFileSync(path.join(directory,'work-shell.txt'),shell);
- fs.writeFileSync(path.join(directory,'portfolio-source.txt'),renderWorkIndex(shell,WORK_CATALOG.projects));
+ fs.writeFileSync(path.join(directory,'portfolio-source.txt'),renderWorkIndex(shell,WORK_CATALOG.projects,publicWebsites(DEFAULT_WEBSITES)));
  console.log('Prepared server-rendered Work shell and real portfolio fallback.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
