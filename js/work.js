@@ -4,17 +4,34 @@
   const root=document.getElementById('work-page');if(!root)return;
   const on=page?.on?((target,event,handler,options)=>page.on(target,event,handler,options)):((target,event,handler,options)=>target.addEventListener(event,handler,options));
   const cards=[...root.querySelectorAll('[data-work-card]')];
-  const grid=root.querySelector('[data-work-grid]');
-  if(grid){
-   const setView=view=>{
-    view=view==='list'?'list':'stack';grid.dataset.view=view;
-    root.querySelectorAll('[data-work-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.workView===view)));
-    try{localStorage.setItem('ttt_work_view',view);}catch{}
+  const jump=root.querySelector('.wk-website-jump');
+  if(jump)on(jump,'click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const target=root.querySelector('#websites');if(!target)return;
+   // A direct section jump avoids image-load ScrollTrigger refreshes interrupting a long smooth scroll.
+   event.preventDefault();target.scrollIntoView({behavior:'instant',block:'start'});
+   history.replaceState(history.state,'',jump.hash);target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+  });
+  const deck=root.querySelector('[data-website-deck]');
+  if(deck){
+   const websites=[...deck.querySelectorAll('[data-website-card]')];let view='stack',filter='all',active=0;
+   const render=()=>{
+    const selected=websites.filter(card=>filter==='all'||card.dataset.types===filter);active=selected.length?(active+selected.length)%selected.length:0;
+    deck.dataset.view=view;deck.dataset.enhanced='true';
+    websites.forEach(card=>{card.hidden=!selected.includes(card)||(view==='stack'&&card!==selected[active]);});
+    root.querySelectorAll('[data-work-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workView===view)));
+    root.querySelectorAll('[data-website-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.websiteFilter===filter)));
+    const count=root.querySelector('[data-website-count]');count.textContent=view==='stack'&&selected.length?String(active+1).padStart(2,'0')+' / '+String(selected.length).padStart(2,'0'):selected.length+' '+(selected.length===1?'website':'websites');
+    root.querySelector('[data-website-empty]').hidden=selected.length!==0;
+    const controls=root.querySelector('[data-website-controls]');controls.hidden=false;controls.querySelector('div').hidden=view!=='stack'||selected.length<2;
     window.dispatchEvent(new Event('ttt:work-layout'));
    };
-   try{setView(localStorage.getItem('ttt_work_view'));}catch{setView('stack');}
-   root.querySelectorAll('[data-work-view]').forEach(button=>on(button,'click',()=>setView(button.dataset.workView)));
-   cards.forEach((card,index)=>card.style.setProperty('--stack-i',Math.min(index,3)));
+   try{view=localStorage.getItem('ttt_website_view')==='list'?'list':'stack';}catch{}
+   root.querySelectorAll('[data-work-view]').forEach(button=>on(button,'click',()=>{view=button.dataset.workView;try{localStorage.setItem('ttt_website_view',view);}catch{}render();}));
+   root.querySelectorAll('[data-website-filter]').forEach(button=>on(button,'click',()=>{filter=button.dataset.websiteFilter;active=0;render();}));
+   on(root.querySelector('[data-website-prev]'),'click',()=>{active--;render();});
+   on(root.querySelector('[data-website-next]'),'click',()=>{active++;render();});
+   render();
   }
   root.querySelectorAll('[data-work-filter]').forEach(button=>on(button,'click',()=>{
    const filter=button.dataset.workFilter;let count=0;

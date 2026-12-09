@@ -6,24 +6,25 @@ test.beforeEach(async({page})=>{
  // No Microsoft requests during browser verification; the published galleries still render their original URLs.
  await page.route('**/portfolio-images/**',r=>r.fulfill({path:'assets/work/websites/website_'+require('node:crypto').createHash('sha256').update('https://britepixl.ae/').digest('hex').slice(0,12)+'.jpg',contentType:'image/jpeg'}));
 });
-test('real websites, filters and stack/list views work from phone to TV widths',async({page})=>{
+test('photography leads All work while website stack/list controls stay independent at every width',async({page})=>{
  test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- fs.mkdirSync('reports/work-websites-2026-12-09/screenshots',{recursive:true});
+ fs.mkdirSync('reports/work-focus-2026-12-10/screenshots',{recursive:true});
  for(const width of [320,390,768,1024,1440,2560]){
   await page.setViewportSize({width,height:1000});await page.goto('/work');
   await expect(page.locator('.wk-website[data-types="Website"]')).toHaveCount(6);
   expect(await page.locator('main').innerText()).not.toMatch(/On-Demand Delivery App|Social Growth Campaign|Full Brand Launch/);
   expect(await page.locator('.wk-website').first().getAttribute('href')).toBe('https://britepixl.ae/');
-  await page.locator('[data-work-filter="Website"]').click();await expect(page.locator('[data-work-count]')).toHaveText('6 projects');
-  await page.locator('[data-work-view="list"]').click();await expect(page.locator('[data-work-grid]')).toHaveAttribute('data-view','list');
+  const photoCount=await page.locator('[data-work-card]').count();expect(photoCount).toBeGreaterThan(0);await expect(page.locator('[data-work-card]').first()).toBeVisible();expect(await page.locator('[data-work-card]').first().getAttribute('href')).toMatch(/^\/work\//);await page.locator('[data-website-filter="Website"]').click();await expect(page.locator('[data-website-count]')).toHaveText('01 / 06');await expect(page.locator('[data-work-card]')).toHaveCount(photoCount);
+  await page.locator('[data-work-view="list"]').click();await expect(page.locator('[data-website-deck]')).toHaveAttribute('data-view','list');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-  if(width===1440||width===390){await page.screenshot({path:'reports/work-websites-2026-12-09/screenshots/work-list-'+width+'.png',fullPage:true});}
-  await page.locator('[data-work-view="stack"]').click();await expect(page.locator('[data-work-grid]')).toHaveAttribute('data-view','stack');
+  if(width===1440||width===390){await page.screenshot({path:'reports/work-focus-2026-12-10/screenshots/work-list-'+width+'.png',fullPage:true});}
+  await page.locator('[data-work-view="stack"]').click();await expect(page.locator('[data-website-deck]')).toHaveAttribute('data-view','stack');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-  if(width===1440||width===390){await page.waitForTimeout(600);await page.screenshot({path:'reports/work-websites-2026-12-09/screenshots/work-stack-'+width+'.png'});}
+  if(width===390){await page.locator('.wk-website-jump').click();await expect.poll(async()=>Math.abs((await page.locator('#websites').boundingBox()).y)).toBeLessThan(160);}
+  if(width===1440||width===390){await page.waitForTimeout(600);await page.screenshot({path:'reports/work-focus-2026-12-10/screenshots/work-stack-'+width+'.png'});}
  }
- await page.setViewportSize({width:390,height:844});await page.goto('/work');await page.locator('[data-work-view="list"]').click();await page.reload();await expect(page.locator('[data-work-grid]')).toHaveAttribute('data-view','list');
- await page.locator('[data-work-filter="Collaboration"]').click();await expect(page.locator('[data-work-count]')).toHaveText(/projects/);await expect(page.locator('[data-work-card][data-types="Collaboration"]').first()).toBeVisible();
+ await page.setViewportSize({width:390,height:844});await page.goto('/work');await page.locator('[data-work-view="list"]').click();await page.reload();await expect(page.locator('[data-website-deck]')).toHaveAttribute('data-view','list');
+ await page.locator('[data-website-filter="Collaboration"]').click();await expect(page.locator('[data-website-count]')).toHaveText(/websites/);await expect(page.locator('[data-website-card][data-types="Collaboration"]').first()).toBeVisible();await page.locator('[data-work-view="stack"]').click();const before=await page.locator('[data-website-card]:visible').getAttribute('href');await page.locator('[data-website-next]').click();expect(await page.locator('[data-website-card]:visible').getAttribute('href')).not.toBe(before);await page.locator('[data-work-filter="Videography"]').click();await expect(page.locator('[data-work-card]:visible').first()).toHaveAttribute('data-types',/Videography/);
  await page.locator('[data-work-filter="all"]').click();await page.evaluate(()=>scrollTo(0,700));await page.locator('.hamburger').click();await expect(page.locator('#mobileMenu')).toHaveAttribute('aria-hidden','false');await expect(page.locator('#mobileMenu a[href="/work"]')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#mobileMenu')).toHaveAttribute('aria-hidden','true');
  expect(errors).toEqual([]);
 });
@@ -55,5 +56,5 @@ test('public-page footers and navigation remain responsive',async({page})=>{
  for(const url of ['/','/about','/services','/pricing','/blog','/contact','/book-consultation'])for(const width of [320,768,1440]){
   await page.setViewportSize({width,height:900});await page.goto(url);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),url+' '+width).toBe(true);await expect(page.locator('footer .footer-credit')).toHaveCount(1);
  }
- await page.goto('/work');await page.locator('[data-work-filter="Website"]').click();await page.emulateMedia({reducedMotion:'reduce'});expect((await new AxeBuilder({page}).include('#work-page').analyze()).violations).toEqual([]);
+ await page.goto('/work');await page.locator('[data-website-filter="Website"]').click();await page.emulateMedia({reducedMotion:'reduce'});expect((await new AxeBuilder({page}).include('#work-page').analyze()).violations).toEqual([]);
 });

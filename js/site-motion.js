@@ -25,7 +25,7 @@
         gsap.registerPlugin(ScrollTrigger);
         const media = gsap.matchMedia();
         let context;
-        const eligible = element => !element.closest('#hero, #contact-page, #consultation-page, dialog, [hidden], .motion-heading, .motion-card, .motion-media');
+        const eligible = element => !element.closest('#hero, #contact-page, #consultation-page, .wk-websites, dialog, [hidden], .motion-heading, .motion-card, .motion-media');
         function build() {
             context?.revert();
             context = gsap.context(() => {
