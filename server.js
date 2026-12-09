@@ -183,6 +183,18 @@ app.get('/api/consultations', auth, async (req, res) => {
   res.json(await listConsultations(bookingDB,new URL(req.originalUrl,`${req.protocol}://${req.get('host')}`)));
  } catch { res.status(503).json({error:'Consultations are temporarily unavailable.'}); }
 });
+app.all(['/api/meta/status','/api/meta/test','/api/meta/retry'],auth,async(req,res)=>{
+ try{
+  const read=req.path==='/api/meta/status'&&req.method==='GET';
+  const write=req.path!=='/api/meta/status'&&req.method==='POST';
+  if(!read&&!write)return res.status(405).json({error:'Method not allowed'});
+  const {metaDiagnostics,retryMetaDeliveries}=await import('./lib/meta-events.mjs');
+  const request=new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:req.method,headers:{'Content-Type':'application/json'},...req.method==='POST'?{body:JSON.stringify(req.body)}:{}});
+  const environment={...process.env,BOOKING_DB:bookingDB};
+  const response=req.path==='/api/meta/retry'?await retryMetaDeliveries(environment):await metaDiagnostics(request,environment);
+  res.status(response.status);response.headers.forEach((value,key)=>res.set(key,value));res.send(await response.text());
+ }catch{res.status(503).json({error:'Meta diagnostics are unavailable.'});}
+});
 app.all('/api/booking/*', async (req,res) => {
  try {
   if(!bookingDB)bookingDB=require('./lib/booking-node-db.cjs')(path.join(DATA,'booking.sqlite'));

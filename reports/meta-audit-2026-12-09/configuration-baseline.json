@@ -1,0 +1,12 @@
+{
+  "productionCommit": "42beb76914918631892716fcfe9197801ab9ec00",
+  "initialEnvironment": {
+    "datasetSettingPresent": true,
+    "datasetValueInitiallyMasked": true,
+    "allowedHostsSettingPresent": true,
+    "capiTokenSettingPresent": false,
+    "persistentTestCodeSettingPresent": false
+  },
+  "storedCmsMetaSettingsPresent": false,
+  "confirmedBrowserFindings": "No fbq function, Meta SDK, Meta requests or Meta cookies on Home, About or Book Consultation before the fix."
+}

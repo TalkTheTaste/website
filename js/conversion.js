@@ -56,7 +56,6 @@
             } catch(e) {}
             if (typeof window.gtag === 'function') window.gtag('event', eventName, payload);
             if (eventName === 'lead_submit' || eventName === 'consultation_booked') trackGoogleAdsLead(data.conversionId);
-            if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, payload);
             if (typeof window.ttq !== 'undefined' && window.ttq.track) window.ttq.track(eventName, payload);
             sendToServer(payload);
             window.dispatchEvent(new CustomEvent('ttt:conversion', { detail: payload }));

@@ -1,6 +1,7 @@
 'use strict';
 
 import security from '../../lib/security.cjs';
+import {metaDiagnostics,retryMetaDeliveries} from '../../lib/meta-events.mjs';
 import {listConsultations} from '../../lib/booking-admin.mjs';
 import {manageConsultation} from '../../lib/booking-management.mjs';
 import {syncCalendar} from '../../lib/booking-calendar.mjs';
@@ -108,6 +109,9 @@ export async function onRequest(context) {
 }
 
 async function routeRequest(path, request, env) {
+  if(path==='/meta/status'&&request.method==='GET'){await requireAuth(request,env);return metaDiagnostics(request,env);}
+  if(path==='/meta/test'&&request.method==='POST'){await requireAuth(request,env);await enforceRateLimit(request,env,'meta-test',5,900);return metaDiagnostics(request,env);}
+  if(path==='/meta/retry'&&request.method==='POST'){await requireAuth(request,env);await enforceRateLimit(request,env,'meta-retry',5,900);return retryMetaDeliveries(env);}
   if(path==='/media'&&request.method==='POST'){await requireAuth(request,env);return mediaUpload(request,env);}
   if(path==='/storage'&&request.method==='GET'){await requireAuth(request,env);return json(await mediaStats(env));}
   if (path === '/notifications/whatsapp' || path === '/notifications/whatsapp/test' || path === '/notifications/whatsapp/update') {
