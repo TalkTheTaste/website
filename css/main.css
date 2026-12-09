@@ -1158,3 +1158,5 @@ html[dir="rtl"] body select:not([multiple]),[dir="rtl"] select:not([multiple]){b
 
 html body .ttt-phone select:not([multiple]):not([size]) { width:100%;min-width:0;padding:12px 30px 12px 10px!important;background-position:right 10px center!important; }
 .ttt-phone[data-other="true"] { grid-template-columns:90px minmax(0,1fr); }
+.footer-credit{font:400 11px/1.7 Inter,sans-serif;letter-spacing:.015em;color:inherit;margin-inline:auto;white-space:normal;text-align:center;padding:8px 20px}
+@media(max-width:900px){.footer-bottom{flex-wrap:wrap;gap:16px}.footer-credit{order:3;flex-basis:100%;border:0;border-top:1px solid var(--border);padding:14px 0 0;margin:0;text-align:inherit}}

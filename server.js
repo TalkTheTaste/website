@@ -124,10 +124,10 @@ app.get('/api/auth/check', (req, res) => {
 });
 
 // ── SYNC (admin init - loads everything at once) ─────────────
-app.get('/api/sync', auth, (req, res) => {
+app.get('/api/sync', auth, async (req, res) => {
     res.json({
         serverTime:new Date().toISOString(),
-        projects: read(FILES.projects),
+        projects: await websiteRecords(),
         posts:    read(FILES.posts),
         settings: security.publicSettings(read(FILES.settings)),
         authConfig: { passwordManagedExternally: true },
@@ -147,7 +147,7 @@ app.post('/api/media',auth,express.raw({type:'image/*',limit:'20mb'}),async(req,
 });
 app.get('/api/storage',auth,async(req,res)=>{try{const {mediaStats}=await import('./lib/cms-media.mjs');res.json(await mediaStats(cmsEnvironment()));}catch{res.status(503).json({error:'Storage usage is temporarily unavailable.'});}});
 app.all('/media/:key',async(req,res)=>{try{const {serveMedia}=await import('./lib/cms-media.mjs');const response=await serveMedia(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:req.method,headers:req.headers}),cmsEnvironment(),req.params.key);response.headers.forEach((v,k)=>res.set(k,v));res.status(response.status).send(Buffer.from(await response.arrayBuffer()));}catch{res.status(503).send('Media is temporarily unavailable.');}});
-async function saveCMS(req,res,kind){try{if(kind==='posts'){const {validateEditorialPosts}=await import('./lib/editorial-validation.mjs');validateEditorialPosts(req.body,read(FILES.posts));}const {offloadImages}=await import('./lib/cms-media.mjs');const data=await offloadImages(req.body,kind,cmsEnvironment());write(FILES[kind],data);res.json({ok:true,data});}catch(e){res.status(e.status||503).json({error:e.status?e.message:'Your content could not be saved. The editor has been kept open.'});}}
+async function saveCMS(req,res,kind){try{if(kind==='projects'){const {validateWebsites}=await import('./lib/websites.mjs');req.body=validateWebsites(req.body);}if(kind==='posts'){const {validateEditorialPosts}=await import('./lib/editorial-validation.mjs');validateEditorialPosts(req.body,read(FILES.posts));}const {offloadImages}=await import('./lib/cms-media.mjs');const data=await offloadImages(req.body,kind,cmsEnvironment());write(FILES[kind],data);res.json({ok:true,data});}catch(e){res.status(e.status||503).json({error:e.status?e.message:'Your content could not be saved. The editor has been kept open.'});}}
 app.get(['/address', '/address/'], (req, res) => {
  res.set('Cache-Control', 'no-store');
  res.set('X-Robots-Tag', 'noindex, nofollow');
@@ -194,7 +194,8 @@ app.all('/api/booking/*', async (req,res) => {
  }catch {res.status(503).json({code:'booking_unavailable',message:'Online scheduling is temporarily unavailable. Please contact our team.'});}
 });
 
-app.get('/api/projects',       (req, res) => res.json(read(FILES.projects)));
+async function websiteRecords(){const {migrateWebsites}=await import('./lib/websites.mjs');const {DEFAULT_WEBSITES}=await import('./data/default-websites.js');return migrateWebsites(read(FILES.projects),DEFAULT_WEBSITES);}
+app.get('/api/projects', async (req,res) => {const {publicWebsites}=await import('./lib/websites.mjs');res.json(publicWebsites(await websiteRecords()));});
 app.post('/api/projects/save', auth, (req, res) => saveCMS(req,res,'projects'));
 
 // ── POSTS ────────────────────────────────────────────────────
@@ -318,7 +319,7 @@ app.get('/api/portfolio', async (req, res) => {
                 source: 'default',
                 configured: false,
                 env: oneDriveEnvStatus(process.env),
-                projects: read(FILES.projects),
+                projects: [],
                 message: 'OneDrive portfolio is not configured.',
             });
         }

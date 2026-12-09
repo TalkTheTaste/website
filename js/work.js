@@ -3,19 +3,27 @@
  function init(page){
   const root=document.getElementById('work-page');if(!root)return;
   const on=page?.on?((target,event,handler,options)=>page.on(target,event,handler,options)):((target,event,handler,options)=>target.addEventListener(event,handler,options));
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduced&&'IntersectionObserver'in window){
-   const Observer=page?.IntersectionObserver||window.IntersectionObserver;
-   const observer=new Observer(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('wk-motion');observer.unobserve(entry.target);}}),{threshold:.08});
-   root.querySelectorAll('.wk-card,.wk-figure').forEach(card=>observer.observe(card));
-  }
   const cards=[...root.querySelectorAll('[data-work-card]')];
+  const grid=root.querySelector('[data-work-grid]');
+  if(grid){
+   const setView=view=>{
+    view=view==='list'?'list':'stack';grid.dataset.view=view;
+    root.querySelectorAll('[data-work-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.workView===view)));
+    try{localStorage.setItem('ttt_work_view',view);}catch{}
+    window.dispatchEvent(new Event('ttt:work-layout'));
+   };
+   try{setView(localStorage.getItem('ttt_work_view'));}catch{setView('stack');}
+   root.querySelectorAll('[data-work-view]').forEach(button=>on(button,'click',()=>setView(button.dataset.workView)));
+   cards.forEach((card,index)=>card.style.setProperty('--stack-i',Math.min(index,3)));
+  }
   root.querySelectorAll('[data-work-filter]').forEach(button=>on(button,'click',()=>{
    const filter=button.dataset.workFilter;let count=0;
    root.querySelectorAll('[data-work-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    cards.forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.types.split(' ').includes(filter);if(!card.hidden)count++;});
    root.querySelector('[data-work-grid]').dataset.activeFilter=filter;
    root.querySelector('[data-work-count]').textContent=count+' '+(count===1?'project':'projects');
+   const empty=root.querySelector('[data-work-empty]');if(empty)empty.hidden=count!==0;
+   window.dispatchEvent(new Event('ttt:work-layout'));
   }));
   const dialog=document.querySelector('.wk-lightbox');if(!dialog||!dialog.showModal)return;
   const items=[...root.querySelectorAll('[data-work-media]')];const viewer=dialog.querySelector('[data-work-viewer]');let active=0,trigger=null,previousOverflow='';

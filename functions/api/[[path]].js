@@ -12,6 +12,9 @@ import {renderJournalArticle} from '../../lib/journal-view.mjs';
 import {validateEditorialPosts} from '../../lib/editorial-validation.mjs';
 import {publication} from '../../lib/publication.mjs';
 
+import { DEFAULT_WEBSITES } from '../../data/default-websites.js';
+import { publicWebsites, validateWebsites, migrateWebsites } from '../../lib/websites.mjs';
+
 import { DEFAULT_POSTS } from '../../data/default-posts.js';
 
 const DEFAULT_SETTINGS = {
@@ -25,50 +28,7 @@ const DEFAULT_SETTINGS = {
   web3formsKey: '',
 };
 
-const DEFAULT_PROJECTS = [
-  {
-    id: 'mnplq1qa_r8kbpuf',
-    title: 'On-Demand Delivery App',
-    category: 'Mobile App',
-    tags: ['Mobile App', 'iOS', 'Android'],
-    description: 'Native iOS and Android on-demand delivery platform built from MVP to full launch.',
-    fullDesc: '<p>We designed and built a full-featured on-demand delivery platform from the ground up - native iOS and Android apps, a web-based merchant dashboard, and a driver app. The platform launched with 12 restaurant partners and processed over 1,000 orders in its first month.</p>',
-    image: 'assets/site/delivery-web-app.jpg',
-    color1: '#001508',
-    color2: '#002912',
-    featured: true,
-    date: '2024-09-20',
-    createdAt: 1775625745474,
-  },
-  {
-    id: 'mnplq1qa_tmzomjg',
-    title: 'Social Growth Campaign - F&B Brand',
-    category: 'Social Media',
-    tags: ['Social Media', 'Content', 'Ads'],
-    description: '3x engagement growth in 90 days through strategic content and paid advertising.',
-    fullDesc: '<p>This F&B brand came to us struggling with flat social media engagement. Within 90 days of our social media management, we tripled their engagement rate and doubled their follower count through strategic content creation, community management, and targeted paid campaigns.</p>',
-    image: 'assets/site/social-growth-campaign.jpg',
-    color1: '#1a0800',
-    color2: '#2d1500',
-    featured: true,
-    date: '2024-10-05',
-    createdAt: 1775625745474,
-  },
-  {
-    id: 'mnplq1qa_h6qf44m',
-    title: 'Full Brand Launch - Dubai Restaurant Group',
-    category: 'Branding',
-    tags: ['Branding', 'Web', 'Strategy'],
-    description: 'Complete brand identity, website, and go-to-market strategy for a Dubai F&B group.',
-    fullDesc: "<p>We partnered with this Dubai restaurant group from concept to launch - developing the visual identity, brand guidelines, website, social media presence, and marketing strategy that positioned them as one of the city's most talked-about dining destinations.</p><p>The project included logo design, color system, typography, interior signage, menu design, a custom website with online booking, and a 90-day social media launch campaign.</p>",
-    image: 'assets/site/restaurant-brand-launch.jpg',
-    color1: '#0c0c24',
-    color2: '#18103c',
-    featured: true,
-    date: '2024-11-10',
-    createdAt: 1775625745474,
-  },
-];
+const DEFAULT_PROJECTS = DEFAULT_WEBSITES;
 
 const DEFAULTS = {
   projects: DEFAULT_PROJECTS,
@@ -141,7 +101,7 @@ async function routeRequest(path, request, env) {
     });
   }
 
-  if (path === '/projects' && request.method === 'GET') return json(await readStore(env, 'projects'));
+  if (path === '/projects' && request.method === 'GET') return json(publicWebsites(await readStore(env, 'projects')));
   if (path === '/projects/save' && request.method === 'POST') {
     await requireAuth(request, env);
     return saveBody(request, env, 'projects', []);
@@ -216,7 +176,7 @@ async function portfolioIndex(env) {
       source: 'default',
       configured: false,
       env: oneDriveEnvStatus(env),
-      projects: DEFAULT_PROJECTS,
+      projects: [],
       message: 'OneDrive portfolio is not configured.',
     });
   }
@@ -706,6 +666,7 @@ function validateShortlinks(value) {
 async function saveBody(request, env, key, fallback) {
   if(Number(request.headers.get('Content-Length'))>20*1024*1024)throw Object.assign(new Error('Upload images separately before saving this content.'),{status:413});
   let body;try{body=await request.json();}catch{throw Object.assign(new Error('Invalid content. Your editor has been kept open.'),{status:400});}
+  if(key==='projects')body=validateWebsites(body);
   if(key==='posts')validateEditorialPosts(body,await readStore(env,'posts'));
   if(key==='posts'||key==='projects')body=await offloadImages(body,key,env);
   await writeStore(env, key, body);
@@ -759,8 +720,13 @@ async function readStore(env, key) {
 
   const value = await env.TTT_DATA.get(key, 'json');
   if (value !== null) {
+    if (key === 'projects') {
+      const migrated = migrateWebsites(value, DEFAULT_WEBSITES);
+      if (JSON.stringify(migrated) !== JSON.stringify(value)) await writeStore(env, key, migrated);
+      return migrated;
+    }
     if (
-      (key === 'projects' || key === 'posts') &&
+      key === 'posts' &&
       Array.isArray(value) &&
       (value.length === 0 || isOutdatedSeedData(key, value))
     ) {
