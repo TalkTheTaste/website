@@ -183,6 +183,9 @@ app.get('/api/consultations', auth, async (req, res) => {
   res.json(await listConsultations(bookingDB,new URL(req.originalUrl,`${req.protocol}://${req.get('host')}`)));
  } catch { res.status(503).json({error:'Consultations are temporarily unavailable.'}); }
 });
+app.all('/api/advertising/*',auth,async(req,res)=>{
+ try{const {consultationAdmin}=await import('./lib/consultation-admin.mjs');const headers=new Headers();for(const [k,v] of Object.entries(req.headers))if(v)headers.set(k,Array.isArray(v)?v.join(','):v);const response=await consultationAdmin(new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:JSON.stringify(req.body)}:{})}),cmsEnvironment());res.status(response.status);response.headers.forEach((v,k)=>res.set(k,v));res.send(await response.text());}catch{res.status(503).json({error:'Consultation reporting unavailable.'});}
+});
 app.all(['/api/meta/status','/api/meta/test','/api/meta/retry'],auth,async(req,res)=>{
  try{
   const read=req.path==='/api/meta/status'&&req.method==='GET';
@@ -191,7 +194,7 @@ app.all(['/api/meta/status','/api/meta/test','/api/meta/retry'],auth,async(req,r
   const {metaDiagnostics,retryMetaDeliveries}=await import('./lib/meta-events.mjs');
   const request=new Request(`${req.protocol}://${req.get('host')}${req.originalUrl}`,{method:req.method,headers:{'Content-Type':'application/json'},...req.method==='POST'?{body:JSON.stringify(req.body)}:{}});
   const environment={...process.env,BOOKING_DB:bookingDB};
-  const response=req.path==='/api/meta/retry'?await retryMetaDeliveries(environment):await metaDiagnostics(request,environment);
+  const response=req.path==='/api/meta/retry'?await retryMetaDeliveries(environment,{manual:true}):await metaDiagnostics(request,environment);
   res.status(response.status);response.headers.forEach((value,key)=>res.set(key,value));res.send(await response.text());
  }catch{res.status(503).json({error:'Meta diagnostics are unavailable.'});}
 });

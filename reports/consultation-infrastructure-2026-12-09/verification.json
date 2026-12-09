@@ -1,0 +1,33 @@
+{
+  "backend": {
+    "passed": 175
+  },
+  "focusedInsights": {
+    "passed": 14
+  },
+  "chrome": {
+    "releaseScenariosPassed": 12,
+    "meetingManagementPassed": 4,
+    "priorAdditionalRegressionsPassed": 24,
+    "uniqueTotal": 40
+  },
+  "webkit": {
+    "releaseScenariosPassed": 12
+  },
+  "portal": {
+    "passed": 37,
+    "crossRepositoryContractPassed": 1
+  },
+  "build": true,
+  "functionsCompilation": true,
+  "externalServicesInterceptedInBookingTests": true,
+  "realAppointmentsCreatedForTesting": false,
+  "axeViolationsInScopedViews": 0,
+  "widths": [
+    320,
+    390,
+    768,
+    1440,
+    2560
+  ]
+}

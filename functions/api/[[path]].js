@@ -1,3 +1,4 @@
+import {consultationAdmin} from '../../lib/consultation-admin.mjs';
 'use strict';
 
 import security from '../../lib/security.cjs';
@@ -69,9 +70,10 @@ export async function onRequest(context) {
 }
 
 async function routeRequest(path, request, env) {
+  if(path.startsWith('/advertising/')){await requireAuth(request,env);await enforceRateLimit(request,env,'advertising-admin',60,60);return consultationAdmin(request,env);}
   if(path==='/meta/status'&&request.method==='GET'){await requireAuth(request,env);return metaDiagnostics(request,env);}
   if(path==='/meta/test'&&request.method==='POST'){await requireAuth(request,env);await enforceRateLimit(request,env,'meta-test',5,900);return metaDiagnostics(request,env);}
-  if(path==='/meta/retry'&&request.method==='POST'){await requireAuth(request,env);await enforceRateLimit(request,env,'meta-retry',5,900);return retryMetaDeliveries(env);}
+  if(path==='/meta/retry'&&request.method==='POST'){await requireAuth(request,env);await enforceRateLimit(request,env,'meta-retry',5,900);return retryMetaDeliveries(env,{manual:true});}
   if(path==='/media'&&request.method==='POST'){await requireAuth(request,env);return mediaUpload(request,env);}
   if(path==='/storage'&&request.method==='GET'){await requireAuth(request,env);return json(await mediaStats(env));}
   if (path === '/notifications/whatsapp' || path === '/notifications/whatsapp/test' || path === '/notifications/whatsapp/update') {

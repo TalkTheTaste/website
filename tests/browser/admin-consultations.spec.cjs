@@ -16,6 +16,7 @@ test('private consultations support filtering, Dubai times and safe contact deta
   await expect(page.locator('.consultation-card')).toHaveCount(1);
   await expect(page.locator('.consultation-when')).toContainText('13:00');
   await page.locator('.consultation-card summary').click();
+  await page.locator('button[data-booking-view="detailed"]').click();
   await expect(page.locator('.consultation-details')).toContainText('Queued by CallMeBot');
   await expect(page.locator('.consultation-details a[href="mailto:test%40example.invalid"]')).toBeVisible();
   await expect(page.locator('.consultation-card script')).toHaveCount(0);

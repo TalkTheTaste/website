@@ -1,3 +1,4 @@
+import {processConsultationIntegrations} from '../../../lib/consultation-crm.mjs';
 import {syncCalendar} from '../../../lib/booking-calendar.mjs';
 export async function onRequestPost({request,env}){
  const secret=env.BOOKING_SYNC_SECRET;
@@ -7,5 +8,6 @@ export async function onRequestPost({request,env}){
  let difference=0;for(let i=0;i<a.length;i++)difference|=a[i]^b[i];
  if(difference)return new Response('Unauthorized',{status:401});
  const result=await syncCalendar(env,{notify:true});
+ try{await processConsultationIntegrations(env);}catch{console.error("consultation_integrations_unavailable");}
  return new Response(JSON.stringify(result),{status:result.ok?200:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 }

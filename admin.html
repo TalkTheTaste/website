@@ -343,6 +343,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
                 <span>Visitors</span>
                 <span class="sidebar-badge" id="visitorsCount">0</span>
             </button>
+            <button class="sidebar-btn" data-view="advertising"><svg class="sidebar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg><span>Advertising analytics</span></button>
             <button class="sidebar-btn" data-view="consultations">
                 <svg class="sidebar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-10 5 2 2 4-4"/></svg>
                 <span>Meetings</span><span class="sidebar-badge" id="consultationsCount">–</span>
@@ -524,6 +525,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
             <!-- ──────────────────────────────────────────────
                  SHORT LINKS
             ─────────────────────────────────────────────── -->
+            <div class="view" id="view-advertising"><div class="admin-view-intro"><h1>Advertising analytics</h1><p>Confirmed consultation bookings, recorded review outcomes and authorized advertising data. Website attribution and Meta reporting are shown separately.</p></div><div class="ad-report-toolbar"><label>Date range<select id="adReportRange"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="last7">Last 7 days</option><option value="last30" selected>Last 30 days</option><option value="thismonth">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom range</option></select></label><label data-ad-custom hidden>From<input id="adReportSince" type="date"></label><label data-ad-custom hidden>Until<input id="adReportUntil" type="date"></label><label>Platform<select id="adReportPlatform"><option value="">All platforms</option></select></label><label>Campaign<select id="adReportCampaign"><option value="">All campaigns</option></select></label><label>Break down by<select id="adReportGroup"><option value="campaign">Campaign</option><option value="platform">Platform</option><option value="adset">Ad set</option><option value="ad">Advertisement</option><option value="placement">Placement</option></select></label><button class="btn-secondary" id="refreshAdvertising" type="button">Refresh report</button></div><p id="advertisingStatus" class="consultation-status" role="status" aria-live="polite"></p><div id="advertisingMetrics" class="ad-metric-grid"></div><p id="advertisingCaveat" class="booking-field-note"></p><div id="advertisingBreakdown" class="ad-breakdown"></div><section class="ad-health"><h2>Integration health</h2><button class="btn-secondary" id="retryAdvertising" type="button">Retry eligible failed deliveries</button><div id="advertisingHealth"></div></section></div>
             <div class="view" id="view-consultations">
                 <div class="admin-view-intro"><h1>Meetings &amp; consultations</h1><p>Your Microsoft Bookings calendar, including meetings arranged on the website, in Microsoft, or by your team. All times are shown in Dubai, UAE (UTC+4).</p><div class="meeting-heading-actions"><button class="btn-primary" id="newAdminMeeting" type="button">New meeting</button><button class="btn-secondary" id="syncAdminMeetings" type="button">Sync now</button></div><p id="meetingSyncStatus" class="meeting-sync-status" role="status"></p></div>
                 <div class="consultation-toolbar">
@@ -531,6 +533,8 @@ tr:hover td { background:rgba(255,255,255,.015); }
                     <div class="fg"><label for="consultationSearch">Search requests</label><input id="consultationSearch" type="search" placeholder="Name, email, business or reference"></div>
                     <button class="btn-secondary" id="refreshConsultations" type="button">Refresh</button>
                 </div>
+                <div class="booking-view-toolbar"><div class="booking-view-switch" role="group" aria-label="Consultation booking view"><button type="button" data-booking-view="simple" aria-pressed="true">Simplified view</button><button type="button" data-booking-view="detailed" aria-pressed="false">Detailed view</button></div><p>Source and advertisement stay visible in both views.</p></div>
+                <div class="booking-filter-toolbar"><label>Status<select id="consultationState"><option value="">All statuses</option><option value="confirmed">Confirmed</option><option value="rescheduled">Rescheduled</option><option value="cancelled">Cancelled</option><option value="attended">Attended</option><option value="no_show">No-show</option><option value="qualified">Qualified</option><option value="unqualified">Unqualified</option></select></label><label>Submitted from<input type="date" id="consultationSince"></label><label>Submitted until<input type="date" id="consultationUntil"></label><label>Sort<select id="consultationSort"><option value="created_desc">Newest bookings</option><option value="created_asc">Oldest bookings</option><option value="meeting_asc">Meeting time: earliest</option><option value="meeting_desc">Meeting time: latest</option></select></label><button class="btn-secondary" id="exportConsultations" type="button">Export CSV</button></div>
                 <p id="consultationStatus" class="consultation-status" role="status" aria-live="polite"></p>
                 <div id="consultationList" class="consultation-list" aria-busy="false"></div>
                 <button class="btn-secondary" id="moreConsultations" type="button" hidden>Load more</button>
@@ -819,7 +823,9 @@ tr:hover td { background:rgba(255,255,255,.015); }
     </form>
 </dialog>
 <script src="/js/form-utils.bundle.js?v=20261130-meetings4"></script>
-<script src="/js/admin-consultations.js?v=20261130-meetings4"></script>
+<script src="/js/admin-booking-fields.js?v=20261209"></script>
+<script src="/js/admin-consultations.js?v=20261209-views1"></script>
+<script src="/js/admin-advertising.js?v=20261209"></script>
 <script src="/js/admin-meeting-editor.js?v=20261205-quick6"></script>
 <script>
 /* ================================================================
@@ -914,6 +920,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
         leads:     { title:'Leads',            newLabel:null },
         visitors:  { title:'Visitors',         newLabel:null },
         consultations: { title:'Meetings', newLabel:null },
+        advertising: { title:'Advertising analytics', newLabel:null },
         shortlinks:{ title:'Short Links',      newLabel:null },
         settings:  { title:'Settings',         newLabel:null },
     };
@@ -936,6 +943,7 @@ tr:hover td { background:rgba(255,255,255,.015); }
         else { newBtn.style.display = 'none'; }
         if (name === 'leads') { renderLeads(); refreshCounts(); }
         if (name === 'visitors') { refreshVisitors(); }
+        if (name === 'advertising') { window.TTTAdvertising?.refresh(); }
         if (name === 'consultations') { window.TTTConsultations.refresh(); }
         if (name === 'shortlinks') { renderShortlinks(); }
     }

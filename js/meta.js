@@ -42,12 +42,14 @@
     }
     function bookingContext(){
         if(!allowed())return {marketingConsent:false,consentVersion:version};
-        return {marketingConsent:true,consentVersion:version,fbp:cookie('_fbp'),fbc:cookie('_fbc')};
+        return {marketingConsent:true,consentVersion:version,consentDecidedAt:cookie('ttt_meta_decided_at'),fbp:cookie('_fbp'),fbc:cookie('_fbc')};
     }
     function choose(value){
         consent=privateBrowser()?'denied':value;
         document.cookie=consentName+'='+consent+'.v1; Path=/; Max-Age=15552000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+        document.cookie='ttt_meta_decided_at='+Date.now()+'; Path=/; Max-Age=15552000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
         banner.hidden=true;
+        window.dispatchEvent(new CustomEvent('ttt:marketing-consent',{detail:{allowed:consent==='granted'}}));
         if(consent==='granted'){if(initialised)window.fbq('consent','grant');pageview();pending.forEach(schedule);}
         else {
             if(window.fbq)window.fbq('consent','revoke');
@@ -56,7 +58,7 @@
     }
     window.TTTMeta={allowed,bookingContext,schedule};
     const banner=document.createElement('section');banner.id='tttMetaConsent';banner.className='ttt-meta-consent';banner.setAttribute('aria-label','Marketing cookie preferences');
-    banner.innerHTML=arabic?'<strong>السماح بملفات تسويق Meta؟</strong><p>تساعدنا في قياس الزيارات وحجوزات الاستشارة. هذا اختياري ولا يؤثر على حجزك. <a href="/privacy-policy">سياسة الخصوصية</a></p><div><button type="button" data-meta-allow>السماح</button><button type="button" data-meta-decline>الرفض</button></div>':'<strong>Allow Meta marketing cookies?</strong><p>Help us measure visits and consultation bookings. This is optional; your booking works either way. <a href="/privacy-policy">Privacy Policy</a></p><div><button type="button" data-meta-allow>Allow</button><button type="button" data-meta-decline>Decline</button></div>';
+    banner.innerHTML=arabic?'<strong>السماح بقياس الحملات؟</strong><p>السماح بملفات Meta وحفظ تفاصيل الحملات لقياس الزيارات وحجوزات الاستشارة. هذا اختياري ولا يؤثر على حجزك. <a href="/privacy-policy">سياسة الخصوصية</a></p><div><button type="button" data-meta-allow>السماح</button><button type="button" data-meta-decline>الرفض</button></div>':'<strong>Allow campaign measurement?</strong><p>Allow Meta cookies and save campaign details to measure visits and consultation bookings. This is optional; your booking works either way. <a href="/privacy-policy">Privacy Policy</a></p><div><button type="button" data-meta-allow>Allow</button><button type="button" data-meta-decline>Decline</button></div>';
     document.body.appendChild(banner);
     banner.querySelector('[data-meta-allow]').addEventListener('click',()=>choose('granted'));
     banner.querySelector('[data-meta-decline]').addEventListener('click',()=>choose('denied'));

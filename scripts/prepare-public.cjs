@@ -12,8 +12,8 @@ fs.mkdirSync(output, { recursive: true });
 const files = fs.readdirSync(root).filter(file => file.endsWith('.html'));
 files.push('assets', 'css', 'js', 'images', 'ar', 'TTTprofile.pdf', 'robots.txt', 'sitemap.xml', 'llms.txt', '_headers', '_redirects', '_routes.json', 'post-template.asset');
 for (const file of files) fs.cpSync(path.join(root, file), path.join(output, file), { recursive: true });
-const metaVersion=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'js/meta.js'))).update(fs.readFileSync(path.join(root,'css/meta.css'))).digest('hex').slice(0,12);
-function metaTracking(html,filename){if(/(?:^|\/)admin\.html$|ttt-client-intake/.test(filename))return html;if(!html.includes('/js/meta.js')&&html.includes('<body'))html=html.replace('</head>',`<link rel="stylesheet" href="/css/meta.css?v=${metaVersion}"></head>`).replace('</body>',`<script src="/js/meta.js?v=${metaVersion}" defer></script></body>`);return html;}
+const metaVersion=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'js/meta.js'))).update(fs.readFileSync(path.join(root,'css/meta.css'))).update(fs.readFileSync(path.join(root,'js/attribution.js'))).digest('hex').slice(0,12);
+function metaTracking(html,filename){if(/(?:^|\/)admin\.html$|ttt-client-intake/.test(filename))return html;if(!html.includes('/js/meta.js')&&html.includes('<body'))html=html.replace('</head>',`<link rel="stylesheet" href="/css/meta.css?v=${metaVersion}"></head>`).replace('</body>',`<script src="/js/meta.js?v=${metaVersion}" defer></script><script src="/js/attribution.js?v=${metaVersion}" defer></script></body>`);return html;}
 const styleVersion=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'css/main.css'))).digest('hex').slice(0,12);
 const motionVersion=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'js/site-motion.js'))).digest('hex').slice(0,12);
 const vendor=path.join(output,'js/vendor');fs.mkdirSync(vendor,{recursive:true});
