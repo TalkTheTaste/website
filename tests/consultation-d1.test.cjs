@@ -9,3 +9,9 @@ test('consultation initialization, health and reporting run on the Cloudflare D1
   const {advertisingReport}=await import('../lib/advertising-report.mjs');const report=await advertisingReport(env,new URL('https://example.invalid/api/advertising/report'));assert.equal(report.metrics.spend,null);assert.equal(report.marketing.reason,'not_configured');
  }finally{await mf.dispose();}
 });
+test('CAPI uses a redirect-safe fetch mode supported by the deployed Workers compatibility date',async()=>{
+ const {buildSync}=require('esbuild');let calls=0;
+ const script=buildSync({stdin:{contents:`import {sendMetaEvent} from './lib/meta-events.mjs';export default {async fetch(){return Response.json(await sendMetaEvent({META_ACCESS_TOKEN:'fixture-server-token-not-a-real-credential'},{event_name:'PageView',event_time:1,event_id:'fixture-runtime',action_source:'website',user_data:{external_id:['fixture']}}));}};`,resolveDir:process.cwd(),sourcefile:'runtime-test.js'},bundle:true,write:false,format:'esm',platform:'neutral'}).outputFiles[0].text;
+ const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-08-07',outboundService:async()=>{calls++;return Response.json({events_received:1});}}));
+ try{const result=await(await mf.dispatchFetch('https://example.invalid')).json();assert.equal(result.ok,true);assert.equal(result.eventsReceived,1);assert.equal(calls,1);}finally{await mf.dispose();}
+});

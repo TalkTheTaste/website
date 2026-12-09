@@ -20,7 +20,7 @@ test('marketing requires a separate explicit opt-in, matching cookie and no brow
 });
 test('CAPI test code is ephemeral, environment test codes never affect normal events, errors are sanitised',async()=>{
  const {sendMetaEvent}=await import('../lib/meta-events.mjs');const payloads=[];
- const request=async(url,options)=>{assert.equal(url,'https://graph.facebook.com/v26.0/4512104002403990/events');assert.equal(options.headers.Authorization,'Bearer '+env().META_ACCESS_TOKEN);payloads.push(JSON.parse(options.body));return Response.json({events_received:1,fbtrace_id:'safe-trace'});};
+ const request=async(url,options)=>{assert.equal(url,'https://graph.facebook.com/v26.0/4512104002403990/events');assert.equal(options.headers.Authorization,'Bearer '+env().META_ACCESS_TOKEN);assert.equal(options.redirect,'manual');payloads.push(JSON.parse(options.body));return Response.json({events_received:1,fbtrace_id:'safe-trace'});};
  const event={event_name:'PageView',event_time:Math.floor(Date.now()/1000),event_id:'fixture-event',user_data:{external_id:['a'.repeat(64)]},action_source:'website'};
  assert.equal((await sendMetaEvent({...env(),META_TEST_EVENT_CODE:'TESTNEVERPRODUCTION'},event,{request})).ok,true);assert.equal(payloads[0].test_event_code,undefined);
  assert.equal((await sendMetaEvent(env(),event,{request,testEventCode:'TESTFIXTURE123'})).ok,true);assert.equal(payloads[1].test_event_code,'TESTFIXTURE123');
