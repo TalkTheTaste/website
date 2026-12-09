@@ -30,6 +30,7 @@
   "migrations/0001_consultation_attribution.sql",
   "privacy-policy.html",
   "reports/consultation-infrastructure-2026-12-09/REPORT.md",
+  "reports/consultation-infrastructure-2026-12-09/browser-live-pixel.json",
   "reports/consultation-infrastructure-2026-12-09/cron-consolidation.json",
   "reports/consultation-infrastructure-2026-12-09/meta-live-test.json",
   "reports/consultation-infrastructure-2026-12-09/modified-files.json",

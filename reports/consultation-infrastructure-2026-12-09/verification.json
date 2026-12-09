@@ -30,5 +30,11 @@
     1440,
     2560
   ],
-  "cloudflareRuntimeTestsPassed": 2
+  "cloudflareRuntimeTestsPassed": 2,
+  "productionBrowserPixel": {
+    "sdkLoaded": true,
+    "pageViewHTTP200": true,
+    "correctDataset": true,
+    "scheduleObserved": false
+  }
 }

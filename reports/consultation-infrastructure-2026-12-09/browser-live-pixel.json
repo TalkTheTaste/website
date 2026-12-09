@@ -1,0 +1,13 @@
+{
+  "consent": "explicit synthetic test opt-in",
+  "browser": "Chrome with regular Chrome user-agent emulation",
+  "sdkLoaded": true,
+  "events": [
+    {
+      "datasetMatches": true,
+      "event": "PageView",
+      "status": 200
+    }
+  ],
+  "scheduleObserved": false
+}
