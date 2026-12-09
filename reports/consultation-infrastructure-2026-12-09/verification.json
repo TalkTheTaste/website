@@ -1,6 +1,6 @@
 {
   "backend": {
-    "passed": 175
+    "passed": 177
   },
   "focusedInsights": {
     "passed": 14
@@ -29,5 +29,6 @@
     768,
     1440,
     2560
-  ]
+  ],
+  "cloudflareRuntimeTestsPassed": 2
 }

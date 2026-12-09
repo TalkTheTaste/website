@@ -1,0 +1,18 @@
+{
+  "configuration": {
+    "httpStatus": 200,
+    "datasetId": "4512104002403990",
+    "tokenConfigured": true,
+    "configuredDatasetMatches": true,
+    "testCodeConfigured": false
+  },
+  "receipt": {
+    "httpStatus": 200,
+    "ok": true,
+    "status": 200,
+    "eventsReceived": 1,
+    "testOnly": true,
+    "errorCode": null,
+    "traceId": "AaET9Yit2Zp8lKe4soU2Nkh"
+  }
+}

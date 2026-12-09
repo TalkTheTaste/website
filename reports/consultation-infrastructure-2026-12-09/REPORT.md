@@ -1,6 +1,8 @@
 # Consultation tracking, attribution, admin views and CRM — 9 December 2026
 
-The website release is ready for production deployment after passing build, 175 backend tests, 40 distinct Chrome scenarios across the release/regression runs, and 12 Safari/WebKit release scenarios. The CRM receiver/readback release `309b376` is deployed successfully. Final website and live Meta receipts follow deployment. The earlier website portfolio/GSAP release `32d0d14` remains included.
+The website release **`9449140`** and CRM portal release **`309b376`** are deployed successfully to production. The earlier portfolio/GSAP release `32d0d14` remains included. Live admin endpoints return HTTP 200 under authentication and HTTP 401 without it. Microsoft Bookings synchronization is healthy. The existing dataset accepted a request-scoped diagnostic PageView with **HTTP 200 and `events_received: 1`**; no permanent test code is configured.
+
+**Still awaiting credentials:** CRM live delivery/readback and Meta Marketing API spend reporting are implemented but inactive until the connection settings in the setup guide are saved. No live CRM acknowledgement, ad-spend result or provider-processed Schedule deduplication statistic is claimed.
 
 ## Findings and changes
 
@@ -22,7 +24,7 @@ The website release is ready for production deployment after passing build, 175 
 
 | Requirement | Status and evidence |
 | --- | --- |
-| 1. Confirmed-only Schedule, matching IDs, safe retries and privacy | PASS in backend/native-browser scenarios; current dataset/token accepted by Meta in the previous live audit. A fresh deployment diagnostic is recorded below. |
+| 1. Confirmed-only Schedule, matching IDs, safe retries and privacy | PASS in backend/native-browser scenarios; current dataset/token accepted by the fresh live diagnostic in `meta-live-test.json`. |
 | 1. Rotate exposed token | DEFERRED by explicit user instruction to continue with the current token. No automatic rotation is claimed. |
 | 2. Persistent attribution and supported provider correlation | PASS for tagged, consented journeys and booking-reference recovery; unknown/historic data stays unknown. |
 | 3. Booking section, details, statuses, filters, sort and export | PASS. Attendance/qualification and review outcomes remain distinct from the provider's physical appointment state. |
@@ -31,8 +33,8 @@ The website release is ready for production deployment after passing build, 175 
 | 6. Connect CRM leads, preserve pipeline and deduplicate | PASS receiver/readback/contract tests; FAIL live activation until the user creates the connection and supplies its secret. No dummy lead is created to force a result. |
 | 7. Branded responsive admin, presets, empty/loading/error states | PASS browser/axe checks at phone, tablet, desktop and large-screen widths. |
 | 8. Integration health and safe retries | PASS implementation/tests; disconnected services remain clearly marked. |
-| 9. End-to-end verification | PASS isolated native browser → booking handler → provider fixtures → signed CRM requests → actual CRM receiver; PASS real Meta diagnostic acceptance from prior audit. No real customer appointment was fabricated; actual Events Manager processed Schedule/deduplication statistics are not claimed. |
-| 10. Reuse, migrations, access controls, deployment and report | PASS code/build/migration checks. Final deployment receipts are added after release verification. |
+| 9. End-to-end verification | PASS isolated native browser → booking handler → provider fixtures → signed CRM requests → actual CRM receiver; PASS fresh real Meta diagnostic acceptance. No real customer appointment was fabricated; actual Events Manager processed Schedule/deduplication statistics are not claimed. |
+| 10. Reuse, migrations, access controls, deployment and report | PASS code/build/migration checks and successful website/portal production deployments; receipts included. |
 | 11. Simplified and Detailed consultation views | PASS, including remembered preference, immediately visible source/ad name, unknown source handling, automatic refresh, responsive layout and one shared booking store. |
 
 ## Database changes
@@ -44,12 +46,20 @@ No new database is created. The website uses its existing booking D1, and the po
 
 ## Validation and limits
 
-Final counts and live receipts are in `verification.json`, `website-deployment.json`, `portal-deployment.json` and `meta-live-test.json` after completion. Screenshots in `screenshots/` use explicitly synthetic fixture contacts, not customer records.
+Final counts and live receipts are in `verification.json`, `website-deployment.json`, `portal-deployment.json`, `production-health.json`, `public-verification.json` and `meta-live-test.json`. Screenshots in `screenshots/` use explicitly synthetic fixture contacts, not customer records.
 
-- Production website build and Pages Functions compilation pass. Backend tests cover consent/privacy signals, classification, first/last-touch preservation, correct source URL, hashing, stable IDs, expiry/backoff/manual retry, API failure isolation, outbox signatures/leases, replay, CRM ownership, status authority, field-scoped atomic updates and optimistic review edits, revenue math, currency/pagination, CSV safety, routing and unauthorized access.
+- **177 backend tests**, **40 distinct Chrome scenarios** across release/regression runs, **12 Safari/WebKit release scenarios**, **37 CRM tests** and **1 cross-repository contract test** pass. Production website build, CRM production build and Pages Functions compilation pass. Backend tests cover consent/privacy signals, classification, first/last-touch preservation, correct source URL, hashing, stable IDs, expiry/backoff/manual retry, API failure isolation, outbox signatures/leases, replay, CRM ownership, status authority, field-scoped atomic updates and optimistic review edits, revenue math, currency/pagination, CSV safety, routing and unauthorized access.
 - Native Chrome and Safari/WebKit scenarios cover opt-in/decline, PageView/Schedule mapping, successful/pending/failed booking behavior, view preference and refresh, private data handling, forms, phone layouts and accessible responsive admin screens. The homepage wording/portrait reveal and Work website editor/GSAP regressions pass. Viewport emulation is not a claim of testing every physical phone or television.
 - The real portal receiver is tested against eight signed requests captured from this website handler/sender: confirmation, withdrawal, duplicate delivery, fresh consent, older replay, bad signature, tampering and stale timestamp. Separate tests reject cross-organization reads, paused keys and unbounded ID requests. All fixtures use isolated local databases and intercepted external providers.
 - A real diagnostic PageView to the existing dataset is used for CAPI connectivity; no artificial production Schedule conversion, customer booking, enquiry or booking-alert WhatsApp is used for testing. Test codes are request-scoped and never stored in production environment settings.
+
+## Production corrections and notifications
+
+Live verification caught two runtime differences missed by the original Node tests. Cloudflare D1 rejects the multiline initializer passed to `exec`; schema setup now uses individual prepared statements. The deployed August compatibility date does not support fetch redirect mode `error`; CAPI, Marketing API and signed CRM readback now use `manual` and reject non-success responses without following redirects. Both are covered by new tests using the actual local Cloudflare runtime, and the corrected release passes live health/report/CAPI checks. The initial unavailable responses are resolved.
+
+The old five-minute `ttt-crm-outbox` schedule has been removed after confirming the existing `ttt-booking-sync` minute schedule and successful synchronization. Its script/data remain for rollback. See `cron-consolidation.json`.
+
+One authorized completion update was accepted into the existing CallMeBot WhatsApp queue, HTTP 200. This confirms provider acceptance; handset delivery has not been independently confirmed. See `whatsapp-update.json`.
 
 ## Remaining setup
 
@@ -57,4 +67,4 @@ Follow [the exact setup guide](../../docs/advertising-setup.md). Save `CRM_BOOKI
 
 Automatic CRM invoice/contract attribution needs a reliable financial link; manually recorded booking financials are labelled as such. Historic untagged bookings remain Unknown Source. Provider-side event-match quality/processed dedup statistics require Events Manager access or actual later booking observations.
 
-Primary references: [Meta CAPI](https://developers.facebook.com/docs/marketing-api/conversions-api/), [Meta deduplication](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events/), [Meta Insights](https://developers.facebook.com/docs/marketing-api/insights/), [Meta system users](https://developers.facebook.com/docs/business-management-apis/system-users/overview/), [Cloudflare schedules](https://developers.cloudflare.com/api/workers/scripts/schedules/methods/update/).
+Primary references: [Meta CAPI](https://developers.facebook.com/docs/marketing-api/conversions-api/), [Meta deduplication](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events/), [Meta Insights](https://developers.facebook.com/docs/marketing-api/insights/), [Meta system users](https://developers.facebook.com/docs/business-management-apis/system-users/overview/), [Cloudflare schedules](https://developers.cloudflare.com/api/workers/scripts/schedules/methods/update/), [Cloudflare redirect compatibility](https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/).

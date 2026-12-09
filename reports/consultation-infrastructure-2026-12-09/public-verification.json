@@ -1,0 +1,17 @@
+{
+  "/api/advertising/health": 401,
+  "/api/advertising/report": 401,
+  "/api/consultations": 401,
+  "admin": {
+    "views": true,
+    "analytics": true,
+    "bookingFields": true
+  },
+  "public": {
+    "attributionScripts": 1,
+    "metaScripts": 1,
+    "motion": true,
+    "preservedHeadline": true
+  },
+  "bookingConfigStatus": 200
+}

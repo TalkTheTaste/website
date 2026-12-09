@@ -1,0 +1,7 @@
+{
+  "httpStatus": 200,
+  "ok": true,
+  "reason": "queued",
+  "status": 200,
+  "description": "Accepted into the CallMeBot queue; delivery is not confirmed."
+}

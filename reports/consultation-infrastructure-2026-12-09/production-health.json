@@ -1,0 +1,26 @@
+{
+  "health": {
+    "httpStatus": 200,
+    "pixelDataset": "4512104002403990",
+    "capiTokenConfigured": true,
+    "permanentTestCode": false,
+    "bookings": {
+      "lastSync": "2026-12-09T20:12:42.829Z",
+      "state": "synced"
+    },
+    "crmConfigured": false,
+    "crmReadbackAvailable": false,
+    "marketingConfigured": false,
+    "lastTestReceipt": {
+      "ok": true,
+      "eventsReceived": 1,
+      "testOnly": true
+    }
+  },
+  "report": {
+    "httpStatus": 200,
+    "spendAvailable": false,
+    "marketingAvailable": false,
+    "reason": "not_configured"
+  }
+}

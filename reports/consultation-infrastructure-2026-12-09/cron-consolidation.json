@@ -1,0 +1,8 @@
+{
+  "legacyWorker": "ttt-crm-outbox",
+  "legacyScheduleRemoved": true,
+  "retainedWorker": "ttt-booking-sync",
+  "retainedCron": [
+    "* * * * *"
+  ]
+}
