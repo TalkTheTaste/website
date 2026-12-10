@@ -27,8 +27,9 @@
         let context, websiteTween;
         const websiteRows=()=>[...root.querySelectorAll('[data-website-item]:not([hidden]) .wk-website')];
         function animateWebsites(){
-            websiteTween?.kill();gsap.set(root.querySelectorAll('.wk-website'),{clearProps:'opacity,visibility,transform'});
-            websiteTween=gsap.fromTo(websiteRows(),{autoAlpha:0,y:9},{autoAlpha:1,y:0,duration:.45,stagger:{amount:.22},clearProps:'opacity,visibility,transform',ease:'power2.out',overwrite:true});
+            websiteTween?.kill();const all=root.querySelectorAll('.wk-website');if(all.length)gsap.set(all,{clearProps:'opacity,visibility,transform'});
+            const rows=websiteRows();if(!rows.length)return;
+            websiteTween=gsap.fromTo(rows,{autoAlpha:0,y:9},{autoAlpha:1,y:0,duration:.45,stagger:{amount:.22},clearProps:'opacity,visibility,transform',ease:'power2.out',overwrite:true});
         }
         const eligible = element => !element.closest('#hero, #contact-page, #consultation-page, .wk-websites, dialog, [hidden], .motion-heading, .motion-card, .motion-media');
         function build() {
@@ -73,7 +74,7 @@
             build();
             window.addEventListener('ttt:work-layout', build);
             window.addEventListener('ttt:website-filter', animateWebsites);
-            return () => { window.removeEventListener('ttt:work-layout', build);window.removeEventListener('ttt:website-filter', animateWebsites);websiteTween?.kill();context?.revert();gsap.set(root.querySelectorAll('.wk-website'),{clearProps:'opacity,visibility,transform'}); };
+            return () => { window.removeEventListener('ttt:work-layout', build);window.removeEventListener('ttt:website-filter', animateWebsites);websiteTween?.kill();context?.revert();const rows=root.querySelectorAll('.wk-website');if(rows.length)gsap.set(rows,{clearProps:'opacity,visibility,transform'}); };
         });
         const loaded = () => ScrollTrigger.refresh();
         root.addEventListener('load', loaded, true);
