@@ -1,0 +1,35 @@
+[
+  {
+    "mobile": false,
+    "status": 200,
+    "clientProjects": 11,
+    "websiteImages": 0,
+    "stackControls": 0,
+    "ownWebsitesVisible": 6,
+    "clientCountPreserved": true,
+    "noOverflow": true,
+    "animationTriggers": 46,
+    "thumbnailRequests": 0,
+    "pageErrors": [],
+    "reducedMotionTriggers": 0,
+    "motionRestores": true
+  },
+  {
+    "mobile": true,
+    "status": 200,
+    "clientProjects": 11,
+    "websiteImages": 0,
+    "stackControls": 0,
+    "ownWebsitesVisible": 6,
+    "clientCountPreserved": true,
+    "noOverflow": true,
+    "animationTriggers": 6,
+    "thumbnailRequests": 0,
+    "pageErrors": [],
+    "jumpTop": 110,
+    "menuOpen": true,
+    "menuClosed": true,
+    "reducedMotionTriggers": 0,
+    "motionRestores": true
+  }
+]

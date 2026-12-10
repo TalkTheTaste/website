@@ -1,6 +1,6 @@
 # Work: photography first, text-only website list
 
-10 December 2026. Publication is authorized after verification. Build and tests pass; production receipts are recorded after rollout.
+10 December 2026. Published successfully to https://talkthetaste.com/work, code commit `e2381bb`. Cloudflare deployment and live-browser receipts are included.
 
 Photography and film are the primary portfolio again. The former “The work. In good company.” introduction, configured client banners, project URLs and staggered client grid are restored. All work/Photography/Film act only on client projects.
 
@@ -17,3 +17,5 @@ Validation:
 - Existing CRM, actual-expenditure/CSV reporting, Meta tracking and booking code remain from the latest production branch. The unpublished AJAX implementation is excluded.
 
 A production-only motion-restoration error was reproduced with delayed-image loading and repeated preference changes after scrolling past the gallery. Deferred timeline-trigger initialization was replaced with independent tweens, and image-load refreshes are coalesced and safely scheduled. The new regression failed before the correction and passes afterward in Chrome and Safari. See [GSAP refresh guidance](https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.refresh%28%29/).
+
+Live desktop and touch-phone checks pass: HTTP 200, 11 real client projects, text-only website links, six own-build links under their filter, no website images/thumbnail requests, no stack controls, no page errors and no horizontal overflow. The phone menu opens/closes and the website jump clears the fixed navigation. Reduced motion removes all scroll triggers; re-enabling motion restores them without errors.

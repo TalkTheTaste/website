@@ -1,0 +1,37 @@
+{
+  "backendTestsPassed": 188,
+  "chromeScenariosPassed": 6,
+  "safariScenariosPassed": 6,
+  "buildPassed": true,
+  "functionsCompilationPassed": true,
+  "scopedAxeViolations": 0,
+  "viewports": [
+    [
+      320,
+      760
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      600
+    ],
+    [
+      1440,
+      1000
+    ],
+    [
+      2560,
+      1440
+    ]
+  ],
+  "liveChecksPassed": true,
+  "websiteThumbnailRequests": 0,
+  "productionPageErrors": 0
+}
