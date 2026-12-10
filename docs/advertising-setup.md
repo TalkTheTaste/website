@@ -31,7 +31,9 @@ The CRM booking release includes the signed receiver, setup API and minimal stat
 
 The receiver deduplicates by booking ID/event ID and matches existing leads by normalized email/phone. The website records only acknowledged delivery and returned CRM references. Its current contract supports confirmation, rescheduling, cancellation and named consent withdrawal. The portal release adds signed, minimal readback of the linked booking's actual CRM stage and attendance. The connection requires CRM lead-import and lead-read permission. Use the CRM lead link to change its pipeline through the existing role-controlled interface. Readback does not expose customer contacts, contracts or invoices. Website financial entries remain explicitly recorded booking values; no hidden second CRM is created.
 
-## Meta reporting (separate from CAPI)
+## Optional Meta reporting (separate from CAPI)
+
+Marketing API credentials are optional. You can deploy and use booking tracking, CAPI, CRM and [manual expenditure/CSV reporting](manual-advertising-spend.md) without them.
 
 1. Open Meta Business Settings → Users → System users; select a system user with your existing app assigned.
 2. Assign the ad account with View performance access.

@@ -1,0 +1,19 @@
+# Actual advertising expenditure without the Marketing API
+
+Open **Admin → Advertising analytics → Actual advertising expenditure**.
+
+**Add actual spending** accepts platform, ad account ID, campaign/ad set/ad names and IDs, placement, inclusive reporting dates, actual amount, currency and optional impressions/reach/clicks. Use the numeric Meta account ID, not its name. Copy IDs as text; never round them through Excel. Campaign/ad set/ad records need an ID. Leave those fields blank for account-wide totals. Preview the record, then save the reviewed spending. To revise an exact scope and date range, enter it again and approve the displayed replacement. To change reporting granularity or overlapping dates, remove the older record first, then preview the replacement.
+
+**Import Ads Manager CSV** accepts up to 500 data rows / 2 MB per upload. Export actual **Amount spent**, reporting start/end, account/campaign/ad set/ad IDs, names, currency and any optional metrics. Prefer daily ad-level exports, using the same platform/placement breakdown consistently. A column-mapping step supports localized/custom headings. Select delimiter, decimal separator and date format; ISO dates are accepted directly. Supply default platform/account/currency when those columns are absent. Budget, CPC and CPM columns cannot be mapped as actual spend. Summary rows and detailed rows for the same overlapping scope must not be imported together.
+
+The preview marks new, updated, unchanged, duplicate, conflicting and invalid rows. Exact repeats are skipped. Exact-scope/date corrections require explicit approval. Overlapping periods, mixed parent/detail totals and contradictory Meta IDs are blocked rather than added. An expired preview or a concurrent ledger change requires another preview. Saving is transactional. Records are soft-deleted; normalized committed previews remain as an audit trail. Raw CSV files are not retained.
+
+Reports join expenditure to consultation attribution by campaign, ad set or ad ID. Names improve readability but do not establish spending identity. Imported ad names can fill missing names on an existing booking with the same IDs; captured visitor names are retained. Operational bookings, consented attribution, confirmed-only Schedule/CAPI and CRM synchronization do not depend on Marketing API settings.
+
+Select a spend currency in the report toolbar. Currencies are not silently combined or converted. Recorded booking revenue remains AED, so ROAS is available only for AED spend with complete scope coverage and recorded revenue. Cost metrics remain unavailable when bookings lack matching expenditure IDs, or broader totals cannot be allocated to a selected drilldown. Known actual spending can still be shown with a partial-coverage explanation. Zero actual spending is distinct from missing spending. Account totals cannot be guessed onto individual advertisements.
+
+Date-range records are never divided into invented daily spend. A range that crosses the selected report boundary is excluded with an explanation. Choose the matching reporting range or import daily rows. Reach is retained per record but never summed across ads/dates, since people can overlap. Impressions/clicks are reported from the selected actual records where supplied. The website uses booking-created cohorts; provider reporting windows and attribution models may differ.
+
+The existing Marketing API remains optional. Once authorized credentials are supplied, it requests daily reporting. Imported/manual records override overlapping API coverage, so historical expenditure is not added twice. Ambiguous partial overlaps remain unavailable for allocation. Meta-reported conversion counts remain separate from observed website bookings.
+
+No `META_MARKETING_ACCESS_TOKEN` or `META_AD_ACCOUNT_ID` is required to deploy, book consultations, record URL attribution, send CAPI, synchronize CRM, enter spending or import CSV reports.
