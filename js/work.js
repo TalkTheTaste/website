@@ -12,26 +12,17 @@
    event.preventDefault();target.scrollIntoView({behavior:'instant',block:'start'});
    history.replaceState(history.state,'',jump.hash);target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
   });
-  const deck=root.querySelector('[data-website-deck]');
-  if(deck){
-   const websites=[...deck.querySelectorAll('[data-website-card]')];let view='stack',filter='all',active=0;
-   const render=()=>{
-    const selected=websites.filter(card=>filter==='all'||card.dataset.types===filter);active=selected.length?(active+selected.length)%selected.length:0;
-    deck.dataset.view=view;deck.dataset.enhanced='true';
-    websites.forEach(card=>{card.hidden=!selected.includes(card)||(view==='stack'&&card!==selected[active]);});
-    root.querySelectorAll('[data-work-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workView===view)));
-    root.querySelectorAll('[data-website-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.websiteFilter===filter)));
-    const count=root.querySelector('[data-website-count]');count.textContent=view==='stack'&&selected.length?String(active+1).padStart(2,'0')+' / '+String(selected.length).padStart(2,'0'):selected.length+' '+(selected.length===1?'website':'websites');
-    root.querySelector('[data-website-empty]').hidden=selected.length!==0;
-    const controls=root.querySelector('[data-website-controls]');controls.hidden=false;controls.querySelector('div').hidden=view!=='stack'||selected.length<2;
-    window.dispatchEvent(new Event('ttt:work-layout'));
-   };
-   try{view=localStorage.getItem('ttt_website_view')==='list'?'list':'stack';}catch{}
-   root.querySelectorAll('[data-work-view]').forEach(button=>on(button,'click',()=>{view=button.dataset.workView;try{localStorage.setItem('ttt_website_view',view);}catch{}render();}));
-   root.querySelectorAll('[data-website-filter]').forEach(button=>on(button,'click',()=>{filter=button.dataset.websiteFilter;active=0;render();}));
-   on(root.querySelector('[data-website-prev]'),'click',()=>{active--;render();});
-   on(root.querySelector('[data-website-next]'),'click',()=>{active++;render();});
-   render();
+  const websiteList=root.querySelector('[data-website-list]');
+  if(websiteList){
+   const websites=[...websiteList.querySelectorAll('[data-website-item]')];
+   root.querySelectorAll('[data-website-filter]').forEach(button=>on(button,'click',()=>{
+    const filter=button.dataset.websiteFilter;let count=0;
+    root.querySelectorAll('[data-website-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    websites.forEach(item=>{item.hidden=filter!=='all'&&item.dataset.types!==filter;if(!item.hidden)count++;});
+    root.querySelector('[data-website-count]').textContent=count+' '+(count===1?'website':'websites');
+    root.querySelector('[data-website-empty]').hidden=count!==0;websiteList.scrollTop=0;
+    window.dispatchEvent(new Event('ttt:website-filter'));
+   }));
   }
   root.querySelectorAll('[data-work-filter]').forEach(button=>on(button,'click',()=>{
    const filter=button.dataset.workFilter;let count=0;

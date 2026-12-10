@@ -31,5 +31,5 @@ test('real websites and their role render in indexable HTML without claiming com
  assert.ok(html.includes('href="https://client.example/" target="_blank" rel="noopener noreferrer"'));
  assert.ok(html.includes('Project contribution'));assert.ok(html.includes('A &lt; B'));assert.ok(!html.includes('Private draft'));assert.ok(!html.includes('src="javascript:'));
  for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(m[1]));
- assert.ok(html.includes('data-work-view="stack"'));assert.ok(html.includes('data-work-view="list"'));
+ assert.ok(html.includes('data-website-list'));assert.ok(!html.includes('data-work-view='));const list=html.match(/<ul class="wk-website-list"[\s\S]*?<\/ul>/)[0];assert.ok(!/<img|<picture/.test(list));
 });

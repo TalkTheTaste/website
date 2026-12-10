@@ -1,3 +1,5 @@
+> This initial review design is superseded by the [published text-only website list](../work-published-2026-12-10/REPORT.md). The stack shown in these review screenshots is not part of the final release.
+
 # Work page: photography and film first
 
 Local review build, 10 December 2026. Preview: http://localhost:4512/work

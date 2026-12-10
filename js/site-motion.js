@@ -24,7 +24,12 @@
         const {gsap, ScrollTrigger} = window;
         gsap.registerPlugin(ScrollTrigger);
         const media = gsap.matchMedia();
-        let context;
+        let context, websiteTween;
+        const websiteRows=()=>[...root.querySelectorAll('[data-website-item]:not([hidden]) .wk-website')];
+        function animateWebsites(){
+            websiteTween?.kill();gsap.set(root.querySelectorAll('.wk-website'),{clearProps:'opacity,visibility,transform'});
+            websiteTween=gsap.fromTo(websiteRows(),{autoAlpha:0,y:9},{autoAlpha:1,y:0,duration:.45,stagger:{amount:.22},clearProps:'opacity,visibility,transform',ease:'power2.out',overwrite:true});
+        }
         const eligible = element => !element.closest('#hero, #contact-page, #consultation-page, .wk-websites, dialog, [hidden], .motion-heading, .motion-card, .motion-media');
         function build() {
             context?.revert();
@@ -36,6 +41,18 @@
                     y: 28, autoAlpha: 0, duration: .75, ease: 'power2.out',
                     scrollTrigger: {trigger: element, start: 'top 93%', once: true},
                 }));
+                if (root.querySelector('.wk-index')) {
+                    root.querySelectorAll('.wk-card').forEach(card => {
+                        const surface=card.querySelector('.wk-card-media'),number=card.querySelector('.wk-card-number');
+                        if(!surface||card.hidden)return;
+                        const timeline=gsap.timeline({scrollTrigger:{trigger:surface,start:'top 91%',once:true}});
+                        timeline.from(surface,{clipPath:'inset(10% 0% 0% 0%)',opacity:.35,duration:.9,ease:'power2.out',clearProps:'clipPath,opacity'});
+                        if(number)timeline.from(number,{y:7,opacity:0,duration:.4,clearProps:'transform,opacity'},.2);
+                    });
+                    const intro=root.querySelector('.wk-website-intro'),list=root.querySelector('[data-website-list]');
+                    if(intro)gsap.from(intro,{y:16,autoAlpha:0,duration:.7,clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:intro,start:'top 93%',once:true}});
+                    if(list)gsap.from(websiteRows(),{y:10,autoAlpha:0,duration:.5,stagger:{amount:.25},clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:list,start:'top 95%',once:true}});
+                }
                 if (innerWidth > 768) {
                     [...root.querySelectorAll('.wk-card-media > img,.wk-hero-image > img,.wk-figure img,.ap-portrait picture > img')]
                         .filter(eligible).slice(0,60).forEach(image => {
@@ -55,7 +72,8 @@
             if (!match.conditions.motion) return;
             build();
             window.addEventListener('ttt:work-layout', build);
-            return () => { window.removeEventListener('ttt:work-layout', build); context?.revert(); };
+            window.addEventListener('ttt:website-filter', animateWebsites);
+            return () => { window.removeEventListener('ttt:work-layout', build);window.removeEventListener('ttt:website-filter', animateWebsites);websiteTween?.kill();context?.revert();gsap.set(root.querySelectorAll('.wk-website'),{clearProps:'opacity,visibility,transform'}); };
         });
         const loaded = () => ScrollTrigger.refresh();
         root.addEventListener('load', loaded, true);
