@@ -11,7 +11,9 @@ Motion includes staggered headline/copy entrances, scroll-triggered photo reveal
 Validation:
 
 - 188 backend tests passed, including website publication, image/banner selection, stable public image URLs and safe website links.
-- Five Chrome and five Safari/WebKit browser scenarios passed. These cover client-vs-website filtering, text-only rendering and zero website-thumbnail requests, stale stack preference, website editor publication, sticky/scrollable list keyboard access, mobile jump/menu, gallery/lightbox navigation, reduced motion, homepage portrait behavior, footer/navigation and scoped axe accessibility checks.
+- Six Chrome and six Safari/WebKit browser scenarios passed. These cover client-vs-website filtering, text-only rendering and zero website-thumbnail requests, stale stack preference, website editor publication, sticky/scrollable list keyboard access, mobile jump/menu, gallery/lightbox navigation, reduced motion, homepage portrait behavior, footer/navigation and scoped axe accessibility checks.
 - Viewports include 320×760, 390×844, 768×1024, 1024×600, 1440×1000 and 2560×1440. This is browser/device emulation, not a claim to have tested every physical device.
 - Production build and Cloudflare Pages Functions compilation passed. Real public portfolio imagery was reviewed locally at desktop and touch-phone sizes. Screenshots are in `screenshots/`.
 - Existing CRM, actual-expenditure/CSV reporting, Meta tracking and booking code remain from the latest production branch. The unpublished AJAX implementation is excluded.
+
+A production-only motion-restoration error was reproduced with delayed-image loading and repeated preference changes after scrolling past the gallery. Deferred timeline-trigger initialization was replaced with independent tweens, and image-load refreshes are coalesced and safely scheduled. The new regression failed before the correction and passes afterward in Chrome and Safari. See [GSAP refresh guidance](https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.refresh%28%29/).

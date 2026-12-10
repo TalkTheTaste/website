@@ -46,9 +46,9 @@
                     root.querySelectorAll('.wk-card').forEach(card => {
                         const surface=card.querySelector('.wk-card-media'),number=card.querySelector('.wk-card-number');
                         if(!surface||card.hidden)return;
-                        const timeline=gsap.timeline({scrollTrigger:{trigger:surface,start:'top 91%',once:true}});
-                        timeline.from(surface,{clipPath:'inset(10% 0% 0% 0%)',opacity:.35,duration:.9,ease:'power2.out',clearProps:'clipPath,opacity'});
-                        if(number)timeline.from(number,{y:7,opacity:0,duration:.4,clearProps:'transform,opacity'},.2);
+                        // Independent tweens initialize immediately, including when motion is restored below the gallery.
+                        gsap.from(surface,{clipPath:'inset(10% 0% 0% 0%)',opacity:.35,duration:.9,ease:'power2.out',clearProps:'clipPath,opacity',scrollTrigger:{trigger:surface,start:'top 91%',once:true}});
+                        if(number)gsap.from(number,{y:7,opacity:0,duration:.4,delay:.2,clearProps:'transform,opacity',scrollTrigger:{trigger:surface,start:'top 91%',once:true}});
                     });
                     const intro=root.querySelector('.wk-website-intro'),list=root.querySelector('[data-website-list]');
                     if(intro)gsap.from(intro,{y:16,autoAlpha:0,duration:.7,clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:intro,start:'top 93%',once:true}});
@@ -67,7 +67,7 @@
                         });
                 }
             }, root);
-            ScrollTrigger.refresh();
+            ScrollTrigger.refresh(true);
         }
         media.add({motion:'(prefers-reduced-motion: no-preference)',wide:'(min-width:769px)'}, match => {
             if (!match.conditions.motion) return;
@@ -76,9 +76,13 @@
             window.addEventListener('ttt:website-filter', animateWebsites);
             return () => { window.removeEventListener('ttt:work-layout', build);window.removeEventListener('ttt:website-filter', animateWebsites);websiteTween?.kill();context?.revert();const rows=root.querySelectorAll('.wk-website');if(rows.length)gsap.set(rows,{clearProps:'opacity,visibility,transform'}); };
         });
-        const loaded = () => ScrollTrigger.refresh();
+        let refreshFrame=0;
+        const loaded = () => {
+            if(preference.matches)return;
+            cancelAnimationFrame(refreshFrame);refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;ScrollTrigger.refresh(true);});
+        };
         root.addEventListener('load', loaded, true);
-        cleanup = () => { media.revert(); root.removeEventListener('load', loaded, true); };
+        cleanup = () => {cancelAnimationFrame(refreshFrame);media.revert(); root.removeEventListener('load', loaded, true); };
     }
     window.TTTSiteMotion = {refresh: () => window.ScrollTrigger?.refresh()};
     preference.addEventListener('change', init);
