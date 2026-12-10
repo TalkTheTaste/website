@@ -1,0 +1,20 @@
+[
+  "admin.html",
+  "css/admin.css",
+  "docs/advertising-setup.md",
+  "docs/manual-advertising-spend.md",
+  "js/admin-advertising.js",
+  "js/admin-spend.js",
+  "lib/advertising-report.mjs",
+  "lib/advertising-spend.mjs",
+  "lib/booking-node-db.cjs",
+  "lib/consultation-admin.mjs",
+  "lib/consultation-presentation.mjs",
+  "migrations/0002_advertising_spend.sql",
+  "reports/manual-spend-2026-12-10/REPORT.md",
+  "reports/manual-spend-2026-12-10/screenshots/import-1440.png",
+  "reports/manual-spend-2026-12-10/screenshots/import-390.png",
+  "tests/advertising-spend.test.cjs",
+  "tests/browser/advertising-spend.spec.cjs",
+  "tests/consultation-d1.test.cjs"
+]

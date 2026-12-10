@@ -1,0 +1,10 @@
+{
+  "/api/advertising/spend": 401,
+  "/api/advertising/report": 401,
+  "admin": {
+    "entry": true,
+    "script": true,
+    "currency": true
+  },
+  "workRedesignNotIncluded": true
+}

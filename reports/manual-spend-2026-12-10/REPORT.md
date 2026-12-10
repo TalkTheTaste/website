@@ -1,6 +1,6 @@
 # Manual expenditure and CSV reporting — 10 December 2026
 
-Implemented without requiring Marketing API credentials. The saved CRM endpoint/signing secret passed a signed read-only production probe (HTTP 200, available true, zero records requested/found); its three settings are installed server-side for the new deployment. No credentials or customer records are included in this report.
+Implemented and deployed as website commit `4dffb36`, without Marketing API credentials. The saved CRM endpoint/signing secret passed a signed read-only production probe (HTTP 200, available true, zero records requested/found); its three settings are installed server-side for the new deployment. No credentials or customer records are included in this report.
 
 ## Functionality
 
@@ -19,10 +19,10 @@ Implemented without requiring Marketing API credentials. The saved CRM endpoint/
 - Seven Chrome entry/import/Meta browser scenarios passed, plus seven consultation-view/attribution regression scenarios. Two Safari/WebKit import scenarios passed. Scoped accessibility checks pass. Responsive import views cover widths 320, 390, 768 and 1440.
 - Production build and Pages Functions compilation pass. Browser fixtures use synthetic local data, intercepted providers and isolated databases. No production booking, lead, conversion or expenditure was fabricated.
 - Existing booking D1 migration `0002_advertising_spend.sql` was applied remotely. It adds the ledger, revision and preview tables plus an index; it does not add another database or booking store.
-- Production verification and deployment receipts are added following rollout. No Marketing API credentials are required or installed. Live actual CSV import remains the administrator's action using their real exported report.
+- Production verification: authenticated health, reports and spending endpoints return HTTP 200; unauthenticated spending/report endpoints return HTTP 401. CRM is configured and signed readback is available/synced. Six actual booking events are acknowledged, with zero pending/sending/failed events. Microsoft Bookings is synced; CAPI remains configured for the correct dataset with no permanent test code. The production ledger has zero expenditure records, so spending correctly remains unavailable. See `production-verification.json`, `deployment.json` and `public-verification.json`. No Marketing API credentials are required or installed. Live actual CSV import remains the administrator's action using their real exported report.
 
 ## Usage and limits
 
-See [manual expenditure guide](../../docs/manual-advertising-spend.md). CSV imports are bounded to 500 data rows / 2 MB per preview, reports to 10,000 active expenditure records. A partial date-range record is excluded rather than prorated; daily exports or matching date ranges are recommended. Account/campaign totals cannot be invented as ad-level spend. Revenue remains explicitly recorded AED; automatic invoice allocation is not introduced by this release. The existing CAPI token remains unchanged per the user's instruction.
+See [manual expenditure guide](../../docs/manual-advertising-spend.md). CSV imports are bounded to 500 data rows / 2 MB per preview, reports to 10,000 active expenditure records. A partial date-range record is excluded rather than prorated; daily exports or matching date ranges are recommended. Account/campaign totals cannot be invented as ad-level spend. Revenue remains explicitly recorded AED; automatic invoice allocation is not introduced by this release. The existing CAPI token remains unchanged per the user's instruction. One completion WhatsApp update was accepted into CallMeBot’s queue (HTTP 200); handset delivery is not independently confirmed.
 
 Primary source: [Meta Insights reporting fields and breakdowns](https://developers.facebook.com/docs/graph-api/reference/adaccount/insights/). CSV headings are explicitly mapped and validated rather than relying on a fixed export layout.

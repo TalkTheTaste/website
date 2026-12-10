@@ -1,0 +1,30 @@
+{
+  "healthHTTP": 200,
+  "reportHTTP": 200,
+  "spendingHTTP": 200,
+  "marketingConfigured": false,
+  "crmConfigured": true,
+  "crmReadback": true,
+  "crmReadbackState": "synced",
+  "crmDeliveryCounts": {
+    "pending": 0,
+    "sending": 0,
+    "delivered": 6,
+    "failed": 0
+  },
+  "bookings": {
+    "lastSync": "2026-12-10T00:27:44.497Z",
+    "state": "synced"
+  },
+  "capiConfigured": true,
+  "datasetMatches": true,
+  "permanentTestCode": false,
+  "spendingRecords": 0,
+  "spendingState": "unavailable",
+  "spendCurrency": "AED",
+  "spendingSources": {
+    "manual": 0,
+    "imported": 0,
+    "api": 0
+  }
+}

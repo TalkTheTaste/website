@@ -1,0 +1,19 @@
+{
+  "backendTestsPassed": 188,
+  "chromeSpendAndMetaScenariosPassed": 7,
+  "chromeBookingAndAttributionScenariosPassed": 7,
+  "safariImportScenariosPassed": 2,
+  "cloudflareRuntimePreviewCommitProbePassed": true,
+  "buildPassed": true,
+  "functionsCompilePassed": true,
+  "scopedAxeViolations": 0,
+  "csvResponsiveWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "productionSyntheticBookingsCreated": 0,
+  "productionSyntheticExpenditureSaved": 0,
+  "marketingCredentialsRequired": false
+}
