@@ -1,12 +1,12 @@
 # Journal articles through 31 December 2026
 
-Prepared 14 December 2026. Publication occurs after QA and the deployment check. One new article is published immediately; thirteen use the existing automatic server-side schedule at 10:00 AM Dubai time (Asia/Dubai, UTC+4). No articles are backdated.
+Published and scheduled on 14 December 2026 after QA and a successful production deployment. One new article is live; thirteen use the existing automatic server-side schedule at 10:00 AM Dubai time (Asia/Dubai, UTC+4). No articles are backdated.
 
 ## Publication plan
 
 | Dubai date | Article | Status |
 | --- | --- | --- |
-| 2026-12-14 | [Google Business Profile in Dubai: A Checklist for Service Businesses](https://talkthetaste.com/blog/google-business-profile-dubai-service-business/) | Publish after QA |
+| 2026-12-14 | [Google Business Profile in Dubai: A Checklist for Service Businesses](https://talkthetaste.com/blog/google-business-profile-dubai-service-business/) | Live |
 | 2026-12-15 | [LinkedIn for Dubai B2B Companies: Build a Page Buyers Can Use](https://talkthetaste.com/blog/linkedin-company-page-leads-dubai/) | Scheduled, 10:00 AM |
 | 2026-12-16 | [Arabic and English Website SEO in Dubai: Plan Both Versions Properly](https://talkthetaste.com/blog/arabic-english-website-seo-dubai/) | Scheduled, 10:00 AM |
 | 2026-12-17 | [Google Search Ads or Meta Ads? Choose Around How Your Customers Buy](https://talkthetaste.com/blog/google-search-ads-vs-meta-ads-dubai/) | Scheduled, 10:00 AM |
@@ -47,4 +47,4 @@ Full per-article targets, word counts, metadata, image paths, related links and 
 
 Search readiness and publishing eligibility can be verified; future calendar execution, indexing, rankings, clicks and booked consultations cannot be claimed in advance. Google/Bing visibility depends on more than posting frequency. No Google Indexing API or unapproved indexing service is used. External Search Console/Bing Webmaster account statistics were not available for a performance comparison. Future dates are tested at their exact server-side boundary, not represented as already observed.
 
-Production deployment, CMS publication and live HTTP receipts are added after rollout.
+Production commit `506fd09` deployed successfully. The private CMS now has 34 records: the existing 20 are unchanged, and 14 were added once. The public API has 16 live articles, retaining all previous 15. Live verification confirms today’s article returns HTTP 200 with its canonical, TTT team byline and BlogPosting markup; the 13 future articles return HTTP 404 and are absent from the public API and sitemap. Authoring source paths also return HTTP 404. See `deployment.json`, `publication.json` and `live-verification.json` for release receipts. All 14 production articles also pass authenticated preview checks with HTTP 200 and noindex protection, including scheduled articles. See `production-preview.json`.

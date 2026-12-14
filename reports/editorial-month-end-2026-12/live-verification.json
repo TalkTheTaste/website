@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-14T10:02:34.489Z",
+  "articles": [
+    {
+      "slug": "google-business-profile-dubai-service-business",
+      "status": 200,
+      "inPublicAPI": true,
+      "inSitemap": true
+    },
+    {
+      "slug": "linkedin-company-page-leads-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "arabic-english-website-seo-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "google-search-ads-vs-meta-ads-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "business-photoshoot-shot-list-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "whatsapp-business-enquiry-workflow-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "shopify-product-pages-uae-buying-questions",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "utm-tracking-guide-dubai-businesses",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "restaurant-menu-photography-delivery-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "website-redesign-seo-redirect-checklist-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "social-media-content-approval-workflow",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "campaign-landing-page-vs-homepage-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "cost-per-lead-vs-customer-marketing-report",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    },
+    {
+      "slug": "new-year-new-marketing-agency-handover-dubai",
+      "status": 404,
+      "inPublicAPI": false,
+      "inSitemap": false
+    }
+  ],
+  "publicCount": 16,
+  "oldPublicArticlesRetained": true,
+  "futureSourcesPrivate": true
+}
