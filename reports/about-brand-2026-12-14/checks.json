@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-12-14T10:18:50.673Z",
+  "checks": [
+    {
+      "engine": "chrome",
+      "url": "/about",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/about",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/about",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/about",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/about",
+      "width": 1920,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/ar/about/",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/ar/about/",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/ar/about/",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/ar/about/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "url": "/ar/about/",
+      "width": 1920,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/about",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/about",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/about",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/about",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/about",
+      "width": 1920,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/ar/about/",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/ar/about/",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/ar/about/",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/ar/about/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "engine": "safari",
+      "url": "/ar/about/",
+      "width": 1920,
+      "status": 200,
+      "overflow": false
+    }
+  ]
+}
