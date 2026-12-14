@@ -1,0 +1,78 @@
+{
+  "auditedAt": "2026-12-14T09:53:38.320Z",
+  "existingRecords": 20,
+  "existingLiveArticles": 15,
+  "exactTitleOrSlugCollisions": [],
+  "articles": [
+    {
+      "title": "Google Business Profile in Dubai: A Checklist for Service Businesses",
+      "closestExistingArticle": "aesthetic-clinic-marketing-dubai",
+      "distinctIntent": "Service-business listing accuracy and local enquiry routing, rather than clinic marketing."
+    },
+    {
+      "title": "LinkedIn for Dubai B2B Companies: Build a Page Buyers Can Use",
+      "closestExistingArticle": "instagram-followers-to-customers-dubai",
+      "distinctIntent": "B2B company-page research and team expertise on LinkedIn, not Instagram conversion."
+    },
+    {
+      "title": "Arabic and English Website SEO in Dubai: Plan Both Versions Properly",
+      "closestExistingArticle": "what-should-a-dubai-business-website-include",
+      "distinctIntent": "Equivalent Arabic/English page architecture and operational localisation, not a general website brief."
+    },
+    {
+      "title": "Google Search Ads or Meta Ads? Choose Around How Your Customers Buy",
+      "closestExistingArticle": "meta-ads-not-generating-leads-dubai",
+      "distinctIntent": "Pre-campaign channel choice based on buying situation, not troubleshooting a running campaign."
+    },
+    {
+      "title": "Planning a Business Photoshoot in Dubai: Start with the Shot List",
+      "closestExistingArticle": "how-to-brief-a-creative-agency",
+      "distinctIntent": "Production-specific shot list, formats, logistics and asset handover, rather than an agency-wide brief."
+    },
+    {
+      "title": "WhatsApp Enquiries Going Quiet? Fix the Handover Inside Your Business",
+      "closestExistingArticle": "instagram-followers-to-customers-dubai",
+      "distinctIntent": "Internal WhatsApp conversation ownership and next actions, rather than attracting Instagram attention."
+    },
+    {
+      "title": "Shopify Product Pages in the UAE: Answer the Questions Before Checkout",
+      "closestExistingArticle": "business-website-development-cost-dubai",
+      "distinctIntent": "Product-level purchase information and variant selection, not website build pricing."
+    },
+    {
+      "title": "UTM Tracking for Dubai Businesses: Know Which Campaign Started the Enquiry",
+      "closestExistingArticle": "meta-ads-not-generating-leads-dubai",
+      "distinctIntent": "URL naming and attribution data hygiene, rather than campaign performance diagnostics."
+    },
+    {
+      "title": "Menu Photography for Dubai Restaurants: Plan for Delivery and Your Website",
+      "closestExistingArticle": "how-to-market-a-restaurant-in-dubai",
+      "distinctIntent": "Menu-specific production, crops and dish matching for delivery/web, not a broad restaurant plan."
+    },
+    {
+      "title": "Redesigning Your Website? Protect the Pages Customers Already Find",
+      "closestExistingArticle": "what-should-a-dubai-business-website-include",
+      "distinctIntent": "URL migration and launch preservation of existing pages, rather than general website components."
+    },
+    {
+      "title": "A Social Media Approval Process That Does Not Hold Up Every Post",
+      "closestExistingArticle": "why-your-instagram-needs-a-content-calendar-not-just-good-photos-2",
+      "distinctIntent": "Approval governance and version handling after planning, rather than calendar strategy."
+    },
+    {
+      "title": "A Campaign Landing Page or Your Homepage: Where Should the Advert Go?",
+      "closestExistingArticle": "website-conversion-elements",
+      "distinctIntent": "Advert-to-destination matching and page-type selection, rather than general conversion elements."
+    },
+    {
+      "title": "Cost per Lead Is Not Customer Acquisition Cost: Read Your Report Properly",
+      "closestExistingArticle": "dubai-business-marketing-strategy-2027",
+      "distinctIntent": "Defined spend/outcome ratios and reporting arithmetic, not annual strategy planning."
+    },
+    {
+      "title": "New Year, New Marketing Agency? Plan the Handover Before January",
+      "closestExistingArticle": "how-to-choose-a-marketing-agency-in-dubai",
+      "distinctIntent": "Operational agency transition and January onboarding, not vendor selection or the 2027 annual plan."
+    }
+  ]
+}
