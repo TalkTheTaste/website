@@ -1,3 +1,4 @@
+import {appendSiteAnalytics,readSiteAnalytics,clearSiteAnalytics,enforceSiteLimit,readSiteCache,writeSiteCache} from '../../lib/site-activity.mjs';
 import {consultationAdmin} from '../../lib/consultation-admin.mjs';
 'use strict';
 
@@ -155,7 +156,7 @@ async function routeRequest(path, request, env) {
   }
   if (path === '/analytics/clear' && request.method === 'POST') {
     await requireAuth(request, env);
-    await writeStore(env, 'analytics', []);
+    await clearSiteAnalytics(env);
     return json({ ok: true });
   }
   if (path === '/shortlinks' && request.method === 'GET') {
@@ -570,9 +571,7 @@ async function trackAnalytics(request, env) {
     createdAt: now.toISOString(),
   };
 
-  const list = await readStore(env, 'analytics');
-  list.unshift(event);
-  await writeStore(env, 'analytics', list.slice(0, 2500));
+  await appendSiteAnalytics(env,event);
   return json({ ok: true });
 }
 
@@ -722,6 +721,7 @@ async function hmac(env, value) {
 }
 
 async function readStore(env, key) {
+  if(key==='analytics')return readSiteAnalytics(env);
   if (!env.TTT_DATA) return DEFAULTS[key];
 
   const value = await env.TTT_DATA.get(key, 'json');
@@ -779,6 +779,7 @@ async function writeStore(env, key, value) {
 }
 
 async function readJsonCache(env, key) {
+  if(env.BOOKING_DB)try{return await readSiteCache(env,key);}catch{return null;}
   if (!env.TTT_DATA) return null;
   try {
     return await env.TTT_DATA.get(key, 'json');
@@ -788,6 +789,7 @@ async function readJsonCache(env, key) {
 }
 
 async function writeJsonCache(env, key, value, expirationTtl = 1800) {
+  if(env.BOOKING_DB){try{await writeSiteCache(env,key,value,expirationTtl);}catch{}return;}
   if (!env.TTT_DATA) return;
   try {
     await env.TTT_DATA.put(key, JSON.stringify(value), { expirationTtl });
@@ -851,10 +853,11 @@ function corsHeaders(request) {
   return { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
 }
 
-// Local counters provide immediate limits; KV carries the window across isolates.
+// Production uses atomic D1 counters. Legacy previews without D1 keep the old limiter.
 // Configure an edge rate-limit rule as well for a strict global production quota.
 const rateWindows = new Map();
 async function enforceRateLimit(request, env, bucket, limit, seconds) {
+  if(env.BOOKING_DB)return enforceSiteLimit(request,env,bucket,limit,seconds);
   const now = Date.now();
   for (const [key, value] of rateWindows) if (value.expires <= now) rateWindows.delete(key);
   const address = request.headers.get('CF-Connecting-IP') || 'local';

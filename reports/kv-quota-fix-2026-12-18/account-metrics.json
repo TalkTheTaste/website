@@ -1,0 +1,399 @@
+{
+  "period": {
+    "start": "2026-12-15T00:00:00Z",
+    "end": "2026-12-18T00:00:00Z"
+  },
+  "source": "Cloudflare GraphQL adaptive analytics, not a billing statement",
+  "dailyInvocations": {
+    "2026-12-16": 6909,
+    "2026-12-17": 8369,
+    "2026-12-15": 8371
+  },
+  "data": {
+    "kvOperationsAdaptiveGroups": [
+      {
+        "dimensions": {
+          "actionType": "read",
+          "date": "2026-12-15",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 200
+        },
+        "sum": {
+          "requests": 1852
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "read",
+          "date": "2026-12-17",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 404
+        },
+        "sum": {
+          "requests": 1062
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "read",
+          "date": "2026-12-16",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 200
+        },
+        "sum": {
+          "requests": 1676
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "write",
+          "date": "2026-12-16",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 429
+        },
+        "sum": {
+          "requests": 28
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "write",
+          "date": "2026-12-15",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 200
+        },
+        "sum": {
+          "requests": 1117
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "read",
+          "date": "2026-12-16",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 404
+        },
+        "sum": {
+          "requests": 664
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "write",
+          "date": "2026-12-16",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 200
+        },
+        "sum": {
+          "requests": 1022
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "read",
+          "date": "2026-12-15",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 404
+        },
+        "sum": {
+          "requests": 1313
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "write",
+          "date": "2026-12-17",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 200
+        },
+        "sum": {
+          "requests": 1174
+        }
+      },
+      {
+        "dimensions": {
+          "actionType": "read",
+          "date": "2026-12-17",
+          "namespaceId": "86a29cb479ca48b9b3e0eea3083f4404",
+          "responseStatusCode": 200
+        },
+        "sum": {
+          "requests": 1537
+        }
+      }
+    ],
+    "pagesFunctionsInvocationsAdaptiveGroups": [
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "pages-worker--17363812-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 20
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 980
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "clientDisconnected"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 134
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--17357290-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 3
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 1083
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 4068
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 1090
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "clientDisconnected"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 160
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--17363812-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 995
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "clientDisconnected"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 118
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--17357290-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 1
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "clientDisconnected"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 179
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 5392
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "internalError"
+        },
+        "sum": {
+          "errors": 1,
+          "requests": 1
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "clientDisconnected"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 133
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "exceededResources"
+        },
+        "sum": {
+          "errors": 22,
+          "requests": 22
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--17363812-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 9
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "pages-worker--18883289-production",
+          "status": "clientDisconnected"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 282
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "pages-worker--17375120-production",
+          "status": "success"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 4603
+        }
+      }
+    ],
+    "workersInvocationsAdaptive": [
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "ttt-booking-sync"
+        },
+        "sum": {
+          "errors": 25,
+          "requests": 1429
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "ttt-os-realtime"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 25
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "ttt-booking-sync"
+        },
+        "sum": {
+          "errors": 1,
+          "requests": 1436
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-15",
+          "scriptName": "ttt-booking-sync"
+        },
+        "sum": {
+          "errors": 2,
+          "requests": 1437
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-16",
+          "scriptName": "ttt-os-realtime"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 24
+        }
+      },
+      {
+        "dimensions": {
+          "date": "2026-12-17",
+          "scriptName": "ttt-os-realtime"
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 25
+        }
+      }
+    ]
+  }
+}

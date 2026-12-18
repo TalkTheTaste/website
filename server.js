@@ -77,6 +77,7 @@ app.use((req, res, next) => {
     next();
 });
 app.get('/sitemap.xml',(req,res)=>renderDetail(req,res,'./functions/sitemap.xml.js'));
+app.get('/.well-known/security.txt',(req,res)=>res.type('text/plain').sendFile(path.join(PUBLIC,'.well-known/security.txt')));
 app.use(express.static(PUBLIC, { index: 'index.html', maxAge: 0 }));
 const attempts = new Map();
 function rateLimit(bucket, limit, windowMs) {

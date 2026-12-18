@@ -1,0 +1,26 @@
+{
+  "backendTests": {
+    "passed": 201,
+    "failed": 0
+  },
+  "focusedStorageTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "chrome": {
+    "passed": 27,
+    "failed": 0
+  },
+  "safari": {
+    "passed": 27,
+    "failed": 0
+  },
+  "productionBuild": "passed",
+  "pagesFunctionsCompilation": "passed",
+  "localPagesSecurityTxt": {
+    "status": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "hsts": "max-age=86400"
+  },
+  "noProductionDaySavingsClaim": true
+}

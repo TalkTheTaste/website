@@ -1,0 +1,4 @@
+Contact: mailto:hi@talkthetaste.com
+Expires: 2027-06-18T00:00:00Z
+Preferred-Languages: en, ar
+Canonical: https://talkthetaste.com/.well-known/security.txt

@@ -1,0 +1,46 @@
+{
+  "viewer": {
+    "accounts": [
+      {
+        "d1AnalyticsAdaptiveGroups": [
+          {
+            "dimensions": {
+              "databaseId": "f50a04b2-5899-457f-b3b6-8d7d23bf6615",
+              "date": "2026-12-15"
+            },
+            "sum": {
+              "readQueries": 103000,
+              "rowsRead": 417192,
+              "rowsWritten": 38479,
+              "writeQueries": 36887
+            }
+          },
+          {
+            "dimensions": {
+              "databaseId": "f50a04b2-5899-457f-b3b6-8d7d23bf6615",
+              "date": "2026-12-17"
+            },
+            "sum": {
+              "readQueries": 92049,
+              "rowsRead": 410802,
+              "rowsWritten": 37557,
+              "writeQueries": 36054
+            }
+          },
+          {
+            "dimensions": {
+              "databaseId": "f50a04b2-5899-457f-b3b6-8d7d23bf6615",
+              "date": "2026-12-16"
+            },
+            "sum": {
+              "readQueries": 96303,
+              "rowsRead": 417590,
+              "rowsWritten": 38496,
+              "writeQueries": 36947
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
