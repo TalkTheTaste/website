@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-18T17:02:55.113Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "hsts": "max-age=86400"
+    },
+    {
+      "path": "/.well-known/security.txt",
+      "status": 200,
+      "hsts": "max-age=86400"
+    },
+    {
+      "path": "/api/posts",
+      "status": 200,
+      "hsts": "max-age=86400"
+    }
+  ],
+  "anonymousAnalytics": 401,
+  "anonymousBookingSync": 401,
+  "loginStatus": 200,
+  "analytics": {
+    "status": 200,
+    "records": 2500
+  },
+  "bookingConfigStatus": 200,
+  "legacyKVUnchangedAcrossLiveChecks": true,
+  "activityTables": [
+    "site_activity_state",
+    "site_analytics",
+    "site_json_cache",
+    "site_request_limits"
+  ]
+}
